@@ -7,7 +7,7 @@
      2. semantic   role in the document
      3. component  per-block values, defined alongside components in report.css
 
-   Three rules that must hold:
+   Four rules that must hold:
      - No raw hex outside this file.
      - Brand/chrome colour and data-encoding colour never share a token OR a
        primitive. A section marker and a negative figure must not be the same hue, or
@@ -16,9 +16,21 @@
        between 4.2:1 and 4.9:1, and several fall under 4.5:1. Text on any tint is --ink
        or --ink-2; the semantic hue is carried by a rule, a stroke or a marker beside it.
        Ratios are computed from these values by tools/check-a11y.mjs.
+     - A divider and a control boundary are different jobs and take different tokens.
+       A hairline between table rows is decorative and may be faint; the border that
+       tells a reader an input is an input is a UI component boundary and must clear
+       3:1 under WCAG 1.4.11. --rule and --rule-strong are dividers. --control-border
+       is the boundary. Never reach for --rule-strong to outline a control.
    ============================================================================ */
 
 :root {
+  /* Light only for version 1. Declared so the browser paints native controls — date
+     pickers, selects, checkboxes, scrollbars — in light chrome even when the operating
+     system is set to dark. Without it those UA-painted parts arrive dark on cream paper
+     while every authored style stays light. This is not a dark theme and does not
+     introduce one. */
+  color-scheme: light;
+
   /* -- 1. Primitives ------------------------------------------------------- */
 
   /* Neutral ramp. The foundation has no hue identity of its own. */
@@ -26,6 +38,11 @@
   --grey-0: #ffffff;
   --grey-200: #e5e7eb;
   --grey-300: #c7cdd4;
+  /* The control-boundary step. 3.35:1 on --surface and 3.21:1 on --paper, so a form
+     control's outline clears the 3:1 floor against both surfaces it can sit on. Kept
+     lighter than --grey-500 so the filter band stays quiet rather than reading as heavy
+     as body text. */
+  --grey-400: #868d96;
   --grey-500: #6b7280;
   --grey-700: #4b5563;
   --grey-900: #1f2937;
@@ -81,9 +98,19 @@
   --ink-2: var(--grey-700);      /* secondary prose */
   --ink-3: var(--grey-500);      /* captions, labels, metadata */
 
-  /* Structure. Hairline rules do the work that cards and shadows would. */
+  /* Structure. Hairline rules do the work that cards and shadows would. Decorative:
+     these divide content and carry no contrast obligation. */
   --rule: var(--grey-200);
   --rule-strong: var(--grey-300);
+
+  /* The resting border of anything a reader can operate: inputs, selects, date fields,
+     search fields and buttons. Deliberately separate from --rule-strong, which is a
+     divider: this border is the only thing identifying an unlabelled control as
+     interactive, so WCAG 1.4.11 requires 3:1 against both the control's own fill and the
+     page behind it. Darkening the dividers instead would make the whole report heavier
+     to fix a problem only the controls have. Disabled controls fall back to --rule and
+     are exempt: 1.4.11 does not apply to inactive components. */
+  --control-border: var(--grey-400);
 
   /* Chrome only: links, active states, section markers, the executive opening. Never
      applied to data. */

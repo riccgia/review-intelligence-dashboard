@@ -6,7 +6,13 @@
  * expands names into Unicode-confusable character classes; this verifier instead
  * strips the published text to NFKD, removes diacritics and case-folds, then looks
  * for plain ASCII names. A blind spot in one method therefore cannot hide a leak
- * from the other.
+ * from the other. Only the token-boundary technique is shared, via lib/name-boundary.mjs
+ * — see that file for why ASCII `\b` is wrong for a corpus containing Sinhala and Tamil.
+ *
+ * Every name and token match is whole-token. Substring matching was removed because a
+ * short name matches inside ordinary English words, and a privacy gate that fails on
+ * ordinary English is a gate that gets ignored. Genuine standalone names still fail
+ * loudly. See test-name-boundary.mjs, which demonstrates both halves with placeholders.
  *
  * Exit code 0 = every check passed. Non-zero = at least one failure.
  */
@@ -16,6 +22,7 @@ import { createHash } from 'node:crypto';
 import { resolve, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
+import { flattenForMatch, nameMatcher, tokenMatcher } from './lib/name-boundary.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const p = (...parts) => resolve(ROOT, ...parts);
@@ -35,14 +42,12 @@ function check(label, ok, detail = '') {
 
 const section = (name) => console.log(`\n${name}`);
 
-/** Aggressive normalisation: NFKD, strip combining marks, casefold, collapse space. */
-const flatten = (s) =>
-  s
-    .normalize('NFKD')
-    .replace(/\p{M}/gu, '')
-    .replace(/[İı]/g, 'i')
-    .toLowerCase()
-    .replace(/\s+/g, ' ');
+/**
+ * Aggressive normalisation: NFKD, strip combining marks, casefold, collapse space, and
+ * treat underscores as separators. Shared with the matchers so haystack and needle are
+ * normalised identically. See lib/name-boundary.mjs.
+ */
+const flatten = flattenForMatch;
 
 function listFiles(dir) {
   const out = [];
@@ -93,11 +98,14 @@ section('2. Identified staff and owner names absent from public assets');
 // ---------------------------------------------------------------------------
 
 const allNames = redactionConfig.individuals.flatMap((i) => i.names);
+// Compiled once and reused by both this check and the whole-repo sweep in section 12.
+const nameMatchers = allNames
+  .map((name) => ({ name, re: nameMatcher(name) }))
+  .filter((m) => m.re !== null);
 const nameLeaks = [];
-for (const name of allNames) {
-  const needle = flatten(name);
+for (const { name, re } of nameMatchers) {
   for (const { path, flat } of publicFlat) {
-    if (flat.includes(needle)) nameLeaks.push(`${name} in ${path}`);
+    if (re.test(flat)) nameLeaks.push(`${name} in ${path}`);
   }
 }
 check(
@@ -134,9 +142,12 @@ const PROSE = new Set(
 const reviewerLeaks = [];
 for (const token of reviewerTokens) {
   if (PROSE.has(token)) continue;
-  // Whole-word only: substring matching would flag "makin" inside "making" and
-  // "harin" inside "sharing", drowning real leaks in false positives.
-  const re = new RegExp(`\\b${token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`);
+  // Whole-token only: substring matching would flag "makin" inside "making" and
+  // "harin" inside "sharing", drowning real leaks in false positives. The boundary is
+  // Unicode-aware rather than `\b`, so a token sitting against Sinhala or Tamil script
+  // is not treated as standing alone.
+  const re = tokenMatcher(token);
+  if (!re) continue;
   for (const { path, flat } of publicFlat) {
     if (re.test(flat)) reviewerLeaks.push(`${token} in ${path}`);
   }
@@ -480,8 +491,8 @@ for (const file of trackedList) {
     continue; // unreadable or binary
   }
   const flatRaw = flatten(raw);
-  for (const name of allNames) {
-    if (flatRaw.includes(flatten(name))) trackedLeaks.push(`${name} in ${file}`);
+  for (const { name, re } of nameMatchers) {
+    if (re.test(flatRaw)) trackedLeaks.push(`${name} in ${file}`);
   }
   // Must match the JSON key form, not any mention. docs/DATA_MODEL.md documents
   // "displayName" as a schema field, and dashboard.json names it in

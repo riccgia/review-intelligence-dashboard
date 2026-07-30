@@ -33,7 +33,7 @@ Requires Node 18+. Nothing to install.
 index.html               the report shell: executive opening, 11 sections, contents rail, filter band
 robots.txt               crawler guidance only (see Privacy boundary)
 css/
-  tokens.css             design tokens: primitive -> semantic -> component
+  tokens.css             design tokens: primitive -> semantic -> component; light-only
   base.css               reset, typography, focus, motion, print
   report.css             layout and components
 js/
@@ -126,6 +126,11 @@ The repository must be public for free GitHub Pages. Everything committed become
 fetchable URL — including `docs/` and `tools/` — which is acceptable only because the
 whole-repo name sweep verifies no tracked file contains an identified name.
 
+For the same reason, **local AI tooling is not published**. `.claude/` and `.impeccable/`
+are gitignored and untracked: they are development aids, not part of the report, and there
+is no reason for a client deliverable to serve them. They are also inputs the name sweep
+would otherwise have to clear, which is work the report gains nothing from.
+
 1. Confirm the working tree is clean and the checks pass (see the checklist below).
 2. Create the repository on GitHub and add it as a remote.
 3. Commit and push to `main`.
@@ -203,8 +208,9 @@ should be treated as a first-pass estimate until it has.
 
 ```bash
 node tools/test-redaction.mjs        #  31  redaction rules
+node tools/test-name-boundary.mjs    #  70  verifier name matching, token boundaries
 node tools/verify-public-data.mjs    #  72  privacy and build integrity
-node tools/check-a11y.mjs            # 118  accessibility, responsive, tokens, contrast, art direction
+node tools/check-a11y.mjs            # 128  accessibility, responsive, tokens, contrast, art direction
 node tools/check-render.mjs          #  47  section render smoke tests, executive opening
 node tools/check-derive.mjs          #  77  derivation, filters, URL state, performance
 node tools/check-sections.mjs        # 137  sections 1-5, experience map, charts, chart lifecycle
@@ -214,42 +220,65 @@ node tools/check-phase7.mjs          # 123  review explorer, pagination, search,
 
 ### Browser testing actually performed
 
-**Scope note.** The axe-core, layout and screenshot results below were produced against the
-build *before* the visual art-direction pass (executive opening, experience map, 90-day
-agenda, pull quotes). They have **not** been re-run since. What was re-verified after that
-pass, in real Chrome: the rendered markup of the executive opening, the experience map, the
-agenda and the pull quotes, screenshotted at 1200 and 1440 px and reviewed by eye. Contrast
-for every new token pair is computed from the tokens by `tools/check-a11y.mjs`, including
-text on each tinted region; the lowest text pair is 4.63:1 and the lowest graphical pair
-3.42:1. **A fresh axe-core run and a repeat of the four-width layout measurement are
-outstanding.**
+**Scope note.** The responsive, runtime and structural results below were re-measured in
+real Chrome against the current build, *after* the visual art-direction pass and after the
+control-boundary contrast change. **The axe-core run is the one item that has not been
+repeated** — the figures quoted for it are from the earlier, pre-art-direction build and
+are labelled as such.
 
-Real Chrome (Windows Chrome via WSL interop), headless, against the local preview server:
+Real Chrome (Windows Chrome via WSL interop), headless, against the local preview server.
+Measurements were taken inside a same-origin iframe sized to each width, which reports the
+document's own `scrollWidth`/`clientWidth` rather than a screenshot crop.
 
-- **axe-core 4.10.2 against the rendered DOM** at 375, 768, 1024 and 1440 px —
-  **0 violations** at every width. One `incomplete` result remains: axe could not
-  automatically determine colour contrast for some nodes. Contrast was therefore computed
-  independently from the tokens (see `tools/check-a11y.mjs`); every text pair clears
-  4.5:1, the lowest being 4.56:1.
-- **Layout measurement at all four widths** — `documentElement.scrollWidth` equals
-  `clientWidth` at every width, so there is no horizontal body scroll. Wide tables scroll
-  inside their own containers, as intended.
-- **Runtime errors** — zero uncaught errors captured while loading and rendering.
-- **Subpath loading** — the tracked files were served under
-  `/review-intelligence-dashboard/` and rendered correctly in Chrome.
-- **Screenshots** at 375, 768, 1024 and 1440 px, reviewed by eye.
+Re-measured against the current build:
+
+- **Responsive layout at 375, 414, 768, 1024, 1280 and 1440 px** —
+  `documentElement.scrollWidth` equals `clientWidth` at every width, so there is no
+  horizontal body scroll. Additionally, **zero elements** have a right edge past the
+  viewport outside an intentional `.scroll-x` container. Wide tables scroll inside their
+  own containers, as intended.
+- **Runtime errors** — zero uncaught errors, zero unhandled rejections and zero
+  `console.error` calls captured while loading, rendering and mounting the filters.
+- **Reduced motion** — under `--force-prefers-reduced-motion`, **zero elements** report a
+  running animation or a non-zero transition duration. The guards are verified at runtime,
+  not only in source.
+- **Structure** — 41 headings with no skipped levels, exactly one `h1`, zero controls
+  without an accessible name among 147 focusable elements, zero positive `tabindex`, zero
+  duplicate ids, zero dangling `aria-controls`, all 15 tables captioned with scoped `th`,
+  and all three canvases carrying `role="img"` with a descriptive label.
+- **Touch targets** — every interactive target clears 44×44 px at its *effective* size
+  (for a checkbox, the wrapping label that activates it).
+- **Screenshots** at 375, 768, 1024 and 1440 px, reviewed by eye. Note that a headless
+  `--window-size` screenshot crops rather than reflows; the iframe measurement above is the
+  authoritative overflow result.
+
+Not repeated since the art-direction pass:
+
+- **axe-core 4.10.2 against the rendered DOM** at 375, 768, 1024 and 1440 px reported
+  **0 violations** at every width — but that run predates the executive opening, experience
+  map, 90-day agenda, pull quotes and the control-boundary change. One `incomplete` result
+  remained: axe could not automatically determine colour contrast for some nodes.
+
+Contrast is computed independently from the tokens by `tools/check-a11y.mjs` on every run,
+including text on each tinted region and the control boundaries. Every text pair clears
+4.5:1, the lowest being 4.59:1; the control border clears 3:1 against both the control fill
+(3.35:1) and the page (3.21:1); the lowest graphical pair is 3.42:1. Note that axe's
+`color-contrast` rule evaluates text only and does not assess WCAG 1.4.11 boundaries, so a
+green axe run is not evidence about control borders.
 
 ### Testing NOT performed
 
 Stated plainly rather than assumed:
 
+- **No fresh axe-core run.** See the scope note above. The last run is stale.
 - **No screen-reader test.** No JAWS, NVDA or VoiceOver session was run. ARIA attributes,
   landmarks, heading order and disclosure state were verified structurally and by axe,
   which is not the same thing.
-- **No manual keyboard walkthrough in a live browser.** Focus order, focus visibility and
-  disclosure behaviour were verified in source and by axe rules, not by tabbing through the
-  page by hand.
+- **No manual keyboard walkthrough in a live browser.** Focus order was verified as DOM
+  order with no positive `tabindex`, and focus visibility in source and by axe rules — not
+  by tabbing through the page by hand.
 - **No testing in Firefox or Safari**, and none on a real mobile device or touch screen.
+  The 375 px results above come from Chrome, not from a phone.
 - **No classifier validation** — see above.
 
 ---
@@ -264,7 +293,7 @@ node tools/build-public-data.mjs
 node tools/verify-public-data.mjs
 
 # 2. Run every check suite (all must report 0 failed)
-for t in test-redaction check-a11y check-render check-derive \
+for t in test-redaction test-name-boundary check-a11y check-render check-derive \
          check-sections check-phase6 check-phase7; do node tools/$t.mjs | tail -1; done
 
 # 3. Confirm no private file is tracked

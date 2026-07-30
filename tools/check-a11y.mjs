@@ -482,7 +482,22 @@ const pairs = [
   ['neutral stroke on neutral tint (non-text, 3:1)', hex('slate-500'), hex('slate-50'), 3],
   ['positive rule on paper (non-text, 3:1)', hex('green-700'), paper, 3],
   ['negative rule on paper (non-text, 3:1)', hex('red-700'), paper, 3],
-  ['rule-strong on paper (non-text, 1.4:1)', hex('grey-300'), paper, 1.4],
+
+  // Dividers are decorative and carry no contrast obligation. This assertion records
+  // that the faintness is deliberate, not an oversight.
+  ['rule-strong on paper (divider, decorative)', hex('grey-300'), paper, 1.4],
+
+  // Control boundaries are NOT decorative. The border of an input, select, date field or
+  // button is the visual information that identifies it as operable, so WCAG 1.4.11
+  // requires 3:1 — and against both surfaces a control can sit on, because the border
+  // separates the control's own fill from the page behind it. This pair is the reason
+  // --control-border exists as a token distinct from --rule-strong.
+  ['control border on control fill (WCAG 1.4.11, 3:1)', hex('grey-400'), surface, 3],
+  ['control border on paper (WCAG 1.4.11, 3:1)', hex('grey-400'), paper, 3],
+
+  // The focus ring must also clear 3:1 against everything it can be drawn over.
+  ['focus ring on paper (non-text, 3:1)', hex('teal-700'), paper, 3],
+  ['focus ring on control fill (non-text, 3:1)', hex('teal-700'), surface, 3],
 ];
 
 for (const [label, fg, bg, min] of pairs) {
@@ -498,6 +513,43 @@ for (const [label, fg, bg, min] of pairs) {
 const warmAsText = [...stripComments(`${base}\n${report}`).matchAll(/(?<![-a-z])color:\s*var\(--warm\)/g)];
 check('--warm is never used as a text colour', warmAsText.length === 0,
   `${warmAsText.length} uses — border-color and background are the permitted properties`);
+
+// The divider/boundary separation is a token-level rule, so it is asserted at token level
+// rather than trusted. A control outlined with --rule-strong would sit at 1.53:1 and fail
+// WCAG 1.4.11 while every computed pair above still passed — which is exactly how the
+// original defect survived both this suite and an axe run.
+const CONTROL_SELECTOR = /(^|[\s,>+~])(button|input|select|textarea)\b|\[type=/;
+const rulesets = [...stripComments(`${base}\n${report}`).matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+const controlRulesets = rulesets.filter(
+  ([, selector, body]) => CONTROL_SELECTOR.test(selector) && /(?:^|[\s;])border(?:-[a-z]+)?:/.test(body),
+);
+const strongOnControls = controlRulesets.filter(([, , body]) => body.includes('var(--rule-strong)'));
+check(
+  'no control boundary is drawn with a divider token',
+  strongOnControls.length === 0,
+  strongOnControls.length
+    ? `${strongOnControls.length} ruleset(s) outline a control with --rule-strong`
+    : `${controlRulesets.length} control ruleset(s) with a border checked`,
+);
+
+const controlBorderUses = [...stripComments(`${base}\n${report}`).matchAll(/var\(--control-border\)/g)];
+check('--control-border is actually applied to controls', controlBorderUses.length >= 4,
+  `${controlBorderUses.length} uses`);
+
+// Light-only is a stated decision. Declaring it means the browser paints native controls
+// and scrollbars in light chrome on a dark-mode OS instead of leaving them dark on cream.
+check('color-scheme is explicitly light', /color-scheme:\s*light\s*;/.test(stripComments(tokens)));
+check('no dark theme is introduced', !/prefers-color-scheme/.test(stripComments(`${tokens}\n${base}\n${report}`)));
+
+// Every interactive target clears 44px. The executive findings' links are standalone,
+// on their own line, so WCAG 2.5.8's inline exception does not cover them.
+const execLink = stripComments(report).match(/\.exec__finding-link\s*\{([^}]*)\}/);
+check('.exec__finding-link declares a 44px minimum target',
+  !!execLink && /min-height:\s*44px/.test(execLink[1]),
+  execLink ? 'min-height present' : 'rule not found');
+check('.exec__finding-link is not restyled as a button or chip',
+  !!execLink && !/background:|border-radius:|border:\s*(?!0)/.test(execLink[1]),
+  'no fill, radius or box border');
 
 // ---------------------------------------------------------------------------
 

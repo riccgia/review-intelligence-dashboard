@@ -26,3 +26,10 @@ private/
 
 # Private build reports (contain pre-redaction text)
 build-reports/
+
+# Local design-tooling state (live-mode sessions, hook cache). Not part of the site,
+# and this repository is public — everything committed becomes a fetchable URL.
+.impeccable/
+
+# Local AI tooling, never publish
+.claude/
