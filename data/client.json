@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "client": {
+    "id": "leisure-land-sri-lanka",
+    "name": "Leisure Land",
+    "industry": "Hospitality & Leisure",
+    "categories": [
+      "Hotel",
+      "Water park"
+    ],
+    "location": {
+      "address": "Leisure Land, Kalahe Wanchawala, Sri Lanka",
+      "countryCode": "LK",
+      "lat": 6.0310407,
+      "lng": 80.2689841
+    },
+    "publicProfileUrl": "https://www.google.com/maps/search/?api=1&query=Leisure%20Land&query_place_id=ChIJt5RcRnpy4ToRx7ubNibTwrg",
+    "imageUrl": "https://lh3.googleusercontent.com/gps-cs-s/AHRPTWm1mrTccyz8O2GroE2ypQcaSQKSMQH1HzMBKAk5-cmjZoV8S26mwRu1IZGRJUpsD0-dLU6P6wgd_fOqGBs8F1P-BsQ9GQGoUjDPbpr3fcYHlF5Dodtt1w4PM02vaBQklvhPO99l1g=w408-h725-k-no"
+  },
+  "dataset": {
+    "generatedAt": "2026-07-30T07:53:22.584Z",
+    "sourceRecordCount": 1100,
+    "reportedGoogleReviewCount": 1089,
+    "reportedGoogleScore": 4.2,
+    "sources": {
+      "Google": 1076,
+      "Tripadvisor": 24
+    }
+  },
+  "dashboard": {
+    "title": "Review Intelligence",
+    "defaultPeriod": "all",
+    "showReviewerNames": false,
+    "showReviewImages": false
+  }
+}

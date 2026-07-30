@@ -1,0 +1,28 @@
+# Private and intermediate data
+source-data/
+
+# Local files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+
+# Logs
+*.log
+
+# Private canonical inputs — never commit.
+# analysis.json is included because one theme evidence quote contains a staff name.
+# Canonical files must stay byte-for-byte intact, so the file cannot be scrubbed and is
+# withheld instead. The redacted public/data/dashboard.json built from it carries the
+# same content safely. See docs/DATA_PIPELINE.md.
+data/reviews.enriched.json
+data/taxonomy.json
+data/analysis.json
+source-data/
+
+# Private build inputs (names of identified individuals)
+private/
+
+# Private build reports (contain pre-redaction text)
+build-reports/

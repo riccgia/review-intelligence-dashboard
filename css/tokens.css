@@ -1,0 +1,107 @@
+/* ============================================================================
+   Design tokens — Swiss / editorial management report
+   Light mode only for version 1. No dark values are authored or claimed.
+
+   Three layers, in order:
+     1. primitive  raw values, no meaning
+     2. semantic   role in the document
+     3. component  per-block values, defined alongside components in report.css
+
+   Two rules that must hold:
+     - No raw hex outside this file.
+     - Brand/chrome colour and data-encoding colour never share a token. A button and
+       a negative figure must not be the same hue, or the colour stops carrying meaning.
+   ============================================================================ */
+
+:root {
+  /* -- 1. Primitives ------------------------------------------------------- */
+
+  /* Neutral ramp. The foundation has no hue identity of its own. */
+  --grey-50: #fafafa;
+  --grey-0: #ffffff;
+  --grey-200: #e4e4e7;
+  --grey-300: #c7c7cc;
+  --grey-500: #64748b;
+  --grey-700: #3f3f46;
+  --grey-900: #18181b;
+
+  /* Data-encoding hues. Darkened from their conventional values so each one is
+     legible as text on --paper, not only usable as a fill. */
+  --red-700: #b42318;
+  --green-800: #15703b;
+  --slate-500: #6b7280;
+
+  /* Single client colour. Swap this one value per client. */
+  --blue-700: #0369a1;
+
+  /* Type scale — 1.25 ratio from a 16px base, rounded to whole pixels. */
+  --size-100: 0.75rem;  /* 12px  captions, table labels */
+  --size-200: 0.875rem; /* 14px  secondary prose, notes */
+  --size-300: 1rem;     /* 16px  body */
+  --size-400: 1.125rem; /* 18px  lead paragraph */
+  --size-500: 1.375rem; /* 22px  section heading */
+  --size-600: 1.75rem;  /* 28px  report title */
+  --size-700: 2.25rem;  /* 36px  masthead */
+
+  /* Spacing — 4px base, modular. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* -- 2. Semantic --------------------------------------------------------- */
+
+  /* Surfaces and ink */
+  --paper: var(--grey-50);
+  --surface: var(--grey-0);
+  --ink: var(--grey-900);        /* primary text and headings */
+  --ink-2: var(--grey-700);      /* secondary prose */
+  --ink-3: var(--grey-500);      /* captions, labels, metadata */
+
+  /* Structure. Hairline rules do the work that cards and shadows would. */
+  --rule: var(--grey-200);
+  --rule-strong: var(--grey-300);
+
+  /* Chrome only: links, active states, section markers. Never applied to data. */
+  --client-accent: var(--blue-700);
+
+  /* Data encoding only: never applied to chrome. Every use is paired with a word,
+     a sign, or a column position, so colour is never the sole carrier of meaning. */
+  --value-negative: var(--red-700);
+  --value-positive: var(--green-800);
+  --value-neutral: var(--slate-500);
+
+  /* Typography. System stack — no webfont request, nothing blocking first paint,
+     and no third-party font host receiving a request from the published page. */
+  --font-text: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+  --font-num: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  --leading-tight: 1.2;   /* headings */
+  --leading-normal: 1.55; /* body prose */
+
+  /* Measure. Prose stays readable; tables may exceed this inside their own
+     scroll container. */
+  --measure: 68ch;
+  --page-max: 78rem;
+
+  /* Geometry. Zero radius is the editorial default; 2px only on form controls,
+     where a hard corner reads as broken rather than deliberate. */
+  --radius-none: 0;
+  --radius-control: 2px;
+  --hairline: 1px;
+
+  /* Motion. Colour transitions on interactive elements only. Every use is wrapped
+     in a prefers-reduced-motion guard in base.css. */
+  --duration: 150ms;
+  --easing: ease-out;
+
+  /* Focus */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+}

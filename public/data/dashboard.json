@@ -1,0 +1,3024 @@
+{
+  "schemaVersion": "1.0.0",
+  "buildVersion": "2.0.0",
+  "client": {
+    "id": "leisure-land-sri-lanka",
+    "name": "Leisure Land",
+    "industry": "Hospitality & Leisure",
+    "categories": [
+      "Hotel",
+      "Water park"
+    ],
+    "location": {
+      "address": "Leisure Land, Kalahe Wanchawala, Sri Lanka",
+      "countryCode": "LK",
+      "lat": 6.0310407,
+      "lng": 80.2689841
+    },
+    "publicProfileUrl": "https://www.google.com/maps/search/?api=1&query=Leisure%20Land&query_place_id=ChIJt5RcRnpy4ToRx7ubNibTwrg"
+  },
+  "dashboard": {
+    "title": "Review Intelligence",
+    "defaultPeriod": "all",
+    "showReviewerNames": false,
+    "showReviewImages": false
+  },
+  "dataset": {
+    "generatedAt": "2026-07-30T07:53:22.584Z",
+    "totalReviews": 1100,
+    "writtenReviews": 654,
+    "starOnlyReviews": 446,
+    "semanticCoverage": 0.5945,
+    "dateStart": "2018-01-02",
+    "dateEnd": "2026-07-27",
+    "sources": {
+      "Google": 1076,
+      "Tripadvisor": 24
+    },
+    "ratingDistribution": {
+      "1": 122,
+      "2": 29,
+      "3": 68,
+      "4": 188,
+      "5": 693
+    },
+    "methodologyNote": "Semantic metrics cover written reviews only. Rating metrics cover all normalized reviews.",
+    "googlePublished": {
+      "score": 4.2,
+      "reviewCount": 1089,
+      "note": "Published by Google for this business. Covers Google reviews only."
+    },
+    "googleCaptured": {
+      "reviewCount": 1076,
+      "notCaptured": 13,
+      "notCapturedShare": 0.0119,
+      "note": "Google reviews present in this dataset."
+    },
+    "blended": {
+      "averageRating": 4.183,
+      "reviewCount": 1100,
+      "sources": {
+        "Google": 1076,
+        "Tripadvisor": 24
+      },
+      "note": "This dataset's own cross-source average. It is not the Google rating and does not appear on Google."
+    }
+  },
+  "narrative": {
+    "headline": "Strong leisure-day proposition with material inconsistency in accommodation, hygiene, rules and service recovery.",
+    "strengths": [
+      {
+        "themeId": "overall_experience",
+        "theme": "Overall experience",
+        "positiveMentions": 443,
+        "mentions": 510,
+        "positiveShare": 0.8686,
+        "averageRatingWhenMentioned": 4.239
+      },
+      {
+        "themeId": "activities_entertainment",
+        "theme": "Activities & entertainment",
+        "positiveMentions": 269,
+        "mentions": 326,
+        "positiveShare": 0.8252,
+        "averageRatingWhenMentioned": 4.129
+      },
+      {
+        "themeId": "service_hospitality",
+        "theme": "Service & hospitality",
+        "positiveMentions": 269,
+        "mentions": 331,
+        "positiveShare": 0.8127,
+        "averageRatingWhenMentioned": 4.166
+      },
+      {
+        "themeId": "food_drink",
+        "theme": "Food & drink",
+        "positiveMentions": 235,
+        "mentions": 296,
+        "positiveShare": 0.7939,
+        "averageRatingWhenMentioned": 4.155
+      },
+      {
+        "themeId": "pool_water_quality",
+        "theme": "Pool & water quality",
+        "positiveMentions": 216,
+        "mentions": 261,
+        "positiveShare": 0.8276,
+        "averageRatingWhenMentioned": 4.126
+      },
+      {
+        "themeId": "location_environment",
+        "theme": "Location & environment",
+        "positiveMentions": 160,
+        "mentions": 189,
+        "positiveShare": 0.8466,
+        "averageRatingWhenMentioned": 4.265
+      },
+      {
+        "themeId": "rooms_accommodation",
+        "theme": "Rooms & accommodation",
+        "positiveMentions": 148,
+        "mentions": 194,
+        "positiveShare": 0.7629,
+        "averageRatingWhenMentioned": 3.985
+      },
+      {
+        "themeId": "value",
+        "theme": "Value for money",
+        "positiveMentions": 91,
+        "mentions": 117,
+        "positiveShare": 0.7778,
+        "averageRatingWhenMentioned": 3.923
+      }
+    ],
+    "risks": [
+      {
+        "themeId": "food_drink",
+        "theme": "Food & drink",
+        "negativeMentions": 46,
+        "mentions": 296,
+        "negativeShare": 0.1554,
+        "averageRatingWhenMentioned": 4.155
+      },
+      {
+        "themeId": "overall_experience",
+        "theme": "Overall experience",
+        "negativeMentions": 41,
+        "mentions": 510,
+        "negativeShare": 0.0804,
+        "averageRatingWhenMentioned": 4.239
+      },
+      {
+        "themeId": "service_hospitality",
+        "theme": "Service & hospitality",
+        "negativeMentions": 39,
+        "mentions": 331,
+        "negativeShare": 0.1178,
+        "averageRatingWhenMentioned": 4.166
+      },
+      {
+        "themeId": "rooms_accommodation",
+        "theme": "Rooms & accommodation",
+        "negativeMentions": 36,
+        "mentions": 194,
+        "negativeShare": 0.1856,
+        "averageRatingWhenMentioned": 3.985
+      },
+      {
+        "themeId": "activities_entertainment",
+        "theme": "Activities & entertainment",
+        "negativeMentions": 36,
+        "mentions": 326,
+        "negativeShare": 0.1104,
+        "averageRatingWhenMentioned": 4.129
+      },
+      {
+        "themeId": "pool_water_quality",
+        "theme": "Pool & water quality",
+        "negativeMentions": 29,
+        "mentions": 261,
+        "negativeShare": 0.1111,
+        "averageRatingWhenMentioned": 4.126
+      },
+      {
+        "themeId": "rules_restrictions",
+        "theme": "Rules & restrictions",
+        "negativeMentions": 25,
+        "mentions": 46,
+        "negativeShare": 0.5435,
+        "averageRatingWhenMentioned": 2.478
+      },
+      {
+        "themeId": "value",
+        "theme": "Value for money",
+        "negativeMentions": 23,
+        "mentions": 117,
+        "negativeShare": 0.1966,
+        "averageRatingWhenMentioned": 3.923
+      }
+    ],
+    "appliesTo": "full dataset",
+    "filterNotice": "Narrative and recommendations reflect the full dataset. Figures elsewhere reflect the active selection."
+  },
+  "themes": {
+    "service_hospitality": {
+      "label": "Service & hospitality",
+      "frequency": {
+        "mentions": 331,
+        "shareOfWrittenReviews": 0.5061
+      },
+      "negativeSignal": {
+        "negativeMentions": 39,
+        "negativeShare": 0.1178,
+        "averageRatingWhenMentioned": 4.166
+      },
+      "managementPriority": "High",
+      "sentimentCounts": {
+        "negative": 39,
+        "mixed": 21,
+        "positive": 269,
+        "neutral": 2
+      },
+      "examples": {
+        "positive": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VPNjg0b0M4MnVXX1BBEAE",
+            "rating": 5,
+            "publishedAt": "2025-06-08T17:06:36.447Z",
+            "evidence": "I had the opportunity to stay in this beautiful property where the nature straight into your bed room.while I was the part of new proposed trail from galle to Rathnapura by the government launching of the fort to forest heritage trail started on 28th may and I did the stage one from galle fort to hiyare reservoir.I am blessed to volunteer to design the whole",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUMxNGFhQ3hBRRAB",
+            "rating": 5,
+            "publishedAt": "2023-12-31T05:01:18.965Z",
+            "evidence": "we visit leisure land with our friends.we did not book.so we went there soo early.but the lady in reception was very kind.she registered us quickly.main thing about this place is most of staff in here are elderly people.they are soo friendly and kind.specially the receptionist he helped us a lot and inform us about everything.we had soo much joy in there.life",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNNbDVMOE9REAE",
+            "rating": 4,
+            "publishedAt": "2019-12-09T03:53:38.264Z",
+            "evidence": "The place was so good for a day out and it is the one and only place to do water sports in down south.Two pools were safe,spacious and well maintained.The lifeguard was so friendly and helped to do water activities.We were warmly welcomed and also the food was delicious.Can enjoy a lot in an environmental friendly atmosphere.",
+            "confidence": 0.98
+          }
+        ],
+        "negative": [
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT201V05uaFZTRXRxUTFKRk1HWXpkazkzYkhkWVduYxAB",
+            "rating": 1,
+            "publishedAt": "2025-06-14T11:37:46.964Z",
+            "evidence": "Food was so bad 👎 customer service also very bad 👎 not worth for price 👎",
+            "confidence": 0.89
+          },
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2swek9IWkZWbGhMYWpsa1gwTlhTRUpKV1hkS2IxRRAB",
+            "rating": 1,
+            "publishedAt": "2026-07-27T12:47:19.658Z",
+            "evidence": "Such a bad experience, the staffs aren't nice, bugs everywhere in the room, it falls from the roof.",
+            "confidence": 0.86
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSURUMXIzWGt3RRAB",
+            "rating": 2,
+            "publishedAt": "2024-05-24T12:16:48.248Z",
+            "evidence": "Extremely poor customer service, specially the manager/ so called owner of the place.",
+            "confidence": 0.84
+          }
+        ],
+        "mixed": [
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUNPb1A2ZjZ3RRAB",
+            "rating": 5,
+            "publishedAt": "2022-05-30T04:50:46.780Z",
+            "evidence": "Great Experience 💪 This is the superb place in Galle area to go for Dayouting with friends 😊 Lots of activities to do with adventure games.We enjoyed more.Resonable package for outing.wonderful hospitality with friendly staff.Specially that uncle who gave refreshments and lunch.Highly recommend this place.Wanna go for one time more.Make sure it not will be a",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURfbk1uZEVBEAE",
+            "rating": 5,
+            "publishedAt": "2025-01-22T11:26:08.470Z",
+            "evidence": "Calm and peaceful location.clean pool and beautiful rooms.food items also good.a good place to enjoy with family and friends.customer friendly staff But the person who to talked to customers to book there room is very bad.don't know to talk with people ..poor service from receptionist.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUQtdmMyLXdRRRAB",
+            "rating": 3,
+            "publishedAt": "2022-12-07T13:49:07.050Z",
+            "evidence": "The place and surroundings are wonderful and calm but overloaded crowd (they are entering more customers, more than the fair capacity) and bad food ()not fresh and tasty) and staff service is terrible",
+            "confidence": 0.98
+          }
+        ],
+        "neutral": [
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUNDdy1MZG1BRRAB",
+            "rating": 3,
+            "publishedAt": "2020-09-01T19:36:47.127Z",
+            "evidence": "The Managment was not that much Flexible(Must get a Confirmation before Arrival all your requirements from Staff/ Owner) when we compare equal Locations on sites...",
+            "confidence": 0.48
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNvcmZpb1lnEAE",
+            "rating": 3,
+            "publishedAt": "2019-02-23T07:24:50.173Z",
+            "evidence": "costumer service is somewhat fair.",
+            "confidence": 0.48
+          }
+        ]
+      }
+    },
+    "food_drink": {
+      "label": "Food & drink",
+      "frequency": {
+        "mentions": 296,
+        "shareOfWrittenReviews": 0.4526
+      },
+      "negativeSignal": {
+        "negativeMentions": 46,
+        "negativeShare": 0.1554,
+        "averageRatingWhenMentioned": 4.155
+      },
+      "managementPriority": "Medium",
+      "sentimentCounts": {
+        "negative": 46,
+        "positive": 235,
+        "mixed": 11,
+        "neutral": 4
+      },
+      "examples": {
+        "positive": [
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUMxNGFhQ3hBRRAB",
+            "rating": 5,
+            "publishedAt": "2023-12-31T05:01:18.965Z",
+            "evidence": "we visit leisure land with our friends.we did not book.so we went there soo early.but the lady in reception was very kind.she registered us quickly.main thing about this place is most of staff in here are elderly people.they are soo friendly and kind.specially the receptionist he helped us a lot and inform us about everything.we had soo much joy in there.life",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNNbDVMOE9REAE",
+            "rating": 4,
+            "publishedAt": "2019-12-09T03:53:38.264Z",
+            "evidence": "The place was so good for a day out and it is the one and only place to do water sports in down south.Two pools were safe,spacious and well maintained.The lifeguard was so friendly and helped to do water activities.We were warmly welcomed and also the food was delicious.Can enjoy a lot in an environmental friendly atmosphere.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnTUNvLWRfS1VREAE",
+            "rating": 5,
+            "publishedAt": "2025-04-18T14:19:34.907Z",
+            "evidence": "We went this place with my friends it's wonderful place to have fun with our friends and family they have some adventures in the pool section and they have 2 packages we take day package it's very fair price it's included welcome drink, evening coffee and normal lunch And the food was delicious I highly recommend this",
+            "confidence": 0.98
+          }
+        ],
+        "negative": [
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT201V05uaFZTRXRxUTFKRk1HWXpkazkzYkhkWVduYxAB",
+            "rating": 1,
+            "publishedAt": "2025-06-14T11:37:46.964Z",
+            "evidence": "Food was so bad 👎 customer service also very bad 👎 not worth for price 👎",
+            "confidence": 0.89
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VPWDA4OG01d3Vtb2J3EAE",
+            "rating": 1,
+            "publishedAt": "2026-05-29T23:59:59.999Z",
+            "evidence": "We got breakfast included however it was terrible quality, and given the state of the rooms I was scared to even eat their food.|Very disappointed with our stay.",
+            "confidence": 0.88
+          },
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2t4eFYxaEVXWEZqUTFKNFlrVlFlVFZhTFdsVFFVRRAB",
+            "rating": 4,
+            "publishedAt": "2026-05-23T07:10:00.496Z",
+            "evidence": "The noodles, fried rice, and pasta were disappointing.",
+            "confidence": 0.87
+          }
+        ],
+        "mixed": [
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUNPb1A2ZjZ3RRAB",
+            "rating": 5,
+            "publishedAt": "2022-05-30T04:50:46.780Z",
+            "evidence": "Great Experience 💪 This is the superb place in Galle area to go for Dayouting with friends 😊 Lots of activities to do with adventure games.We enjoyed more.Resonable package for outing.wonderful hospitality with friendly staff.Specially that uncle who gave refreshments and lunch.Highly recommend this place.Wanna go for one time more.Make sure it not will be a",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURfbk1uZEVBEAE",
+            "rating": 5,
+            "publishedAt": "2025-01-22T11:26:08.470Z",
+            "evidence": "Calm and peaceful location.clean pool and beautiful rooms.food items also good.a good place to enjoy with family and friends.customer friendly staff But the person who to talked to customers to book there room is very bad.don't know to talk with people ..poor service from receptionist.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNmNVBlcmJnEAE",
+            "rating": 5,
+            "publishedAt": "2024-12-26T08:18:58.411Z",
+            "evidence": "Wonderful place to have day out with friends or family with their well planned pool activities and adventures with their exceptional buffet lunch and a black coffee perfect and worthy place to bust some stress from our hectic routine 🙌",
+            "confidence": 0.98
+          }
+        ],
+        "neutral": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURtNGNiOGNnEAE",
+            "rating": 3,
+            "publishedAt": "2022-01-31T05:24:05.846Z",
+            "evidence": "We can't comment on the breakfast/food, unfortunately.",
+            "confidence": 0.51
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSURNaHNXUzVRRRAB",
+            "rating": 3,
+            "publishedAt": "2019-12-28T03:47:12.852Z",
+            "evidence": "Lunch were ok but service and dining area needs a massive improvement.",
+            "confidence": 0.48
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNLeE96QkFnEAE",
+            "rating": 3,
+            "publishedAt": "2021-03-28T14:13:01.290Z",
+            "evidence": "Food was also ok.",
+            "confidence": 0.48
+          }
+        ]
+      }
+    },
+    "value": {
+      "label": "Value for money",
+      "frequency": {
+        "mentions": 117,
+        "shareOfWrittenReviews": 0.1789
+      },
+      "negativeSignal": {
+        "negativeMentions": 23,
+        "negativeShare": 0.1966,
+        "averageRatingWhenMentioned": 3.923
+      },
+      "managementPriority": null,
+      "sentimentCounts": {
+        "negative": 23,
+        "positive": 91,
+        "mixed": 2,
+        "neutral": 1
+      },
+      "examples": {
+        "positive": [
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUMxNGFhQ3hBRRAB",
+            "rating": 5,
+            "publishedAt": "2023-12-31T05:01:18.965Z",
+            "evidence": "we visit leisure land with our friends.we did not book.so we went there soo early.but the lady in reception was very kind.she registered us quickly.main thing about this place is most of staff in here are elderly people.they are soo friendly and kind.specially the receptionist he helped us a lot and inform us about everything.we had soo much joy in there.life",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnTUN3aXZTdHpnRRAB",
+            "rating": 5,
+            "publishedAt": "2025-03-13T23:59:59.999Z",
+            "evidence": "The property is absolutely beautiful, with lush greenery and a peaceful atmosphere that's perfect for relaxing with friends and family.||The day outing package is very reasonably priced and includes a welcome drink, a delicious lunch, and access to their lovely swimming pool.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURCNjVDaUhBEAE",
+            "rating": 5,
+            "publishedAt": "2023-01-29T05:21:55.741Z",
+            "evidence": "A place to chill and retreat, wilderness all around, we came here as a family with our 1 yo and we loved it, the staff were amazing and for a very good price we had excellent meals every day.",
+            "confidence": 0.98
+          }
+        ],
+        "negative": [
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT201V05uaFZTRXRxUTFKRk1HWXpkazkzYkhkWVduYxAB",
+            "rating": 1,
+            "publishedAt": "2025-06-14T11:37:46.964Z",
+            "evidence": "Food was so bad 👎 customer service also very bad 👎 not worth for price 👎",
+            "confidence": 0.89
+          },
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT21WbmNYVjBTR1ZXTW1sQ1NsTjNNMGt3VHpsNmEzYxAB",
+            "rating": 1,
+            "publishedAt": "2026-07-27T11:00:45.682Z",
+            "evidence": "Definitely not worth the high price tag if you are visiting with a group of friends looking to unwind.",
+            "confidence": 0.85
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUQ5X1AtbkRREAE",
+            "rating": 1,
+            "publishedAt": "2024-03-14T14:25:28.410Z",
+            "evidence": "Not worth for the money because some activities were closed but price is same 😂",
+            "confidence": 0.85
+          }
+        ],
+        "mixed": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURNaXFHZlpREAE",
+            "rating": 1,
+            "publishedAt": "2019-12-25T09:53:01.014Z",
+            "evidence": "Pools, available activities and pool attendant are good BUT the attitude of the owner - CEO (Chief Excusing Officer) giving lame excuses to all the mishaps, bad lunch and worse food serving area are not worth for the price",
+            "confidence": 0.96
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNmNVBlcmJnEAE",
+            "rating": 5,
+            "publishedAt": "2024-12-26T08:18:58.411Z",
+            "evidence": "Wonderful place to have day out with friends or family with their well planned pool activities and adventures with their exceptional buffet lunch and a black coffee perfect and worthy place to bust some stress from our hectic routine 🙌",
+            "confidence": 0.93
+          }
+        ],
+        "neutral": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNvcmZpb1lnEAE",
+            "rating": 3,
+            "publishedAt": "2019-02-23T07:24:50.173Z",
+            "evidence": "costumer service is somewhat fair.",
+            "confidence": 0.48
+          }
+        ]
+      }
+    },
+    "cleanliness_hygiene": {
+      "label": "Cleanliness & hygiene",
+      "frequency": {
+        "mentions": 79,
+        "shareOfWrittenReviews": 0.1208
+      },
+      "negativeSignal": {
+        "negativeMentions": 14,
+        "negativeShare": 0.1772,
+        "averageRatingWhenMentioned": 3.709
+      },
+      "managementPriority": "High",
+      "sentimentCounts": {
+        "negative": 14,
+        "mixed": 4,
+        "positive": 60,
+        "neutral": 1
+      },
+      "examples": {
+        "positive": [
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSURXcUx1SXhBRRAB",
+            "rating": 5,
+            "publishedAt": "2022-03-14T04:54:22.410Z",
+            "evidence": "Very clean place with a magical,lovely environment.staff was very helpful and kind.specially i should not forget to mention \"A staff member\" who helped us in every possible way during our short stay.he is a very kind person ❤ Definitely we will visit this place again and again.thanx for the hospitality.",
+            "confidence": 0.93
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUR4ODhXdkVBEAE",
+            "rating": 5,
+            "publishedAt": "2023-06-14T18:25:25.960Z",
+            "evidence": "We had a memorable weekend with my family stay in this hotel , delicious food ,very clean rooms ,the hotel staff is very honest and helpful i found a special things there the manegment maintain theirs discipline,supper I like to thanks all of u ,I highly recommended this hotel specialy for family tour",
+            "confidence": 0.93
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnTURRaV9UcThRRRAB",
+            "rating": 5,
+            "publishedAt": "2025-03-14T05:47:08.884Z",
+            "evidence": "I decided to book this place with my bestfriends for my birthday it was going so well , really fun equipment, they even upgraded our room which was so perfectly clean and comfy with a balcony overlooking fields and a private pool , the beds are unbelievably dreamy.",
+            "confidence": 0.93
+          }
+        ],
+        "negative": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VPWDA4OG01d3Vtb2J3EAE",
+            "rating": 1,
+            "publishedAt": "2026-05-29T23:59:59.999Z",
+            "evidence": "There were no chairs to sit on around the pool and during the day the pool is overcrowded with locals using a day pass.|Our room was infested with COCKROACHES and spider webs.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VNRFMtWXFkdnFPQjlBRRAB",
+            "rating": 1,
+            "publishedAt": "2025-05-25T23:59:59.999Z",
+            "evidence": "|Our room was infested with COCKROACHES and spider webs.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJaVZzX3JRb04yRmdnRRAB",
+            "rating": 1,
+            "publishedAt": "2025-05-26T01:04:31.755Z",
+            "evidence": "Our room was infested with COCKROACHES and spider webs.",
+            "confidence": 0.98
+          }
+        ],
+        "mixed": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURfbk1uZEVBEAE",
+            "rating": 5,
+            "publishedAt": "2025-01-22T11:26:08.470Z",
+            "evidence": "Calm and peaceful location.clean pool and beautiful rooms.food items also good.a good place to enjoy with family and friends.customer friendly staff But the person who to talked to customers to book there room is very bad.don't know to talk with people ..poor service from receptionist.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2tSTmFERlVWM0pVZERKRllrUnpPV3RMY0hnMldVRRAB",
+            "rating": 1,
+            "publishedAt": "2026-07-27T10:38:44.330Z",
+            "evidence": "There were a lot of bugs falling from the ceiling, making the room uncomfortable and unhygienic.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnTURvcjlMV0VnEAE",
+            "rating": 2,
+            "publishedAt": "2023-08-23T23:59:59.999Z",
+            "evidence": "| Room in a bad state, cleanliness so-so...",
+            "confidence": 0.8
+          }
+        ],
+        "neutral": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURwLTZxUk53EAE",
+            "rating": 3,
+            "publishedAt": "2023-08-30T03:01:04.797Z",
+            "evidence": "The accommodation are very nice, small village house with open air bathroom.",
+            "confidence": 0.48
+          }
+        ]
+      }
+    },
+    "facilities_maintenance": {
+      "label": "Facilities & maintenance",
+      "frequency": {
+        "mentions": 92,
+        "shareOfWrittenReviews": 0.1407
+      },
+      "negativeSignal": {
+        "negativeMentions": 21,
+        "negativeShare": 0.2283,
+        "averageRatingWhenMentioned": 3.793
+      },
+      "managementPriority": "Medium",
+      "sentimentCounts": {
+        "negative": 21,
+        "positive": 66,
+        "mixed": 4,
+        "neutral": 1
+      },
+      "examples": {
+        "positive": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNNbDVMOE9REAE",
+            "rating": 4,
+            "publishedAt": "2019-12-09T03:53:38.264Z",
+            "evidence": "The place was so good for a day out and it is the one and only place to do water sports in down south.Two pools were safe,spacious and well maintained.The lifeguard was so friendly and helped to do water activities.We were warmly welcomed and also the food was delicious.Can enjoy a lot in an environmental friendly atmosphere.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnTURRaV9UcThRRRAB",
+            "rating": 5,
+            "publishedAt": "2025-03-14T05:47:08.884Z",
+            "evidence": "I decided to book this place with my bestfriends for my birthday it was going so well , really fun equipment, they even upgraded our room which was so perfectly clean and comfy with a balcony overlooking fields and a private pool , the beds are unbelievably dreamy.",
+            "confidence": 0.93
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnTUN3aXZTdHpnRRAB",
+            "rating": 5,
+            "publishedAt": "2025-03-13T23:59:59.999Z",
+            "evidence": "In the evening, we were treated to tea or coffee, which was a nice touch to end the day.||The pool area is fantastic - clean, well-maintained, and perfect for both swimming and enjoying some fun water activities.",
+            "confidence": 0.93
+          }
+        ],
+        "negative": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VPWDA4OG01d3Vtb2J3EAE",
+            "rating": 1,
+            "publishedAt": "2026-05-29T23:59:59.999Z",
+            "evidence": "There were no chairs to sit on around the pool and during the day the pool is overcrowded with locals using a day pass.|Our room was infested with COCKROACHES and spider webs.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJaVZzX3JRb04yRmdnRRAB",
+            "rating": 1,
+            "publishedAt": "2025-05-26T01:04:31.755Z",
+            "evidence": "There were no chairs to sit on around the pool and during the day the pool is overcrowded with locals using a day pass.",
+            "confidence": 0.85
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VNRFMtWXFkdnFPQjlBRRAB",
+            "rating": 1,
+            "publishedAt": "2025-05-25T23:59:59.999Z",
+            "evidence": "There were no chairs to sit on around the pool and during the day the pool is overcrowded with locals using a day pass.",
+            "confidence": 0.85
+          }
+        ],
+        "mixed": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUN1LTd6N2NBEAE",
+            "rating": 4,
+            "publishedAt": "2022-08-07T13:03:20.432Z",
+            "evidence": "Beautiful environment, Superb pools, but restaurant condition is not good",
+            "confidence": 0.85
+          },
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT25CclUybHRURmxvWVdvM1NrVk1WR05OVTJGMWNtYxAB",
+            "rating": 1,
+            "publishedAt": "2025-08-14T19:03:02.356Z",
+            "evidence": "The entrance didn't look like a welcoming villa, more like a construction site.",
+            "confidence": 0.83
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VMcjBqSjIzamNHb0NnEAE",
+            "rating": 1,
+            "publishedAt": "2025-08-10T23:59:59.999Z",
+            "evidence": "The entrance didn't look like a welcoming villa-more like a construction site.",
+            "confidence": 0.83
+          }
+        ],
+        "neutral": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURwLTZxUk53EAE",
+            "rating": 3,
+            "publishedAt": "2023-08-30T03:01:04.797Z",
+            "evidence": "Rooms have air conditioning.",
+            "confidence": 0.48
+          }
+        ]
+      }
+    },
+    "safety": {
+      "label": "Safety",
+      "frequency": {
+        "mentions": 102,
+        "shareOfWrittenReviews": 0.156
+      },
+      "negativeSignal": {
+        "negativeMentions": 5,
+        "negativeShare": 0.049,
+        "averageRatingWhenMentioned": 3.882
+      },
+      "managementPriority": "High",
+      "sentimentCounts": {
+        "positive": 87,
+        "mixed": 8,
+        "negative": 5,
+        "neutral": 2
+      },
+      "examples": {
+        "positive": [
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUMxNGFhQ3hBRRAB",
+            "rating": 5,
+            "publishedAt": "2023-12-31T05:01:18.965Z",
+            "evidence": "we visit leisure land with our friends.we did not book.so we went there soo early.but the lady in reception was very kind.she registered us quickly.main thing about this place is most of staff in here are elderly people.they are soo friendly and kind.specially the receptionist he helped us a lot and inform us about everything.we had soo much joy in there.life",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNNbDVMOE9REAE",
+            "rating": 4,
+            "publishedAt": "2019-12-09T03:53:38.264Z",
+            "evidence": "The place was so good for a day out and it is the one and only place to do water sports in down south.Two pools were safe,spacious and well maintained.The lifeguard was so friendly and helped to do water activities.We were warmly welcomed and also the food was delicious.Can enjoy a lot in an environmental friendly atmosphere.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUM5bWJLdVF3EAE",
+            "rating": 5,
+            "publishedAt": "2024-03-07T04:22:40.892Z",
+            "evidence": "Best place to visit , woow the experience 😍 very friendly staff , and the food is very delicious 😍 , very safe place , if you want to do some adventure visit this place , the view is mind relaxing 🥺",
+            "confidence": 0.98
+          }
+        ],
+        "negative": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnTURvcjlMV0VnEAE",
+            "rating": 2,
+            "publishedAt": "2023-08-23T23:59:59.999Z",
+            "evidence": "| Poorly maintained and dangerous slides.",
+            "confidence": 0.79
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUM4aHFTcGVnEAE",
+            "rating": 1,
+            "publishedAt": "2020-07-04T09:01:25.873Z",
+            "evidence": "No safety measures & no deceipline.",
+            "confidence": 0.75
+          },
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT201aGQyNDVSbm95Y2tGSE1IZHdObVpxYzNGT1ZXYxAB",
+            "rating": 2,
+            "publishedAt": "2025-08-10T15:03:48.465Z",
+            "evidence": "The pools and lifeguards were nice, but very crowded during the day.",
+            "confidence": 0.72
+          }
+        ],
+        "mixed": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUM4NHM3S0lnEAE",
+            "rating": 1,
+            "publishedAt": "2020-06-29T06:10:25.180Z",
+            "evidence": "Place is okay but not recommended because of unsafely 10 feet pool and worst lunch & service",
+            "confidence": 0.93
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUM4NHM3UV9BRRAB",
+            "rating": 1,
+            "publishedAt": "2020-06-29T06:08:38.288Z",
+            "evidence": "Place is enjoyable but not sure about safety because of 10 feet pool, Worst lunch",
+            "confidence": 0.88
+          },
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2tGM01uWkhOMFJ4Tm01NU1GcGpTVzFvZDE5bFdsRRAB",
+            "rating": 4,
+            "publishedAt": "2025-10-12T12:58:38.068Z",
+            "evidence": "It was fun We had a good time But the slides are dangerous",
+            "confidence": 0.85
+          }
+        ],
+        "neutral": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURtNGNiOGNnEAE",
+            "rating": 3,
+            "publishedAt": "2022-01-31T05:24:05.846Z",
+            "evidence": "There's always a lifeguard on duty when you go swimming.",
+            "confidence": 0.48
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNLdnRHc0J3EAE",
+            "rating": 3,
+            "publishedAt": "2021-04-07T04:39:08.628Z",
+            "evidence": "There are lifeguards.",
+            "confidence": 0.48
+          }
+        ]
+      }
+    },
+    "communication_booking": {
+      "label": "Communication & booking",
+      "frequency": {
+        "mentions": 35,
+        "shareOfWrittenReviews": 0.0535
+      },
+      "negativeSignal": {
+        "negativeMentions": 18,
+        "negativeShare": 0.5143,
+        "averageRatingWhenMentioned": 2.229
+      },
+      "managementPriority": "Medium",
+      "sentimentCounts": {
+        "negative": 18,
+        "positive": 16,
+        "mixed": 1
+      },
+      "examples": {
+        "positive": [
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnTUNRc2ZQN2lnRRAB",
+            "rating": 3,
+            "publishedAt": "2025-03-05T06:20:29.159Z",
+            "evidence": "We booked two private villas with a pool for a night, expecting to enjoy a relaxing and fun experience with our group of 10.",
+            "confidence": 0.82
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSURSOXBUU2tBRRAB",
+            "rating": 1,
+            "publishedAt": "2023-04-25T03:03:33.361Z",
+            "evidence": "The lifeguards did not even check in on me after getting to safety, if it wasn't for the kind guests who helped me (who were children younger than me) I would've drowned that day.",
+            "confidence": 0.79
+          },
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT25oNk1YSmFTM1ZLYmxveVIwZFJPR2t6TVhkNlJXYxAB",
+            "rating": 4,
+            "publishedAt": "2025-11-22T00:29:09.517Z",
+            "evidence": "Iram was very kind and explained the park to us in very good English.",
+            "confidence": 0.79
+          }
+        ],
+        "negative": [
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2tSTmFERlVWM0pVZERKRllrUnpPV3RMY0hnMldVRRAB",
+            "rating": 1,
+            "publishedAt": "2026-07-27T10:38:44.330Z",
+            "evidence": "The room service was poor, with slow responses and a lack of attention to guests' needs.",
+            "confidence": 0.86
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnTUNZMElEa2RnEAE",
+            "rating": 1,
+            "publishedAt": "2025-04-30T09:43:52.813Z",
+            "evidence": "Then, just one day before, on the 26th, we received a text message saying they had “maintenance” and our booking was canceled.",
+            "confidence": 0.73
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnTURvcjlMV0VnEAE",
+            "rating": 2,
+            "publishedAt": "2023-08-23T23:59:59.999Z",
+            "evidence": "| Poorly trained, careless staff, minimal knowledge of English and difficult communication.",
+            "confidence": 0.72
+          }
+        ],
+        "mixed": [
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2pObk0wYzBhRkpTTmxwUFYwUkpjVEZTTVdFME9YYxAB",
+            "rating": 2,
+            "publishedAt": "2025-06-20T13:48:05.907Z",
+            "evidence": "There were delays in responses to basic inquiries, and in several instances, the service felt inattentive and lacking in professionalism.",
+            "confidence": 0.85
+          }
+        ],
+        "neutral": []
+      }
+    },
+    "rules_restrictions": {
+      "label": "Rules & restrictions",
+      "frequency": {
+        "mentions": 46,
+        "shareOfWrittenReviews": 0.0703
+      },
+      "negativeSignal": {
+        "negativeMentions": 25,
+        "negativeShare": 0.5435,
+        "averageRatingWhenMentioned": 2.478
+      },
+      "managementPriority": "High",
+      "sentimentCounts": {
+        "negative": 25,
+        "mixed": 4,
+        "positive": 15,
+        "neutral": 2
+      },
+      "examples": {
+        "positive": [
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2sxclJXazNaekpwYVRWWVVWaDFYMjVpY0hRNVUzYxAB",
+            "rating": 5,
+            "publishedAt": "2025-06-23T12:54:41.536Z",
+            "evidence": "It's the kind of place that leaves you feeling refreshed and joyful, and I can't wait to come back!",
+            "confidence": 0.79
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUR4NWZHQmtBRRAB",
+            "rating": 1,
+            "publishedAt": "2023-06-15T10:34:42.491Z",
+            "evidence": "They sent us a list of in-house rules and regulations together with the booking confirmation which is a good thing so we could adhere to them properly.",
+            "confidence": 0.78
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUQteHZpOUZREAE",
+            "rating": 5,
+            "publishedAt": "2022-11-28T10:21:03.104Z",
+            "evidence": "We stayed with a group of 10 people for two nights and had an absolute blast, with barbeque, live music and pool party :) the rooms are very spacious and so comfortable and the whole place feels like a playground for adults, that will never get boring!",
+            "confidence": 0.72
+          }
+        ],
+        "negative": [
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnTUNRc2ZQN2lnRRAB",
+            "rating": 3,
+            "publishedAt": "2025-03-05T06:20:29.159Z",
+            "evidence": "Disappointed with the Unclear Rules & Restrictions - Not for Groups Looking to Enjoy a night stay Our one night stay at this hotel last weekend was a major disappointment due to unclear rules and unexpected restrictions.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT21WbmNYVjBTR1ZXTW1sQ1NsTjNNMGt3VHpsNmEzYxAB",
+            "rating": 1,
+            "publishedAt": "2026-07-27T11:00:45.682Z",
+            "evidence": "There are heavy restrictions, including not being allowed to play music or enjoy ourselves at night.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNLNDctZ0FnEAE",
+            "rating": 1,
+            "publishedAt": "2021-04-17T11:08:13.082Z",
+            "evidence": "Does not follow the covid-19 restrictions at all.",
+            "confidence": 0.98
+          }
+        ],
+        "mixed": [
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2tSTmFERlVWM0pVZERKRllrUnpPV3RMY0hnMldVRRAB",
+            "rating": 1,
+            "publishedAt": "2026-07-27T10:38:44.330Z",
+            "evidence": "On top of that, the property's rules felt overly strict and were communicated in an unfriendly manner, making us feel more like we were being monitored than welcomed as guests.",
+            "confidence": 0.94
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNZcjV1UGJnEAE",
+            "rating": 1,
+            "publishedAt": "2019-04-25T05:26:34.142Z",
+            "evidence": "It s very poor In here there are no rules to get in a pool Normally we must were nylon swim wear but so many people jump to the pool without swimwear they wear normal cloths to the pool Im not recommending this place good for a day out Think before going",
+            "confidence": 0.91
+          },
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2tnNU1qRlBNRk14TFdOVFpYUXpibmhHYWxFd01uYxAB",
+            "rating": 1,
+            "publishedAt": "2026-04-19T14:17:56.054Z",
+            "evidence": "Management needs to strictly enforce their own rules to ensure a safe and hygienic environment for everyone.",
+            "confidence": 0.89
+          }
+        ],
+        "neutral": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURtNGNiOGNnEAE",
+            "rating": 3,
+            "publishedAt": "2022-01-31T05:24:05.846Z",
+            "evidence": "We can't comment on the breakfast/food, unfortunately.",
+            "confidence": 0.48
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUR6NzVxVW5RRRAB",
+            "rating": 3,
+            "publishedAt": "2024-06-13T14:49:25.413Z",
+            "evidence": "The loud music was always annoying.",
+            "confidence": 0.48
+          }
+        ]
+      }
+    },
+    "crowd_capacity": {
+      "label": "Crowding & capacity",
+      "frequency": {
+        "mentions": 35,
+        "shareOfWrittenReviews": 0.0535
+      },
+      "negativeSignal": {
+        "negativeMentions": 18,
+        "negativeShare": 0.5143,
+        "averageRatingWhenMentioned": 3.371
+      },
+      "managementPriority": "Medium",
+      "sentimentCounts": {
+        "negative": 18,
+        "positive": 13,
+        "mixed": 4
+      },
+      "examples": {
+        "positive": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNObXJUSk5REAE",
+            "rating": 5,
+            "publishedAt": "2024-01-13T18:40:35.634Z",
+            "evidence": "The uncle is kind and welcoming -and counter staff and in pool staffs as well - polite, on the visited day crowd was less so that might be they on and off the water slide - it's interesting and other activities too interesting - Sri Lankan buffet is tasty - from pinnaduwa highway exit it's nearby.",
+            "confidence": 0.86
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnTURvbjd2TG5RRRAB",
+            "rating": 4,
+            "publishedAt": "2024-11-20T23:59:59.999Z",
+            "evidence": "Away from the busyness & tiredness of city rush it is a grate getaway with nice & peaceful surroundings with some sport activities if you are in to that & rooms are good & friendly staff .|Nice place to relax & few KM away from gall town & gall fort if you want to have a change.",
+            "confidence": 0.86
+          },
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2sxclJXazNaekpwYVRWWVVWaDFYMjVpY0hRNVUzYxAB",
+            "rating": 5,
+            "publishedAt": "2025-06-23T12:54:41.536Z",
+            "evidence": "It's the kind of place that leaves you feeling refreshed and joyful, and I can't wait to come back!",
+            "confidence": 0.79
+          }
+        ],
+        "negative": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VPWDA4OG01d3Vtb2J3EAE",
+            "rating": 1,
+            "publishedAt": "2026-05-29T23:59:59.999Z",
+            "evidence": "There were no chairs to sit on around the pool and during the day the pool is overcrowded with locals using a day pass.|Our room was infested with COCKROACHES and spider webs.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT25CclUybHRURmxvWVdvM1NrVk1WR05OVTJGMWNtYxAB",
+            "rating": 1,
+            "publishedAt": "2025-08-14T19:03:02.356Z",
+            "evidence": "They suggested we use the pool until it was prepared, but we declined as the main pool was overcrowded with day-out groups.",
+            "confidence": 0.85
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VMcjBqSjIzamNHb0NnEAE",
+            "rating": 1,
+            "publishedAt": "2025-08-10T23:59:59.999Z",
+            "evidence": "They suggested we use the pool until it was prepared, but we declined as the main pool was overcrowded with day-out groups.",
+            "confidence": 0.85
+          }
+        ],
+        "mixed": [
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUNPb1A2ZjZ3RRAB",
+            "rating": 5,
+            "publishedAt": "2022-05-30T04:50:46.780Z",
+            "evidence": "Great Experience 💪 This is the superb place in Galle area to go for Dayouting with friends 😊 Lots of activities to do with adventure games.We enjoyed more.Resonable package for outing.wonderful hospitality with friendly staff.Specially that uncle who gave refreshments and lunch.Highly recommend this place.Wanna go for one time more.Make sure it not will be a",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUQtdmMyLXdRRRAB",
+            "rating": 3,
+            "publishedAt": "2022-12-07T13:49:07.050Z",
+            "evidence": "The place and surroundings are wonderful and calm but overloaded crowd (they are entering more customers, more than the fair capacity) and bad food ()not fresh and tasty) and staff service is terrible",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNldFBpQmJnEAE",
+            "rating": 4,
+            "publishedAt": "2022-09-07T08:20:01.508Z",
+            "evidence": "It is definitely a fun place and we enjoyed the beautiful sceneries and looked great for pics as well.❤️ The lunch area was a bit crowded the day we went and we had to stay in a queue for sometime.",
+            "confidence": 0.98
+          }
+        ],
+        "neutral": []
+      }
+    },
+    "location_environment": {
+      "label": "Location & environment",
+      "frequency": {
+        "mentions": 189,
+        "shareOfWrittenReviews": 0.289
+      },
+      "negativeSignal": {
+        "negativeMentions": 15,
+        "negativeShare": 0.0794,
+        "averageRatingWhenMentioned": 4.265
+      },
+      "managementPriority": null,
+      "sentimentCounts": {
+        "negative": 15,
+        "positive": 160,
+        "mixed": 11,
+        "neutral": 3
+      },
+      "examples": {
+        "positive": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VPNjg0b0M4MnVXX1BBEAE",
+            "rating": 5,
+            "publishedAt": "2025-06-08T17:06:36.447Z",
+            "evidence": "I had the opportunity to stay in this beautiful property where the nature straight into your bed room.while I was the part of new proposed trail from galle to Rathnapura by the government launching of the fort to forest heritage trail started on 28th may and I did the stage one from galle fort to hiyare reservoir.I am blessed to volunteer to design the whole",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNNbDVMOE9REAE",
+            "rating": 4,
+            "publishedAt": "2019-12-09T03:53:38.264Z",
+            "evidence": "The place was so good for a day out and it is the one and only place to do water sports in down south.Two pools were safe,spacious and well maintained.The lifeguard was so friendly and helped to do water activities.We were warmly welcomed and also the food was delicious.Can enjoy a lot in an environmental friendly atmosphere.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnTUN3aXZTdHpnRRAB",
+            "rating": 5,
+            "publishedAt": "2025-03-13T23:59:59.999Z",
+            "evidence": "The property is absolutely beautiful, with lush greenery and a peaceful atmosphere that's perfect for relaxing with friends and family.||The day outing package is very reasonably priced and includes a welcome drink, a delicious lunch, and access to their lovely swimming pool.",
+            "confidence": 0.98
+          }
+        ],
+        "negative": [
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT21WbmNYVjBTR1ZXTW1sQ1NsTjNNMGt3VHpsNmEzYxAB",
+            "rating": 1,
+            "publishedAt": "2026-07-27T11:00:45.682Z",
+            "evidence": "Extremely disappointed with our experience at Leisure Land Galle.",
+            "confidence": 0.72
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSURUMXIzWGt3RRAB",
+            "rating": 2,
+            "publishedAt": "2024-05-24T12:16:48.248Z",
+            "evidence": "Location was nice, but overall, would not recommend this place.",
+            "confidence": 0.72
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNwOGFqeVFBEAE",
+            "rating": 5,
+            "publishedAt": "2023-08-05T19:10:25.383Z",
+            "evidence": "The location is very nice.The mattress in the room is not good.",
+            "confidence": 0.72
+          }
+        ],
+        "mixed": [
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUNPb1A2ZjZ3RRAB",
+            "rating": 5,
+            "publishedAt": "2022-05-30T04:50:46.780Z",
+            "evidence": "Great Experience 💪 This is the superb place in Galle area to go for Dayouting with friends 😊 Lots of activities to do with adventure games.We enjoyed more.Resonable package for outing.wonderful hospitality with friendly staff.Specially that uncle who gave refreshments and lunch.Highly recommend this place.Wanna go for one time more.Make sure it not will be a",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURfbk1uZEVBEAE",
+            "rating": 5,
+            "publishedAt": "2025-01-22T11:26:08.470Z",
+            "evidence": "Calm and peaceful location.clean pool and beautiful rooms.food items also good.a good place to enjoy with family and friends.customer friendly staff But the person who to talked to customers to book there room is very bad.don't know to talk with people ..poor service from receptionist.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUQtdmMyLXdRRRAB",
+            "rating": 3,
+            "publishedAt": "2022-12-07T13:49:07.050Z",
+            "evidence": "The place and surroundings are wonderful and calm but overloaded crowd (they are entering more customers, more than the fair capacity) and bad food ()not fresh and tasty) and staff service is terrible",
+            "confidence": 0.98
+          }
+        ],
+        "neutral": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnTURvci0yd01REAE",
+            "rating": 3,
+            "publishedAt": "2018-01-29T23:59:59.999Z",
+            "evidence": "Although it's 6-7 kilometers from Galle, it's easily accessible by bike.",
+            "confidence": 0.54
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUNDdy1MZG1BRRAB",
+            "rating": 3,
+            "publishedAt": "2020-09-01T19:36:47.127Z",
+            "evidence": "The Managment was not that much Flexible(Must get a Confirmation before Arrival all your requirements from Staff/ Owner) when we compare equal Locations on sites...",
+            "confidence": 0.51
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURtNGNiOGNnEAE",
+            "rating": 3,
+            "publishedAt": "2022-01-31T05:24:05.846Z",
+            "evidence": "The view from the chalet overlooking the entire grounds was incredible/truly breathtaking.",
+            "confidence": 0.48
+          }
+        ]
+      }
+    },
+    "accessibility_convenience": {
+      "label": "Accessibility & convenience",
+      "frequency": {
+        "mentions": 53,
+        "shareOfWrittenReviews": 0.081
+      },
+      "negativeSignal": {
+        "negativeMentions": 10,
+        "negativeShare": 0.1887,
+        "averageRatingWhenMentioned": 3.83
+      },
+      "managementPriority": null,
+      "sentimentCounts": {
+        "positive": 39,
+        "negative": 10,
+        "mixed": 2,
+        "neutral": 2
+      },
+      "examples": {
+        "positive": [
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUQ4OVlfQ253RRAB",
+            "rating": 5,
+            "publishedAt": "2020-07-24T14:10:20.036Z",
+            "evidence": "What a superd place.specially good service, delicious foods and beautiful location.I recommend this place for everyone.good luck leisure land crew,keep it up.",
+            "confidence": 0.93
+          },
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2tGWFl6azVYMEpVTUVOV2FFRTVRM1F5ZFRKS2RGRRAB",
+            "rating": 4,
+            "publishedAt": "2026-05-07T04:11:08.525Z",
+            "evidence": "Enjoyable location, worth for the price, food is good, friendly staff.",
+            "confidence": 0.93
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNObXJUSk5REAE",
+            "rating": 5,
+            "publishedAt": "2024-01-13T18:40:35.634Z",
+            "evidence": "The uncle is kind and welcoming -and counter staff and in pool staffs as well - polite, on the visited day crowd was less so that might be they on and off the water slide - it's interesting and other activities too interesting - Sri Lankan buffet is tasty - from pinnaduwa highway exit it's nearby.",
+            "confidence": 0.86
+          }
+        ],
+        "negative": [
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2pObk0wYzBhRkpTTmxwUFYwUkpjVEZTTVdFME9YYxAB",
+            "rating": 2,
+            "publishedAt": "2025-06-20T13:48:05.907Z",
+            "evidence": "While we appreciated the location and facilities, we were quite disappointed with both the customer service and the food arrangements.",
+            "confidence": 0.72
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSURUMXIzWGt3RRAB",
+            "rating": 2,
+            "publishedAt": "2024-05-24T12:16:48.248Z",
+            "evidence": "Location was nice, but overall, would not recommend this place.",
+            "confidence": 0.72
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNwOGFqeVFBEAE",
+            "rating": 5,
+            "publishedAt": "2023-08-05T19:10:25.383Z",
+            "evidence": "The location is very nice.The mattress in the room is not good.",
+            "confidence": 0.72
+          }
+        ],
+        "mixed": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURfbk1uZEVBEAE",
+            "rating": 5,
+            "publishedAt": "2025-01-22T11:26:08.470Z",
+            "evidence": "Calm and peaceful location.clean pool and beautiful rooms.food items also good.a good place to enjoy with family and friends.customer friendly staff But the person who to talked to customers to book there room is very bad.don't know to talk with people ..poor service from receptionist.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUNoamZ2Z2xBRRAB",
+            "rating": 1,
+            "publishedAt": "2023-02-19T05:16:47.814Z",
+            "evidence": "Location beautiful but Very bad place poor service small pools .",
+            "confidence": 0.85
+          }
+        ],
+        "neutral": [
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUNDdy1MZG1BRRAB",
+            "rating": 3,
+            "publishedAt": "2020-09-01T19:36:47.127Z",
+            "evidence": "The Managment was not that much Flexible(Must get a Confirmation before Arrival all your requirements from Staff/ Owner) when we compare equal Locations on sites...",
+            "confidence": 0.48
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnTURvci0yd01REAE",
+            "rating": 3,
+            "publishedAt": "2018-01-29T23:59:59.999Z",
+            "evidence": "Although it's 6-7 kilometers from Galle, it's easily accessible by bike.",
+            "confidence": 0.48
+          }
+        ]
+      }
+    },
+    "overall_experience": {
+      "label": "Overall experience",
+      "frequency": {
+        "mentions": 510,
+        "shareOfWrittenReviews": 0.7798
+      },
+      "negativeSignal": {
+        "negativeMentions": 41,
+        "negativeShare": 0.0804,
+        "averageRatingWhenMentioned": 4.239
+      },
+      "managementPriority": null,
+      "sentimentCounts": {
+        "negative": 41,
+        "positive": 443,
+        "neutral": 1,
+        "mixed": 25
+      },
+      "examples": {
+        "positive": [
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUMxNGFhQ3hBRRAB",
+            "rating": 5,
+            "publishedAt": "2023-12-31T05:01:18.965Z",
+            "evidence": "we visit leisure land with our friends.we did not book.so we went there soo early.but the lady in reception was very kind.she registered us quickly.main thing about this place is most of staff in here are elderly people.they are soo friendly and kind.specially the receptionist he helped us a lot and inform us about everything.we had soo much joy in there.life",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNNbDVMOE9REAE",
+            "rating": 4,
+            "publishedAt": "2019-12-09T03:53:38.264Z",
+            "evidence": "The place was so good for a day out and it is the one and only place to do water sports in down south.Two pools were safe,spacious and well maintained.The lifeguard was so friendly and helped to do water activities.We were warmly welcomed and also the food was delicious.Can enjoy a lot in an environmental friendly atmosphere.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnTUNvLWRfS1VREAE",
+            "rating": 5,
+            "publishedAt": "2025-04-18T14:19:34.907Z",
+            "evidence": "We went this place with my friends it's wonderful place to have fun with our friends and family they have some adventures in the pool section and they have 2 packages we take day package it's very fair price it's included welcome drink, evening coffee and normal lunch And the food was delicious I highly recommend this",
+            "confidence": 0.98
+          }
+        ],
+        "negative": [
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2toSVluSmtOVWcxVjBGS2F6WnJiMmxJTmxWalJVRRAB",
+            "rating": 1,
+            "publishedAt": "2025-09-12T07:36:52.460Z",
+            "evidence": "Very disappointed.Don't go there.Foods are not good.changing rooms are not clean.i need to give zero star.",
+            "confidence": 0.89
+          },
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2swek9IWkZWbGhMYWpsa1gwTlhTRUpKV1hkS2IxRRAB",
+            "rating": 1,
+            "publishedAt": "2026-07-27T12:47:19.658Z",
+            "evidence": "Such a bad experience, the staffs aren't nice, bugs everywhere in the room, it falls from the roof.",
+            "confidence": 0.89
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURwMHU2SGFREAE",
+            "rating": 1,
+            "publishedAt": "2023-08-19T06:31:23.209Z",
+            "evidence": "A very bad experience, I don't recommend this place.",
+            "confidence": 0.88
+          }
+        ],
+        "mixed": [
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUNPb1A2ZjZ3RRAB",
+            "rating": 5,
+            "publishedAt": "2022-05-30T04:50:46.780Z",
+            "evidence": "Great Experience 💪 This is the superb place in Galle area to go for Dayouting with friends 😊 Lots of activities to do with adventure games.We enjoyed more.Resonable package for outing.wonderful hospitality with friendly staff.Specially that uncle who gave refreshments and lunch.Highly recommend this place.Wanna go for one time more.Make sure it not will be a",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURfbk1uZEVBEAE",
+            "rating": 5,
+            "publishedAt": "2025-01-22T11:26:08.470Z",
+            "evidence": "Calm and peaceful location.clean pool and beautiful rooms.food items also good.a good place to enjoy with family and friends.customer friendly staff But the person who to talked to customers to book there room is very bad.don't know to talk with people ..poor service from receptionist.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUQtdmMyLXdRRRAB",
+            "rating": 3,
+            "publishedAt": "2022-12-07T13:49:07.050Z",
+            "evidence": "The place and surroundings are wonderful and calm but overloaded crowd (they are entering more customers, more than the fair capacity) and bad food ()not fresh and tasty) and staff service is terrible",
+            "confidence": 0.98
+          }
+        ],
+        "neutral": [
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2kxQmJHSk1hMVZpVnpablZuTm9Va3huY3pWcGRIYxAB",
+            "rating": 3,
+            "publishedAt": "2026-05-31T12:21:11.737Z",
+            "evidence": "It was a very nice experience at leisure land .",
+            "confidence": 0.51
+          }
+        ]
+      }
+    },
+    "rooms_accommodation": {
+      "label": "Rooms & accommodation",
+      "frequency": {
+        "mentions": 194,
+        "shareOfWrittenReviews": 0.2966
+      },
+      "negativeSignal": {
+        "negativeMentions": 36,
+        "negativeShare": 0.1856,
+        "averageRatingWhenMentioned": 3.985
+      },
+      "managementPriority": "High",
+      "sentimentCounts": {
+        "negative": 36,
+        "mixed": 8,
+        "positive": 148,
+        "neutral": 2
+      },
+      "examples": {
+        "positive": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VPNjg0b0M4MnVXX1BBEAE",
+            "rating": 5,
+            "publishedAt": "2025-06-08T17:06:36.447Z",
+            "evidence": "I had the opportunity to stay in this beautiful property where the nature straight into your bed room.while I was the part of new proposed trail from galle to Rathnapura by the government launching of the fort to forest heritage trail started on 28th may and I did the stage one from galle fort to hiyare reservoir.I am blessed to volunteer to design the whole",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUR4ODhXdkVBEAE",
+            "rating": 5,
+            "publishedAt": "2023-06-14T18:25:25.960Z",
+            "evidence": "We had a memorable weekend with my family stay in this hotel , delicious food ,very clean rooms ,the hotel staff is very honest and helpful i found a special things there the manegment maintain theirs discipline,supper I like to thanks all of u ,I highly recommended this hotel specialy for family tour",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSURDNHVyYmlBRRAB",
+            "rating": 5,
+            "publishedAt": "2020-09-20T07:03:41.917Z",
+            "evidence": "The peaceful environment and the friendly service made our stay best and we enjoyed a lot.",
+            "confidence": 0.93
+          }
+        ],
+        "negative": [
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnTUNRc2ZQN2lnRRAB",
+            "rating": 3,
+            "publishedAt": "2025-03-05T06:20:29.159Z",
+            "evidence": "Disappointed with the Unclear Rules & Restrictions - Not for Groups Looking to Enjoy a night stay Our one night stay at this hotel last weekend was a major disappointment due to unclear rules and unexpected restrictions.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VPWDA4OG01d3Vtb2J3EAE",
+            "rating": 1,
+            "publishedAt": "2026-05-29T23:59:59.999Z",
+            "evidence": "We got breakfast included however it was terrible quality, and given the state of the rooms I was scared to even eat their food.|Very disappointed with our stay.",
+            "confidence": 0.94
+          },
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2toSVluSmtOVWcxVjBGS2F6WnJiMmxJTmxWalJVRRAB",
+            "rating": 1,
+            "publishedAt": "2025-09-12T07:36:52.460Z",
+            "evidence": "Very disappointed.Don't go there.Foods are not good.changing rooms are not clean.i need to give zero star.",
+            "confidence": 0.89
+          }
+        ],
+        "mixed": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURfbk1uZEVBEAE",
+            "rating": 5,
+            "publishedAt": "2025-01-22T11:26:08.470Z",
+            "evidence": "Calm and peaceful location.clean pool and beautiful rooms.food items also good.a good place to enjoy with family and friends.customer friendly staff But the person who to talked to customers to book there room is very bad.don't know to talk with people ..poor service from receptionist.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNldFBpQmJnEAE",
+            "rating": 4,
+            "publishedAt": "2022-09-07T08:20:01.508Z",
+            "evidence": "It is definitely a fun place and we enjoyed the beautiful sceneries and looked great for pics as well.❤️ The lunch area was a bit crowded the day we went and we had to stay in a queue for sometime.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2tSTmFERlVWM0pVZERKRllrUnpPV3RMY0hnMldVRRAB",
+            "rating": 1,
+            "publishedAt": "2026-07-27T10:38:44.330Z",
+            "evidence": "There were a lot of bugs falling from the ceiling, making the room uncomfortable and unhygienic.",
+            "confidence": 0.96
+          }
+        ],
+        "neutral": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURwLTZxUk53EAE",
+            "rating": 3,
+            "publishedAt": "2023-08-30T03:01:04.797Z",
+            "evidence": "The accommodation are very nice, small village house with open air bathroom.",
+            "confidence": 0.63
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURtNGNiOGNnEAE",
+            "rating": 3,
+            "publishedAt": "2022-01-31T05:24:05.846Z",
+            "evidence": "The rooms themselves weren't very nice.",
+            "confidence": 0.54
+          }
+        ]
+      }
+    },
+    "activities_entertainment": {
+      "label": "Activities & entertainment",
+      "frequency": {
+        "mentions": 326,
+        "shareOfWrittenReviews": 0.4985
+      },
+      "negativeSignal": {
+        "negativeMentions": 36,
+        "negativeShare": 0.1104,
+        "averageRatingWhenMentioned": 4.129
+      },
+      "managementPriority": null,
+      "sentimentCounts": {
+        "mixed": 18,
+        "positive": 269,
+        "negative": 36,
+        "neutral": 3
+      },
+      "examples": {
+        "positive": [
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUMxNGFhQ3hBRRAB",
+            "rating": 5,
+            "publishedAt": "2023-12-31T05:01:18.965Z",
+            "evidence": "we visit leisure land with our friends.we did not book.so we went there soo early.but the lady in reception was very kind.she registered us quickly.main thing about this place is most of staff in here are elderly people.they are soo friendly and kind.specially the receptionist he helped us a lot and inform us about everything.we had soo much joy in there.life",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNNbDVMOE9REAE",
+            "rating": 4,
+            "publishedAt": "2019-12-09T03:53:38.264Z",
+            "evidence": "The place was so good for a day out and it is the one and only place to do water sports in down south.Two pools were safe,spacious and well maintained.The lifeguard was so friendly and helped to do water activities.We were warmly welcomed and also the food was delicious.Can enjoy a lot in an environmental friendly atmosphere.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURqNWJTcktBEAE",
+            "rating": 5,
+            "publishedAt": "2024-03-05T23:59:59.999Z",
+            "evidence": "| There are wonderful activities: great pools, a Tarzan swing, slides, delicious breakfast in a treehouse or on your own terrace, picking coconuts from the tree and enjoying them fresh, and a garden tour to see all the plants.",
+            "confidence": 0.98
+          }
+        ],
+        "negative": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnTURvcjlMV0VnEAE",
+            "rating": 2,
+            "publishedAt": "2023-08-23T23:59:59.999Z",
+            "evidence": "| Poorly maintained and dangerous slides.",
+            "confidence": 0.82
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUQ5X1AtbkRREAE",
+            "rating": 1,
+            "publishedAt": "2024-03-14T14:25:28.410Z",
+            "evidence": "Not worth for the money because some activities were closed but price is same 😂",
+            "confidence": 0.79
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURtcVAtTFFBEAE",
+            "rating": 1,
+            "publishedAt": "2022-01-17T15:24:53.946Z",
+            "evidence": "No pool ruls.Food 0%.Staff service very poor.Very bad experience I ever had.",
+            "confidence": 0.79
+          }
+        ],
+        "mixed": [
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSUNPb1A2ZjZ3RRAB",
+            "rating": 5,
+            "publishedAt": "2022-05-30T04:50:46.780Z",
+            "evidence": "Great Experience 💪 This is the superb place in Galle area to go for Dayouting with friends 😊 Lots of activities to do with adventure games.We enjoyed more.Resonable package for outing.wonderful hospitality with friendly staff.Specially that uncle who gave refreshments and lunch.Highly recommend this place.Wanna go for one time more.Make sure it not will be a",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURfbk1uZEVBEAE",
+            "rating": 5,
+            "publishedAt": "2025-01-22T11:26:08.470Z",
+            "evidence": "Calm and peaceful location.clean pool and beautiful rooms.food items also good.a good place to enjoy with family and friends.customer friendly staff But the person who to talked to customers to book there room is very bad.don't know to talk with people ..poor service from receptionist.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNmNVBlcmJnEAE",
+            "rating": 5,
+            "publishedAt": "2024-12-26T08:18:58.411Z",
+            "evidence": "Wonderful place to have day out with friends or family with their well planned pool activities and adventures with their exceptional buffet lunch and a black coffee perfect and worthy place to bust some stress from our hectic routine 🙌",
+            "confidence": 0.98
+          }
+        ],
+        "neutral": [
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSURNaHNXUzVRRRAB",
+            "rating": 3,
+            "publishedAt": "2019-12-28T03:47:12.852Z",
+            "evidence": "Have two spacious pools with a slider and a rope jumper.",
+            "confidence": 0.57
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSURZNHV2TXVnRRAB",
+            "rating": 3,
+            "publishedAt": "2019-05-05T13:16:54.958Z",
+            "evidence": "Slide, ropes and jumping logs.",
+            "confidence": 0.54
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnTUNZOE9qVWR3EAE",
+            "rating": 3,
+            "publishedAt": "2025-04-30T13:33:52.776Z",
+            "evidence": "There was no visible depth indicator at the pool, and no proper signage to warn where shallow water suddenly turns into deep water.",
+            "confidence": 0.51
+          }
+        ]
+      }
+    },
+    "pool_water_quality": {
+      "label": "Pool & water quality",
+      "frequency": {
+        "mentions": 261,
+        "shareOfWrittenReviews": 0.3991
+      },
+      "negativeSignal": {
+        "negativeMentions": 29,
+        "negativeShare": 0.1111,
+        "averageRatingWhenMentioned": 4.126
+      },
+      "managementPriority": null,
+      "sentimentCounts": {
+        "positive": 216,
+        "negative": 29,
+        "mixed": 12,
+        "neutral": 4
+      },
+      "examples": {
+        "positive": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNNbDVMOE9REAE",
+            "rating": 4,
+            "publishedAt": "2019-12-09T03:53:38.264Z",
+            "evidence": "The place was so good for a day out and it is the one and only place to do water sports in down south.Two pools were safe,spacious and well maintained.The lifeguard was so friendly and helped to do water activities.We were warmly welcomed and also the food was delicious.Can enjoy a lot in an environmental friendly atmosphere.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VOT3Zfc09ldk1DVm1nRRAB",
+            "rating": 5,
+            "publishedAt": "2025-06-13T10:59:05.415Z",
+            "evidence": "I would like to give a special thanks to Pool attenders, they were saved wonderfully, I enjoyed a lot in this resort last weekend, So, I recommend this place for gang of boys who are looking for funny entertainment swimming activities, they must be there......",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnTUN3aXZTdHpnRRAB",
+            "rating": 5,
+            "publishedAt": "2025-03-13T23:59:59.999Z",
+            "evidence": "In the evening, we were treated to tea or coffee, which was a nice touch to end the day.||The pool area is fantastic - clean, well-maintained, and perfect for both swimming and enjoying some fun water activities.",
+            "confidence": 0.98
+          }
+        ],
+        "negative": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VPWDA4OG01d3Vtb2J3EAE",
+            "rating": 1,
+            "publishedAt": "2026-05-29T23:59:59.999Z",
+            "evidence": "There were no chairs to sit on around the pool and during the day the pool is overcrowded with locals using a day pass.|Our room was infested with COCKROACHES and spider webs.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJaVZzX3JRb04yRmdnRRAB",
+            "rating": 1,
+            "publishedAt": "2025-05-26T01:04:31.755Z",
+            "evidence": "There were no chairs to sit on around the pool and during the day the pool is overcrowded with locals using a day pass.",
+            "confidence": 0.79
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VNRFMtWXFkdnFPQjlBRRAB",
+            "rating": 1,
+            "publishedAt": "2025-05-25T23:59:59.999Z",
+            "evidence": "There were no chairs to sit on around the pool and during the day the pool is overcrowded with locals using a day pass.",
+            "confidence": 0.79
+          }
+        ],
+        "mixed": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURfbk1uZEVBEAE",
+            "rating": 5,
+            "publishedAt": "2025-01-22T11:26:08.470Z",
+            "evidence": "Calm and peaceful location.clean pool and beautiful rooms.food items also good.a good place to enjoy with family and friends.customer friendly staff But the person who to talked to customers to book there room is very bad.don't know to talk with people ..poor service from receptionist.",
+            "confidence": 0.98
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURNaXFHZlpREAE",
+            "rating": 1,
+            "publishedAt": "2019-12-25T09:53:01.014Z",
+            "evidence": "Pools, available activities and pool attendant are good BUT the attitude of the owner - CEO (Chief Excusing Officer) giving lame excuses to all the mishaps, bad lunch and worse food serving area are not worth for the price",
+            "confidence": 0.96
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSUNmNVBlcmJnEAE",
+            "rating": 5,
+            "publishedAt": "2024-12-26T08:18:58.411Z",
+            "evidence": "Wonderful place to have day out with friends or family with their well planned pool activities and adventures with their exceptional buffet lunch and a black coffee perfect and worthy place to bust some stress from our hectic routine 🙌",
+            "confidence": 0.93
+          }
+        ],
+        "neutral": [
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURtNGNiOGNnEAE",
+            "rating": 3,
+            "publishedAt": "2022-01-31T05:24:05.846Z",
+            "evidence": "There's always a lifeguard on duty when you go swimming.",
+            "confidence": 0.57
+          },
+          {
+            "reviewId": "ChZDSUhNMG9nS0VJQ0FnTUNZOE9qVWR3EAE",
+            "rating": 3,
+            "publishedAt": "2025-04-30T13:33:52.776Z",
+            "evidence": "There was no visible depth indicator at the pool, and no proper signage to warn where shallow water suddenly turns into deep water.",
+            "confidence": 0.54
+          },
+          {
+            "reviewId": "ChdDSUhNMG9nS0VJQ0FnSURNaHNXUzVRRRAB",
+            "rating": 3,
+            "publishedAt": "2019-12-28T03:47:12.852Z",
+            "evidence": "Have two spacious pools with a slider and a rope jumper.",
+            "confidence": 0.51
+          }
+        ]
+      }
+    }
+  },
+  "trends": {
+    "monthly": [
+      {
+        "month": "2018-01",
+        "reviewCount": 3,
+        "averageRating": 3.333,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2018-02",
+        "reviewCount": 6,
+        "averageRating": 4.833,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2018-03",
+        "reviewCount": 2,
+        "averageRating": 4,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2018-04",
+        "reviewCount": 1,
+        "averageRating": 5,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2018-05",
+        "reviewCount": 1,
+        "averageRating": 4,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2018-06",
+        "reviewCount": 1,
+        "averageRating": 5,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2018-07",
+        "reviewCount": 4,
+        "averageRating": 4.75,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2018-08",
+        "reviewCount": 3,
+        "averageRating": 4.667,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2018-09",
+        "reviewCount": 6,
+        "averageRating": 4.5,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2018-10",
+        "reviewCount": 4,
+        "averageRating": 4,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2018-11",
+        "reviewCount": 5,
+        "averageRating": 4.2,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2018-12",
+        "reviewCount": 12,
+        "averageRating": 4.083,
+        "criticalReviewCount": 2,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2019-01",
+        "reviewCount": 3,
+        "averageRating": 2.667,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2019-02",
+        "reviewCount": 14,
+        "averageRating": 3.929,
+        "criticalReviewCount": 2,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2019-03",
+        "reviewCount": 5,
+        "averageRating": 3.6,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2019-04",
+        "reviewCount": 11,
+        "averageRating": 3.364,
+        "criticalReviewCount": 2,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2019-05",
+        "reviewCount": 6,
+        "averageRating": 4.5,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2019-06",
+        "reviewCount": 2,
+        "averageRating": 2.5,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2019-07",
+        "reviewCount": 5,
+        "averageRating": 3.6,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2019-08",
+        "reviewCount": 6,
+        "averageRating": 3.333,
+        "criticalReviewCount": 2,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2019-09",
+        "reviewCount": 6,
+        "averageRating": 4,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2019-10",
+        "reviewCount": 3,
+        "averageRating": 4.667,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2019-11",
+        "reviewCount": 5,
+        "averageRating": 3,
+        "criticalReviewCount": 2,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2019-12",
+        "reviewCount": 11,
+        "averageRating": 3.364,
+        "criticalReviewCount": 3,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2020-01",
+        "reviewCount": 9,
+        "averageRating": 4.778,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2020-02",
+        "reviewCount": 8,
+        "averageRating": 3.875,
+        "criticalReviewCount": 2,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2020-03",
+        "reviewCount": 5,
+        "averageRating": 4,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2020-06",
+        "reviewCount": 12,
+        "averageRating": 2.917,
+        "criticalReviewCount": 6,
+        "ownerResponseRate": 0.1667
+      },
+      {
+        "month": "2020-07",
+        "reviewCount": 18,
+        "averageRating": 4.389,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0.1111
+      },
+      {
+        "month": "2020-08",
+        "reviewCount": 24,
+        "averageRating": 4.125,
+        "criticalReviewCount": 4,
+        "ownerResponseRate": 0.0417
+      },
+      {
+        "month": "2020-09",
+        "reviewCount": 21,
+        "averageRating": 3.143,
+        "criticalReviewCount": 9,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2020-10",
+        "reviewCount": 3,
+        "averageRating": 4.667,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2020-11",
+        "reviewCount": 2,
+        "averageRating": 5,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2020-12",
+        "reviewCount": 9,
+        "averageRating": 3.667,
+        "criticalReviewCount": 2,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2021-01",
+        "reviewCount": 5,
+        "averageRating": 5,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2021-02",
+        "reviewCount": 13,
+        "averageRating": 3.769,
+        "criticalReviewCount": 4,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2021-03",
+        "reviewCount": 13,
+        "averageRating": 4.308,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2021-04",
+        "reviewCount": 23,
+        "averageRating": 3.522,
+        "criticalReviewCount": 6,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2021-09",
+        "reviewCount": 3,
+        "averageRating": 3.667,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2021-10",
+        "reviewCount": 9,
+        "averageRating": 3.889,
+        "criticalReviewCount": 2,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2021-11",
+        "reviewCount": 3,
+        "averageRating": 4.667,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2021-12",
+        "reviewCount": 9,
+        "averageRating": 4.444,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2022-01",
+        "reviewCount": 12,
+        "averageRating": 3.583,
+        "criticalReviewCount": 4,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2022-02",
+        "reviewCount": 8,
+        "averageRating": 4.5,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2022-03",
+        "reviewCount": 5,
+        "averageRating": 3.4,
+        "criticalReviewCount": 2,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2022-04",
+        "reviewCount": 4,
+        "averageRating": 4.5,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2022-05",
+        "reviewCount": 8,
+        "averageRating": 4.625,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2022-06",
+        "reviewCount": 8,
+        "averageRating": 4.625,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2022-07",
+        "reviewCount": 9,
+        "averageRating": 5,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2022-08",
+        "reviewCount": 16,
+        "averageRating": 4.625,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2022-09",
+        "reviewCount": 12,
+        "averageRating": 4.25,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2022-10",
+        "reviewCount": 6,
+        "averageRating": 4,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2022-11",
+        "reviewCount": 12,
+        "averageRating": 4.417,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2022-12",
+        "reviewCount": 18,
+        "averageRating": 4.333,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2023-01",
+        "reviewCount": 11,
+        "averageRating": 4.636,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2023-02",
+        "reviewCount": 14,
+        "averageRating": 3.857,
+        "criticalReviewCount": 3,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2023-03",
+        "reviewCount": 12,
+        "averageRating": 4.083,
+        "criticalReviewCount": 2,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2023-04",
+        "reviewCount": 19,
+        "averageRating": 4.579,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2023-05",
+        "reviewCount": 14,
+        "averageRating": 4.714,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2023-06",
+        "reviewCount": 15,
+        "averageRating": 3.667,
+        "criticalReviewCount": 5,
+        "ownerResponseRate": 0.0667
+      },
+      {
+        "month": "2023-07",
+        "reviewCount": 22,
+        "averageRating": 4.5,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2023-08",
+        "reviewCount": 21,
+        "averageRating": 3.762,
+        "criticalReviewCount": 5,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2023-09",
+        "reviewCount": 13,
+        "averageRating": 4.692,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2023-10",
+        "reviewCount": 14,
+        "averageRating": 4.214,
+        "criticalReviewCount": 2,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2023-11",
+        "reviewCount": 22,
+        "averageRating": 4.591,
+        "criticalReviewCount": 2,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2023-12",
+        "reviewCount": 19,
+        "averageRating": 4.737,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2024-01",
+        "reviewCount": 15,
+        "averageRating": 4.8,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2024-02",
+        "reviewCount": 7,
+        "averageRating": 4.143,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0.1429
+      },
+      {
+        "month": "2024-03",
+        "reviewCount": 14,
+        "averageRating": 4.357,
+        "criticalReviewCount": 2,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2024-04",
+        "reviewCount": 11,
+        "averageRating": 4.364,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0.0909
+      },
+      {
+        "month": "2024-05",
+        "reviewCount": 12,
+        "averageRating": 4.25,
+        "criticalReviewCount": 2,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2024-06",
+        "reviewCount": 14,
+        "averageRating": 4.143,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2024-07",
+        "reviewCount": 6,
+        "averageRating": 3.667,
+        "criticalReviewCount": 2,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2024-08",
+        "reviewCount": 15,
+        "averageRating": 4.333,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0.1333
+      },
+      {
+        "month": "2024-09",
+        "reviewCount": 11,
+        "averageRating": 4.545,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0.0909
+      },
+      {
+        "month": "2024-10",
+        "reviewCount": 8,
+        "averageRating": 3.25,
+        "criticalReviewCount": 3,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2024-11",
+        "reviewCount": 9,
+        "averageRating": 4.444,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0.5556
+      },
+      {
+        "month": "2024-12",
+        "reviewCount": 19,
+        "averageRating": 4.105,
+        "criticalReviewCount": 3,
+        "ownerResponseRate": 0.4737
+      },
+      {
+        "month": "2025-01",
+        "reviewCount": 14,
+        "averageRating": 4.286,
+        "criticalReviewCount": 3,
+        "ownerResponseRate": 0.6429
+      },
+      {
+        "month": "2025-02",
+        "reviewCount": 12,
+        "averageRating": 4.167,
+        "criticalReviewCount": 2,
+        "ownerResponseRate": 0.5
+      },
+      {
+        "month": "2025-03",
+        "reviewCount": 27,
+        "averageRating": 4.222,
+        "criticalReviewCount": 3,
+        "ownerResponseRate": 0.7037
+      },
+      {
+        "month": "2025-04",
+        "reviewCount": 28,
+        "averageRating": 4,
+        "criticalReviewCount": 5,
+        "ownerResponseRate": 0.4643
+      },
+      {
+        "month": "2025-05",
+        "reviewCount": 15,
+        "averageRating": 4.267,
+        "criticalReviewCount": 2,
+        "ownerResponseRate": 0.4
+      },
+      {
+        "month": "2025-06",
+        "reviewCount": 20,
+        "averageRating": 4.15,
+        "criticalReviewCount": 4,
+        "ownerResponseRate": 0.1
+      },
+      {
+        "month": "2025-07",
+        "reviewCount": 12,
+        "averageRating": 3.833,
+        "criticalReviewCount": 3,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2025-08",
+        "reviewCount": 9,
+        "averageRating": 2.889,
+        "criticalReviewCount": 5,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2025-09",
+        "reviewCount": 13,
+        "averageRating": 4.308,
+        "criticalReviewCount": 2,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2025-10",
+        "reviewCount": 9,
+        "averageRating": 3.889,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2025-11",
+        "reviewCount": 15,
+        "averageRating": 4.867,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2025-12",
+        "reviewCount": 23,
+        "averageRating": 4.652,
+        "criticalReviewCount": 2,
+        "ownerResponseRate": 0.6522
+      },
+      {
+        "month": "2026-01",
+        "reviewCount": 33,
+        "averageRating": 4.909,
+        "criticalReviewCount": 0,
+        "ownerResponseRate": 0.697
+      },
+      {
+        "month": "2026-02",
+        "reviewCount": 14,
+        "averageRating": 3.571,
+        "criticalReviewCount": 5,
+        "ownerResponseRate": 0.4286
+      },
+      {
+        "month": "2026-03",
+        "reviewCount": 29,
+        "averageRating": 4.793,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0.5172
+      },
+      {
+        "month": "2026-04",
+        "reviewCount": 21,
+        "averageRating": 3.857,
+        "criticalReviewCount": 5,
+        "ownerResponseRate": 0.0476
+      },
+      {
+        "month": "2026-05",
+        "reviewCount": 16,
+        "averageRating": 4.312,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2026-06",
+        "reviewCount": 9,
+        "averageRating": 4.111,
+        "criticalReviewCount": 1,
+        "ownerResponseRate": 0
+      },
+      {
+        "month": "2026-07",
+        "reviewCount": 12,
+        "averageRating": 3.917,
+        "criticalReviewCount": 3,
+        "ownerResponseRate": 0.0833
+      }
+    ]
+  },
+  "segments": {
+    "travelGroup": [
+      {
+        "segment": "friends",
+        "reviewCount": 223,
+        "averageRating": 4.3,
+        "criticalShare": 0.1256
+      },
+      {
+        "segment": "family",
+        "reviewCount": 208,
+        "averageRating": 4.183,
+        "criticalShare": 0.1442
+      },
+      {
+        "segment": "couple",
+        "reviewCount": 16,
+        "averageRating": 4.312,
+        "criticalShare": 0.125
+      },
+      {
+        "segment": "solo",
+        "reviewCount": 7,
+        "averageRating": 4.714,
+        "criticalShare": 0
+      }
+    ],
+    "experienceType": [
+      {
+        "segment": "unspecified",
+        "reviewCount": 864,
+        "averageRating": 4.19,
+        "criticalShare": 0.1285
+      },
+      {
+        "segment": "overnight_stay",
+        "reviewCount": 141,
+        "averageRating": 3.915,
+        "criticalShare": 0.227
+      },
+      {
+        "segment": "day_visit",
+        "reviewCount": 95,
+        "averageRating": 4.516,
+        "criticalShare": 0.0842
+      }
+    ],
+    "tripType": [
+      {
+        "segment": "vacation",
+        "reviewCount": 346,
+        "averageRating": 4.246,
+        "criticalShare": 0.1358
+      },
+      {
+        "segment": "business",
+        "reviewCount": 12,
+        "averageRating": 4.583,
+        "criticalShare": 0.0833
+      }
+    ]
+  },
+  "reputationManagement": {
+    "ownerResponses": 141,
+    "ownerResponseRate": 0.1282,
+    "criticalReviews": 151,
+    "criticalReviewResponses": 24,
+    "criticalReviewResponseRate": 0.1589,
+    "unansweredCriticalReviews": 127,
+    "criticalDefinition": "Rating of 2 or below, all sources, written and star-only reviews included."
+  },
+  "complaintPatterns": {
+    "label": "date-clustered complaint patterns",
+    "uncertaintyStatement": "These groupings show only that several complaints were published within a short window and share one or more themes. They are not evidence of a single shared incident, of duplicated reviews, or of any coordination between reviewers. Windows may also reflect ordinary busy periods or unrelated visits.",
+    "patterns": [
+      {
+        "id": "incident-001",
+        "windowStart": "2026-07-27",
+        "windowEnd": "2026-07-27",
+        "complaintCount": 3,
+        "reviewIds": [
+          "Ci9DQUlRQUNvZENodHljRjlvT2swek9IWkZWbGhMYWpsa1gwTlhTRUpKV1hkS2IxRRAB",
+          "Ci9DQUlRQUNvZENodHljRjlvT21WbmNYVjBTR1ZXTW1sQ1NsTjNNMGt3VHpsNmEzYxAB",
+          "Ci9DQUlRQUNvZENodHljRjlvT2tSTmFERlVWM0pVZERKRllrUnpPV3RMY0hnMldVRRAB"
+        ],
+        "sharedThemes": [
+          "rules_restrictions",
+          "rooms_accommodation",
+          "service_hospitality",
+          "cleanliness_hygiene",
+          "communication_booking"
+        ]
+      },
+      {
+        "id": "incident-002",
+        "windowStart": "2026-04-07",
+        "windowEnd": "2026-04-07",
+        "complaintCount": 2,
+        "reviewIds": [
+          "Ci9DQUlRQUNvZENodHljRjlvT2pSUE9USkRaMmswYWs5QmFuRnlRMmR5V1ZOUGRuYxAB",
+          "Ci9DQUlRQUNvZENodHljRjlvT205V1dFNVNSRE14YUhRNGJEaFhUVWQ2YUV0WFpsRRAB"
+        ],
+        "sharedThemes": [
+          "service_hospitality",
+          "value",
+          "rooms_accommodation"
+        ]
+      },
+      {
+        "id": "incident-003",
+        "windowStart": "2026-02-14",
+        "windowEnd": "2026-02-19",
+        "complaintCount": 4,
+        "reviewIds": [
+          "Ci9DQUlRQUNvZENodHljRjlvT2xCclIwNU9XbmQ2ZHpONVoyZEtOVGh6VW5GTGJVRRAB",
+          "Ci9DQUlRQUNvZENodHljRjlvT2w5TlQyWXlaVlZuVFdFM1VrcDNkRlJ6WW5aeU5sRRAB",
+          "Ci9DQUlRQUNvZENodHljRjlvT2w5eldYQnlZM0JrTUVKTk1tWjRORzlZY2tZdExWRRAB",
+          "Ci9DQUlRQUNvZENodHljRjlvT25nM2JucEJNalZDUnpBNFFWZE5ibVF5ZEhaS2VsRRAB"
+        ],
+        "sharedThemes": [
+          "facilities_maintenance",
+          "rooms_accommodation",
+          "activities_entertainment",
+          "pool_water_quality",
+          "cleanliness_hygiene",
+          "rules_restrictions",
+          "crowd_capacity",
+          "food_drink"
+        ]
+      },
+      {
+        "id": "incident-004",
+        "windowStart": "2025-12-22",
+        "windowEnd": "2025-12-26",
+        "complaintCount": 2,
+        "reviewIds": [
+          "Ci9DQUlRQUNvZENodHljRjlvT2pWaWVUZHFPV1pWUzJSRlp6SmZOa05OVkdsQk5HYxAB",
+          "Ci9DQUlRQUNvZENodHljRjlvT2xka1ozWjBZMGRQWmw5aVNscDFWR1Y1TnpseGNtYxAB"
+        ],
+        "sharedThemes": [
+          "service_hospitality",
+          "food_drink",
+          "value"
+        ]
+      },
+      {
+        "id": "incident-005",
+        "windowStart": "2025-08-10",
+        "windowEnd": "2025-08-14",
+        "complaintCount": 3,
+        "reviewIds": [
+          "Ci9DQUlRQUNvZENodHljRjlvT25CclUybHRURmxvWVdvM1NrVk1WR05OVTJGMWNtYxAB",
+          "ChZDSUhNMG9nS0VMcjBqSjIzamNHb0NnEAE",
+          "Ci9DQUlRQUNvZENodHljRjlvT201aGQyNDVSbm95Y2tGSE1IZHdObVpxYzNGT1ZXYxAB"
+        ],
+        "sharedThemes": [
+          "service_hospitality",
+          "food_drink",
+          "cleanliness_hygiene",
+          "facilities_maintenance",
+          "safety",
+          "crowd_capacity",
+          "rooms_accommodation",
+          "activities_entertainment",
+          "pool_water_quality",
+          "communication_booking",
+          "rules_restrictions",
+          "location_environment"
+        ]
+      },
+      {
+        "id": "incident-006",
+        "windowStart": "2025-05-25",
+        "windowEnd": "2025-05-26",
+        "complaintCount": 2,
+        "reviewIds": [
+          "ChdDSUhNMG9nS0VJaVZzX3JRb04yRmdnRRAB",
+          "ChdDSUhNMG9nS0VNRFMtWXFkdnFPQjlBRRAB"
+        ],
+        "sharedThemes": [
+          "service_hospitality",
+          "food_drink",
+          "cleanliness_hygiene",
+          "facilities_maintenance",
+          "safety",
+          "communication_booking",
+          "rules_restrictions",
+          "crowd_capacity",
+          "location_environment",
+          "rooms_accommodation",
+          "activities_entertainment",
+          "pool_water_quality"
+        ]
+      },
+      {
+        "id": "incident-007",
+        "windowStart": "2025-03-05",
+        "windowEnd": "2025-03-05",
+        "complaintCount": 3,
+        "reviewIds": [
+          "ChZDSUhNMG9nS0VJQ0FnTUNROGN6M0hnEAE",
+          "ChdDSUhNMG9nS0VJQ0FnTUNRc2Z2a3F3RRAB",
+          "ChZDSUhNMG9nS0VJQ0FnTUNRc2F1Y2N3EAE"
+        ],
+        "sharedThemes": [
+          "rules_restrictions",
+          "rooms_accommodation",
+          "communication_booking"
+        ]
+      },
+      {
+        "id": "incident-008",
+        "windowStart": "2024-12-28",
+        "windowEnd": "2024-12-30",
+        "complaintCount": 2,
+        "reviewIds": [
+          "ChZDSUhNMG9nS0VJQ0FnSUNmOGV1TmRREAE",
+          "ChZDSUhNMG9nS0VJQ0FnSUNmMnVXSEJREAE"
+        ],
+        "sharedThemes": [
+          "value",
+          "rooms_accommodation",
+          "activities_entertainment",
+          "pool_water_quality"
+        ]
+      },
+      {
+        "id": "incident-009",
+        "windowStart": "2023-08-19",
+        "windowEnd": "2023-08-23",
+        "complaintCount": 3,
+        "reviewIds": [
+          "ChZDSUhNMG9nS0VJQ0FnTURvcjlMV0VnEAE",
+          "ChZDSUhNMG9nS0VJQ0FnSURwMnBDZ0ZREAE",
+          "ChZDSUhNMG9nS0VJQ0FnSURwMHU2SGFREAE"
+        ],
+        "sharedThemes": [
+          "food_drink",
+          "activities_entertainment",
+          "service_hospitality",
+          "cleanliness_hygiene",
+          "facilities_maintenance",
+          "communication_booking",
+          "location_environment",
+          "rooms_accommodation",
+          "pool_water_quality"
+        ]
+      },
+      {
+        "id": "incident-010",
+        "windowStart": "2023-06-13",
+        "windowEnd": "2023-06-15",
+        "complaintCount": 2,
+        "reviewIds": [
+          "ChdDSUhNMG9nS0VJQ0FnSUR4NWZHQmtBRRAB",
+          "ChdDSUhNMG9nS0VJQ0FnSUR4emFHYzJRRRAB"
+        ],
+        "sharedThemes": [
+          "service_hospitality",
+          "communication_booking",
+          "rules_restrictions"
+        ]
+      },
+      {
+        "id": "incident-011",
+        "windowStart": "2023-02-19",
+        "windowEnd": "2023-02-22",
+        "complaintCount": 2,
+        "reviewIds": [
+          "ChdDSUhNMG9nS0VJQ0FnSUNoaTZPQnF3RRAB",
+          "ChdDSUhNMG9nS0VJQ0FnSUNoamZ2Z2xBRRAB"
+        ],
+        "sharedThemes": [
+          "service_hospitality",
+          "activities_entertainment",
+          "pool_water_quality"
+        ]
+      },
+      {
+        "id": "incident-012",
+        "windowStart": "2022-01-14",
+        "windowEnd": "2022-01-17",
+        "complaintCount": 3,
+        "reviewIds": [
+          "ChZDSUhNMG9nS0VJQ0FnSURtcVAtTFFBEAE",
+          "ChZDSUhNMG9nS0VJQ0FnSURtcUpIX1VREAE",
+          "ChZDSUhNMG9nS0VJQ0FnSUNtMzQ2MmZREAE"
+        ],
+        "sharedThemes": [
+          "activities_entertainment",
+          "pool_water_quality",
+          "food_drink"
+        ]
+      },
+      {
+        "id": "incident-013",
+        "windowStart": "2021-10-19",
+        "windowEnd": "2021-10-19",
+        "complaintCount": 2,
+        "reviewIds": [
+          "ChZDSUhNMG9nS0VJQ0FnSUNHNktXaGFnEAE",
+          "ChdDSUhNMG9nS0VJQ0FnSUNHcVBmNDFBRRAB"
+        ],
+        "sharedThemes": [
+          "service_hospitality",
+          "location_environment"
+        ]
+      },
+      {
+        "id": "incident-014",
+        "windowStart": "2021-04-17",
+        "windowEnd": "2021-04-18",
+        "complaintCount": 4,
+        "reviewIds": [
+          "ChZDSUhNMG9nS0VJQ0FnSUNLcy1TX0hBEAE",
+          "ChdDSUhNMG9nS0VJQ0FnSUNLay1uQzBnRRAB",
+          "ChZDSUhNMG9nS0VJQ0FnSUNLazVHS0JREAE",
+          "ChZDSUhNMG9nS0VJQ0FnSUNLNDctZ0FnEAE"
+        ],
+        "sharedThemes": [
+          "rooms_accommodation",
+          "service_hospitality",
+          "value",
+          "location_environment",
+          "rules_restrictions"
+        ]
+      },
+      {
+        "id": "incident-015",
+        "windowStart": "2020-08-02",
+        "windowEnd": "2020-08-04",
+        "complaintCount": 2,
+        "reviewIds": [
+          "ChdDSUhNMG9nS0VJQ0FnSURjLXNuUnJnRRAB",
+          "ChRDSUhNMG9nS0VJQ0FnSUQ4MThoahAB"
+        ],
+        "sharedThemes": [
+          "activities_entertainment",
+          "pool_water_quality"
+        ]
+      },
+      {
+        "id": "incident-016",
+        "windowStart": "2020-06-29",
+        "windowEnd": "2020-07-04",
+        "complaintCount": 4,
+        "reviewIds": [
+          "ChZDSUhNMG9nS0VJQ0FnSUM4aHFTcGVnEAE",
+          "ChZDSUhNMG9nS0VJQ0FnSUM4c3FLemVnEAE",
+          "ChZDSUhNMG9nS0VJQ0FnSUM4NHM3S0lnEAE",
+          "ChdDSUhNMG9nS0VJQ0FnSUM4NHM3UV9BRRAB"
+        ],
+        "sharedThemes": [
+          "activities_entertainment",
+          "pool_water_quality",
+          "food_drink",
+          "safety",
+          "service_hospitality"
+        ]
+      },
+      {
+        "id": "incident-017",
+        "windowStart": "2020-06-08",
+        "windowEnd": "2020-06-08",
+        "complaintCount": 2,
+        "reviewIds": [
+          "ChZDSUhNMG9nS0VJQ0FnSURjLXVuMExBEAE",
+          "ChZDSUhNMG9nS0VJQ0FnSURjLW9teVlREAE"
+        ],
+        "sharedThemes": [
+          "safety",
+          "activities_entertainment"
+        ]
+      }
+    ]
+  },
+  "recommendedActions": [
+    {
+      "themeId": "rules_restrictions",
+      "theme": "Rules & restrictions",
+      "managementPriority": "High",
+      "frequency": {
+        "mentions": 46,
+        "shareOfWrittenReviews": 0.0703
+      },
+      "negativeSignal": {
+        "negativeMentions": 25,
+        "negativeShare": 0.5435,
+        "averageRatingWhenMentioned": 2.478
+      },
+      "recommendedAction": "Rewrite pre-arrival rules and train staff to explain them as expectation-setting rather than enforcement.",
+      "suggestedOwner": "Guest Experience",
+      "successMeasure": {
+        "metric": "Negative rules & restrictions mention rate",
+        "target": "Reduce by at least 30% in the next 90-day review cohort"
+      }
+    },
+    {
+      "themeId": "communication_booking",
+      "theme": "Communication & booking",
+      "managementPriority": "Medium",
+      "frequency": {
+        "mentions": 35,
+        "shareOfWrittenReviews": 0.0535
+      },
+      "negativeSignal": {
+        "negativeMentions": 18,
+        "negativeShare": 0.5143,
+        "averageRatingWhenMentioned": 2.229
+      },
+      "recommendedAction": "Define response-time standards and approved WhatsApp/booking scripts.",
+      "suggestedOwner": "Reservations",
+      "successMeasure": {
+        "metric": "Negative communication & booking mention rate",
+        "target": "Reduce by at least 30% in the next 90-day review cohort"
+      }
+    },
+    {
+      "themeId": "food_drink",
+      "theme": "Food & drink",
+      "managementPriority": "Medium",
+      "frequency": {
+        "mentions": 296,
+        "shareOfWrittenReviews": 0.4526
+      },
+      "negativeSignal": {
+        "negativeMentions": 46,
+        "negativeShare": 0.1554,
+        "averageRatingWhenMentioned": 4.155
+      },
+      "recommendedAction": "Separate buffet and à-la-carte quality tracking; standardise recipes, portions and service timing.",
+      "suggestedOwner": "Food & Beverage",
+      "successMeasure": {
+        "metric": "Negative food & drink mention rate",
+        "target": "Reduce by at least 30% in the next 90-day review cohort"
+      }
+    },
+    {
+      "themeId": "rooms_accommodation",
+      "theme": "Rooms & accommodation",
+      "managementPriority": "High",
+      "frequency": {
+        "mentions": 194,
+        "shareOfWrittenReviews": 0.2966
+      },
+      "negativeSignal": {
+        "negativeMentions": 36,
+        "negativeShare": 0.1856,
+        "averageRatingWhenMentioned": 3.985
+      },
+      "recommendedAction": "Create a room-readiness checklist covering pests, odour, linen, bathrooms and amenities.",
+      "suggestedOwner": "Housekeeping",
+      "successMeasure": {
+        "metric": "Negative rooms & accommodation mention rate",
+        "target": "Reduce by at least 30% in the next 90-day review cohort"
+      }
+    },
+    {
+      "themeId": "service_hospitality",
+      "theme": "Service & hospitality",
+      "managementPriority": "High",
+      "frequency": {
+        "mentions": 331,
+        "shareOfWrittenReviews": 0.5061
+      },
+      "negativeSignal": {
+        "negativeMentions": 39,
+        "negativeShare": 0.1178,
+        "averageRatingWhenMentioned": 4.166
+      },
+      "recommendedAction": "Coach frontline and booking staff; monitor complaints about tone, responsiveness and professionalism.",
+      "suggestedOwner": "General Manager",
+      "successMeasure": {
+        "metric": "Negative service & hospitality mention rate",
+        "target": "Reduce by at least 30% in the next 90-day review cohort"
+      }
+    },
+    {
+      "themeId": "crowd_capacity",
+      "theme": "Crowding & capacity",
+      "managementPriority": "Medium",
+      "frequency": {
+        "mentions": 35,
+        "shareOfWrittenReviews": 0.0535
+      },
+      "negativeSignal": {
+        "negativeMentions": 18,
+        "negativeShare": 0.5143,
+        "averageRatingWhenMentioned": 3.371
+      },
+      "recommendedAction": "Introduce capacity thresholds and peak-day booking controls for pools and activity zones.",
+      "suggestedOwner": "Operations",
+      "successMeasure": {
+        "metric": "Negative crowding & capacity mention rate",
+        "target": "Reduce by at least 30% in the next 90-day review cohort"
+      }
+    },
+    {
+      "themeId": "facilities_maintenance",
+      "theme": "Facilities & maintenance",
+      "managementPriority": "Medium",
+      "frequency": {
+        "mentions": 92,
+        "shareOfWrittenReviews": 0.1407
+      },
+      "negativeSignal": {
+        "negativeMentions": 21,
+        "negativeShare": 0.2283,
+        "averageRatingWhenMentioned": 3.793
+      },
+      "recommendedAction": "Publish renovation notices and maintain a visible defects-and-repairs register.",
+      "suggestedOwner": "Facilities",
+      "successMeasure": {
+        "metric": "Negative facilities & maintenance mention rate",
+        "target": "Reduce by at least 30% in the next 90-day review cohort"
+      }
+    },
+    {
+      "themeId": "cleanliness_hygiene",
+      "theme": "Cleanliness & hygiene",
+      "managementPriority": "High",
+      "frequency": {
+        "mentions": 79,
+        "shareOfWrittenReviews": 0.1208
+      },
+      "negativeSignal": {
+        "negativeMentions": 14,
+        "negativeShare": 0.1772,
+        "averageRatingWhenMentioned": 3.709
+      },
+      "recommendedAction": "Audit room, pool and changing-area hygiene; establish logged inspection and pest-control routines.",
+      "suggestedOwner": "Operations",
+      "successMeasure": {
+        "metric": "Negative cleanliness & hygiene mention rate",
+        "target": "Reduce by at least 30% in the next 90-day review cohort"
+      }
+    },
+    {
+      "themeId": "safety",
+      "theme": "Safety",
+      "managementPriority": "High",
+      "frequency": {
+        "mentions": 102,
+        "shareOfWrittenReviews": 0.156
+      },
+      "negativeSignal": {
+        "negativeMentions": 5,
+        "negativeShare": 0.049,
+        "averageRatingWhenMentioned": 3.882
+      },
+      "recommendedAction": "Review safety controls, signage, supervision and incident logging; validate high-risk activity procedures.",
+      "suggestedOwner": "Safety Lead",
+      "successMeasure": {
+        "metric": "Negative safety mention rate",
+        "target": "Reduce by at least 30% in the next 90-day review cohort"
+      }
+    }
+  ],
+  "method": {
+    "classificationMethod": "Transparent keyword, phrase, rating-prior and structured-context rules.",
+    "classificationVersion": "1.0.0",
+    "limitations": [
+      "This is a reproducible first-pass classifier, not manually validated ground truth.",
+      "Sarcasm, implicit meaning and unusual phrasing may be misclassified.",
+      "A theme can be mentioned without the evidence sentence capturing every nuance.",
+      "Star-only reviews contribute to rating metrics but not semantic themes.",
+      "Incident clusters indicate possible shared events; they do not prove reviewer coordination."
+    ],
+    "recommendedValidation": "Manually review a stratified sample of at least 100 written reviews before using precise theme rates in external claims.",
+    "semanticCoverageNote": "Theme figures cover the 654 reviews containing written text. Rating figures cover all 1100 reviews.",
+    "derivedFlags": {
+      "low_confidence": {
+        "rule": "Written reviews where overall sentiment confidence <= 0.75.",
+        "threshold": 0.75,
+        "count": 126,
+        "excludes": "Star-only reviews, which carry confidence 1.0 only because they contain no text.",
+        "usage": "Available in the review explorer and methodology only. Never used in executive metrics or management priority."
+      }
+    },
+    "omittedFeatures": {
+      "rating_text_mismatch": "Not published in version 1. The classifier uses the star rating as a prior on sentiment, so sentiment cannot contradict the rating. Subrating and theme-sentiment disagreement measure different concepts and are not merged under this label. Requires manual validation first."
+    },
+    "redaction": {
+      "statement": "Public excerpts have been lightly redacted for privacy.",
+      "rules": [
+        "Names of identified staff and owners are replaced with a neutral role, or removed where a role word already appears beside the name.",
+        "A reviewer's own name is removed from the owner response that replies to them.",
+        "Contact details are removed.",
+        "Reviewer names, reviewer identifiers, profile and photo URLs, and direct source review URLs are not published at all."
+      ],
+      "verificationNote": "Public excerpts cannot be independently verified against their source through this build, because direct source URLs are withheld."
+    },
+    "excludedFromPublicBuild": [
+      "reviewer.displayName, reviewer.reviewCount, reviewer.isLocalGuide",
+      "sourceUrl (direct source review links)",
+      "originalText (untranslated original wording)",
+      "classification.themes[].matchedTerms",
+      "classification.incidentClusterId",
+      "taxonomy keyword lists",
+      "theme: staff_recognition (named-person analysis)",
+      "actionBoard.priorityScore (composite ranking)",
+      "incidentClusters[].confidence",
+      "client.imageUrl (hotlinked third-party asset)"
+    ]
+  }
+}

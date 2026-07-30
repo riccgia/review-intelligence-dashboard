@@ -1,0 +1,100 @@
+{
+  "builderVersion": "2.0.0",
+  "generatedAt": "2026-07-30T11:57:38.659Z",
+  "canonicalInputs": {
+    "client": {
+      "path": "data/client.json",
+      "bytes": 1116,
+      "sha256": "00bebbb62fe9e19061181e770b639fbb39a4f0bc6099b087c65a247725683a1f"
+    },
+    "analysis": {
+      "path": "data/analysis.json",
+      "bytes": 113807,
+      "sha256": "e121c40a1f1cbdcac0c5d282a56070944c7245ddb5e9046ee61b7b01cf2af39c"
+    },
+    "taxonomy": {
+      "path": "data/taxonomy.json",
+      "bytes": 6895,
+      "sha256": "6c73fc54c0829a2245463b39290c7050ff27a3aaeeb64f2d0f2ddd28127b2ed2"
+    },
+    "reviews": {
+      "path": "data/reviews.enriched.json",
+      "bytes": 2598611,
+      "sha256": "bbcba579098336e577d81fec56b2f28bcb753e5ed74075151e1a8d286df3f6c3"
+    }
+  },
+  "privateInputs": {
+    "redactionNames": {
+      "path": "private/redaction-names.json",
+      "sha256": "47b87951dcd3f180acd191383fbceb8b4b2d8e9f1e1a3e050369c53b1080c0fe",
+      "individuals": 26,
+      "note": "Contents are private and are not published."
+    }
+  },
+  "canonicalIntegrity": {
+    "verified": true,
+    "method": "sha256 compared before and after the build; the build only reads canonical files."
+  },
+  "clientIdReconciliation": {
+    "published": "leisure-land-sri-lanka",
+    "sources": {
+      "data/client.json": "leisure-land-sri-lanka",
+      "data/analysis.json": "leisure-land-lk"
+    },
+    "note": "The identity file value is authoritative."
+  },
+  "thresholds": {
+    "lowConfidence": 0.75
+  },
+  "transformations": [
+    "Field allowlist projection for every review record.",
+    "All published strings NFKC-normalised, folding styled Unicode letters to plain ASCII so name matching cannot be bypassed by decorative text.",
+    "Ratings cast to integers (24 canonical records carried float ratings).",
+    "ratingDistribution coalesced from split integer/float keys into five integer buckets.",
+    "Critical-review flags recomputed as rating <= 2 across all sources; a separate critical_review_with_text label marks records carrying written evidence.",
+    "possible_shared_incident renamed to date_clustered_complaint.",
+    "low_confidence derived for written reviews at the threshold above; star-only excluded.",
+    "rating_text_mismatch not derived or published.",
+    "Identified staff and owner names redacted to neutral roles.",
+    "Reviewer names removed from owner responses.",
+    "Contact details removed.",
+    "staff_recognition theme removed from records, theme map, narrative and actions.",
+    "Taxonomy reduced to theme id/label pairs; keyword lists dropped.",
+    "priorityScore and incident-cluster confidence dropped.",
+    "Incident clusters relabelled as date-clustered complaint patterns with a mandatory uncertainty statement."
+  ],
+  "outputs": [
+    {
+      "path": "public/data/dashboard.json",
+      "bytes": 115682,
+      "sha256": "23c5bada3df2616544376cb890b02f2e26e30c58455146b2dce900271968435e"
+    },
+    {
+      "path": "public/data/reviews.public.json",
+      "bytes": 1735336,
+      "sha256": "39d3a25a84f5620a768cf005813be6dbde781a7a37c7b102de28dc8c08da5ce5"
+    }
+  ],
+  "counts": {
+    "records": 1100,
+    "writtenReviews": 654,
+    "starOnlyReviews": 446,
+    "ratingDistribution": {
+      "1": 122,
+      "2": 29,
+      "3": 68,
+      "4": 188,
+      "5": 693
+    },
+    "criticalReviews": 151,
+    "unansweredCriticalReviews": 127,
+    "lowConfidence": 126,
+    "publishedThemes": 15,
+    "suppressedThemes": [
+      "staff_recognition"
+    ],
+    "redactedStrings": 198,
+    "redactionEvents": 297,
+    "unicodeNormalisedStrings": 9
+  }
+}

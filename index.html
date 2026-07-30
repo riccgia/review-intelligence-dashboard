@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Review Intelligence — Leisure Land</title>
+    <meta
+      name="description"
+      content="A management report on 1100 customer reviews for Leisure Land, covering ratings, experience drivers, response management and method."
+    />
+    <!--
+      Crawler guidance only. This is not access control and not a privacy measure.
+      Privacy rests entirely on what the build declines to publish — see
+      docs/DATA_PIPELINE.md.
+    -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/report.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#report">Skip to report</a>
+
+    <div class="page">
+      <header class="masthead">
+        <p class="masthead__eyebrow">Review Intelligence</p>
+        <h1>Customer Review Report</h1>
+        <p class="masthead__client">
+          <span class="visually-hidden">Client:</span>
+          <span data-field="client-name">—</span>
+        </p>
+
+        <dl class="masthead__meta">
+          <div>
+            <dt>Reviews</dt>
+            <dd><span data-field="total-reviews">—</span></dd>
+          </div>
+          <div>
+            <dt>Period covered</dt>
+            <dd><span data-field="date-range">—</span></dd>
+          </div>
+          <div>
+            <dt>Data as of</dt>
+            <dd><time data-field="data-as-of">—</time></dd>
+          </div>
+          <div>
+            <dt>Sources</dt>
+            <dd><span data-field="sources">—</span></dd>
+          </div>
+          <div>
+            <dt>Written reviews</dt>
+            <dd><span data-field="written-coverage">—</span></dd>
+          </div>
+        </dl>
+      </header>
+
+      <div class="layout">
+        <nav class="contents" aria-labelledby="contents-heading">
+          <h2 class="contents__heading" id="contents-heading">Contents</h2>
+          <ol class="contents__list">
+            <li><a href="#coverage">Coverage</a></li>
+            <li><a href="#summary">Summary</a></li>
+            <li><a href="#ratings">Ratings</a></li>
+            <li><a href="#trend">Trend</a></li>
+            <li><a href="#drivers">Experience drivers</a></li>
+            <li><a href="#segments">Segments</a></li>
+            <li><a href="#responses">Response management</a></li>
+            <li><a href="#patterns">Complaint patterns</a></li>
+            <li><a href="#actions">Recommended actions</a></li>
+            <li><a href="#explorer">Review explorer</a></li>
+            <li><a href="#method">Method and limitations</a></li>
+          </ol>
+        </nav>
+
+        <main class="report" id="report">
+          <!--
+            Single live region for load state. Present in the document rather than
+            injected, so assistive technology observes the region before it changes.
+          -->
+          <div class="status" id="status" role="status" aria-live="polite">
+            <p class="status__title">Loading report data…</p>
+            <span class="skeleton"></span>
+            <span class="skeleton"></span>
+            <span class="skeleton"></span>
+          </div>
+
+          <!--
+            Filters are a form landmark rather than a numbered report section, so the
+            report's contents and numbering are unchanged.
+          -->
+          <form class="filters" id="filters" aria-labelledby="filters-heading">
+            <h2 class="filters__heading" id="filters-heading">Filter this report</h2>
+          </form>
+
+          <div class="selection" data-region="selection" aria-live="polite">
+            <p class="note note--quiet">Awaiting review records.</p>
+          </div>
+
+          <section class="report-section" id="coverage" aria-labelledby="coverage-heading">
+            <div class="report-section__heading">
+              <span class="report-section__number" aria-hidden="true">1</span>
+              <h2 id="coverage-heading">Coverage</h2>
+            </div>
+            <div data-region="coverage">
+              <p class="note note--quiet">Awaiting data.</p>
+            </div>
+          </section>
+
+          <section class="report-section" id="summary" aria-labelledby="summary-heading">
+            <div class="report-section__heading">
+              <span class="report-section__number" aria-hidden="true">2</span>
+              <h2 id="summary-heading">Summary</h2>
+            </div>
+            <p class="pending">Prepared in a later phase.</p>
+          </section>
+
+          <section class="report-section" id="ratings" aria-labelledby="ratings-heading">
+            <div class="report-section__heading">
+              <span class="report-section__number" aria-hidden="true">3</span>
+              <h2 id="ratings-heading">Ratings</h2>
+            </div>
+            <p class="pending">Prepared in a later phase.</p>
+          </section>
+
+          <section class="report-section" id="trend" aria-labelledby="trend-heading">
+            <div class="report-section__heading">
+              <span class="report-section__number" aria-hidden="true">4</span>
+              <h2 id="trend-heading">Trend</h2>
+            </div>
+            <p class="pending">Prepared in a later phase.</p>
+          </section>
+
+          <section class="report-section" id="drivers" aria-labelledby="drivers-heading">
+            <div class="report-section__heading">
+              <span class="report-section__number" aria-hidden="true">5</span>
+              <h2 id="drivers-heading">Experience drivers</h2>
+            </div>
+            <p class="pending">Prepared in a later phase.</p>
+          </section>
+
+          <section class="report-section" id="segments" aria-labelledby="segments-heading">
+            <div class="report-section__heading">
+              <span class="report-section__number" aria-hidden="true">6</span>
+              <h2 id="segments-heading">Segments</h2>
+            </div>
+            <p class="pending">Prepared in a later phase.</p>
+          </section>
+
+          <section class="report-section" id="responses" aria-labelledby="responses-heading">
+            <div class="report-section__heading">
+              <span class="report-section__number" aria-hidden="true">7</span>
+              <h2 id="responses-heading">Response management</h2>
+            </div>
+            <p class="pending">Prepared in a later phase.</p>
+          </section>
+
+          <section class="report-section" id="patterns" aria-labelledby="patterns-heading">
+            <div class="report-section__heading">
+              <span class="report-section__number" aria-hidden="true">8</span>
+              <h2 id="patterns-heading">Date-clustered complaint patterns</h2>
+            </div>
+            <p class="pending">Prepared in a later phase.</p>
+          </section>
+
+          <section class="report-section" id="actions" aria-labelledby="actions-heading">
+            <div class="report-section__heading">
+              <span class="report-section__number" aria-hidden="true">9</span>
+              <h2 id="actions-heading">Recommended actions</h2>
+            </div>
+            <p class="pending">Prepared in a later phase.</p>
+          </section>
+
+          <section class="report-section" id="explorer" aria-labelledby="explorer-heading">
+            <div class="report-section__heading">
+              <span class="report-section__number" aria-hidden="true">10</span>
+              <h2 id="explorer-heading">Review explorer</h2>
+            </div>
+            <p class="pending">Prepared in a later phase.</p>
+          </section>
+
+          <!--
+            Method is rendered in this phase, before any figure exists. A reader should
+            be able to reach the limitations without first passing a number.
+          -->
+          <section class="report-section" id="method" aria-labelledby="method-heading">
+            <div class="report-section__heading">
+              <span class="report-section__number" aria-hidden="true">11</span>
+              <h2 id="method-heading">Method and limitations</h2>
+            </div>
+            <div data-region="method">
+              <p class="note note--quiet">Awaiting data.</p>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <footer class="colophon">
+        <p>
+          Prepared from customer reviews published on Google and Tripadvisor. Public
+          excerpts have been lightly redacted for privacy. Classification is an
+          analytical aid, not ground truth — see
+          <a href="#method">Method and limitations</a>.
+        </p>
+        <p>
+          Build <span class="num" data-field="build-version">—</span> · schema
+          <span class="num" data-field="schema-version">—</span>
+        </p>
+      </footer>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

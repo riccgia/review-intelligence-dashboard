@@ -1,0 +1,229 @@
+/**
+ * Entry point.
+ *
+ * The only module that fetches. Everything else receives plain data as arguments.
+ *
+ * State is three locals in this file — `dashboard`, `records`, `filters`. No other module
+ * reads them; they are passed in. There is no store, no event bus and no framework:
+ * a change runs `applyFilters` then `derive` then re-renders the affected regions.
+ *
+ * Phase 4 renders the masthead, coverage, filter controls, the current-selection figures
+ * and method. Sections 2–10 remain static placeholders until their phase.
+ */
+
+import { count, percent, date, dateRange, sourceList, escapeHtml } from './format.js';
+import { derive } from './derive.js';
+import { applyFilters, createFilters, fromHash, toHash } from './filters.js';
+import { renderFilters, readControls, syncControls, setEnabled } from './sections/filters.js';
+import { renderSelection } from './sections/selection.js';
+import { renderCoverage } from './sections/coverage.js';
+import { renderMethod } from './sections/method.js';
+
+const DASHBOARD_URL = 'public/data/dashboard.json';
+const RECORDS_URL = 'public/data/reviews.public.json';
+
+const statusEl = document.getElementById('status');
+const region = (name) => document.querySelector(`[data-region="${name}"]`);
+const fields = (name) => document.querySelectorAll(`[data-field="${name}"]`);
+
+let dashboard = null;
+let records = [];
+let filters = createFilters();
+let themeLabels = {};
+/** Set while writing the hash ourselves, so our own change does not re-enter as input. */
+let writingHash = false;
+
+function setField(name, value) {
+  for (const el of fields(name)) el.textContent = value;
+}
+
+// ---------------------------------------------------------------------------
+// Load states
+// ---------------------------------------------------------------------------
+
+function showError(summary, detail) {
+  statusEl.hidden = false;
+  statusEl.classList.add('status--error');
+  statusEl.innerHTML = `
+    <p class="status__title">Report data could not be loaded</p>
+    <p>${escapeHtml(summary)}</p>
+    <p class="status__detail">${escapeHtml(detail)}</p>
+    <p class="note note--quiet">
+      The report is served as static files. If you are opening index.html directly from
+      disk, the browser will block the data request — serve the folder over HTTP instead.
+    </p>
+  `;
+}
+
+function showLoading(message) {
+  statusEl.hidden = false;
+  statusEl.classList.remove('status--error');
+  statusEl.innerHTML = `
+    <p class="status__title">${escapeHtml(message)}</p>
+    <span class="skeleton"></span>
+    <span class="skeleton"></span>
+    <span class="skeleton"></span>
+  `;
+}
+
+function clearStatus() {
+  statusEl.hidden = true;
+  statusEl.textContent = '';
+}
+
+async function loadJson(url) {
+  const response = await fetch(url, { cache: 'no-cache' });
+  if (!response.ok) {
+    throw new Error(`${response.status} ${response.statusText} for ${url}`);
+  }
+  return response.json();
+}
+
+// ---------------------------------------------------------------------------
+// Masthead — full-dataset context, unaffected by filters
+// ---------------------------------------------------------------------------
+
+function renderMasthead() {
+  const { client, dataset } = dashboard;
+  const categories = (client.categories ?? []).join(' · ');
+  const place = client.location?.address ?? '';
+
+  setField('client-name', [client.name, categories, place].filter(Boolean).join(' — '));
+  setField('total-reviews', count(dataset.totalReviews));
+  setField('date-range', dateRange(dataset.dateStart, dataset.dateEnd));
+  setField('sources', sourceList(dataset.sources));
+  setField('written-coverage', `${count(dataset.writtenReviews)} (${percent(dataset.semanticCoverage)})`);
+  setField('build-version', dashboard.buildVersion ?? '—');
+  setField('schema-version', dashboard.schemaVersion ?? '—');
+
+  for (const el of fields('data-as-of')) {
+    el.textContent = date(dataset.dateEnd);
+    el.setAttribute('datetime', dataset.dateEnd ?? '');
+  }
+
+  document.title = `Review Intelligence — ${client.name}`;
+}
+
+// ---------------------------------------------------------------------------
+// The one update path
+// ---------------------------------------------------------------------------
+
+function update() {
+  const started = performance.now();
+  const selected = applyFilters(records, filters);
+  const metrics = derive(selected);
+  const elapsedMs = performance.now() - started;
+
+  renderSelection(region('selection'), {
+    metrics,
+    filters,
+    dashboard,
+    themeLabels,
+    elapsedMs,
+  });
+
+  return { metrics, elapsedMs };
+}
+
+/** A control change: adopt the new filters, sync the URL, recompute. */
+function onFiltersChanged(next) {
+  filters = next;
+  const form = document.getElementById('filters');
+  syncControls(form, filters);
+
+  const hash = toHash(filters);
+  writingHash = true;
+  // replaceState keeps the back button meaningful: filter fiddling should not build up
+  // dozens of history entries to escape from.
+  history.replaceState(null, '', hash || window.location.pathname);
+  writingHash = false;
+
+  update();
+}
+
+/** The URL changed from outside (paste, bookmark, manual edit). */
+function onHashChanged() {
+  if (writingHash) return;
+  filters = fromHash(window.location.hash, {
+    sources: Object.keys(dashboard.dataset.sources ?? {}),
+    themes: Object.keys(dashboard.themes ?? {}),
+  });
+  syncControls(document.getElementById('filters'), filters);
+  update();
+}
+
+// ---------------------------------------------------------------------------
+// Boot
+// ---------------------------------------------------------------------------
+
+async function main() {
+  // 1. Aggregates and narrative: small, and everything before the filters depends on it.
+  try {
+    dashboard = await loadJson(DASHBOARD_URL);
+  } catch (error) {
+    showError('The dashboard data could not be fetched or is not valid JSON.', String(error.message ?? error));
+    return;
+  }
+
+  if (!dashboard?.dataset || !dashboard?.method) {
+    showError(
+      'The data file loaded but is missing the dataset or method block.',
+      `Keys present: ${Object.keys(dashboard ?? {}).join(', ') || 'none'}`,
+    );
+    return;
+  }
+
+  themeLabels = Object.fromEntries(
+    Object.entries(dashboard.themes ?? {}).map(([id, theme]) => [id, theme.label]),
+  );
+
+  try {
+    renderMasthead();
+    renderCoverage(region('coverage'), dashboard);
+    renderMethod(region('method'), dashboard);
+  } catch (error) {
+    showError('The data loaded but could not be rendered.', `${error.name}: ${error.message}`);
+    return;
+  }
+
+  // 2. Records: larger, and only the filters and selection figures need them. Controls
+  //    render immediately but stay disabled so they can never be used against no data.
+  const form = document.getElementById('filters');
+  renderFilters(form, {
+    sources: Object.keys(dashboard.dataset.sources ?? {}),
+    themes: themeLabels,
+    bounds: { from: dashboard.dataset.dateStart, to: dashboard.dataset.dateEnd },
+    onChange: onFiltersChanged,
+  });
+  setEnabled(form, false);
+  showLoading('Loading review records…');
+
+  try {
+    records = await loadJson(RECORDS_URL);
+  } catch (error) {
+    showError('The review records could not be fetched or are not valid JSON.', String(error.message ?? error));
+    setEnabled(form, false);
+    return;
+  }
+
+  if (!Array.isArray(records) || records.length === 0) {
+    showError('The review records file loaded but contains no records.', `Type: ${typeof records}`);
+    return;
+  }
+
+  try {
+    filters = fromHash(window.location.hash, {
+      sources: Object.keys(dashboard.dataset.sources ?? {}),
+      themes: Object.keys(dashboard.themes ?? {}),
+    });
+    syncControls(form, filters);
+    setEnabled(form, true);
+    clearStatus();
+    update();
+    window.addEventListener('hashchange', onHashChanged);
+  } catch (error) {
+    showError('The records loaded but could not be aggregated.', `${error.name}: ${error.message}`);
+  }
+}
+
+main();

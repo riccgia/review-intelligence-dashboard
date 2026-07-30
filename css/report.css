@@ -1,0 +1,529 @@
+/* ============================================================================
+   Report layout and components.
+
+   Structure comes from hairline rules, whitespace and typographic hierarchy.
+   No cards, no shadows, no pills, no status dots, no rounded containers.
+   ============================================================================ */
+
+/* -- Skip link ------------------------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  z-index: 10;
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border: var(--hairline) solid var(--ink);
+  color: var(--ink);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* -- Page frame ------------------------------------------------------------ */
+
+.page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-4) var(--space-16);
+}
+
+/* -- Masthead -------------------------------------------------------------- */
+
+.masthead {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.masthead__eyebrow {
+  margin: 0 0 var(--space-2);
+  font-size: var(--size-100);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-3);
+}
+
+.masthead__client {
+  margin: var(--space-2) 0 0;
+  font-size: var(--size-400);
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+
+/* Masthead metadata: label-over-value pairs separated by rules, not boxes. */
+.masthead__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-6) 0 0;
+  padding-top: var(--space-4);
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.masthead__meta > div {
+  min-width: 0;
+}
+
+.masthead__meta dt {
+  font-size: var(--size-100);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+
+.masthead__meta dd {
+  margin: var(--space-1) 0 0;
+  font-size: var(--size-200);
+  color: var(--ink);
+}
+
+/* -- Layout: contents beside the report at wide widths --------------------- */
+
+.layout {
+  display: grid;
+  gap: var(--space-8);
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  .contents {
+    position: sticky;
+    top: var(--space-8);
+  }
+}
+
+/* -- Contents -------------------------------------------------------------- */
+
+.contents__heading {
+  font-size: var(--size-100);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-3);
+  font-weight: 600;
+  padding-bottom: var(--space-2);
+  border-bottom: var(--hairline) solid var(--rule);
+}
+
+.contents__list {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  max-width: none;
+  /* Numbering is supplied so the list reads as a report contents page while
+     remaining an ordered list for assistive technology. */
+  counter-reset: contents;
+}
+
+.contents__list li {
+  margin: 0;
+  counter-increment: contents;
+}
+
+.contents__list li + li {
+  margin-top: var(--space-1);
+}
+
+.contents__list a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  font-size: var(--size-200);
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: var(--hairline) solid transparent;
+  /* 44px minimum target height including padding. */
+  min-height: 44px;
+}
+
+.contents__list a::before {
+  content: counter(contents);
+  font-family: var(--font-num);
+  font-size: var(--size-100);
+  color: var(--ink-3);
+  min-width: 1.25rem;
+}
+
+.contents__list a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--rule-strong);
+}
+
+.contents__list a[aria-disabled='true'] {
+  color: var(--ink-3);
+  cursor: default;
+}
+
+/* -- Filters ---------------------------------------------------------------- */
+
+/* Ruled band, not a panel: the same hairline language as the rest of the report, so
+   nothing about the visual direction changes to accommodate the controls. */
+.filters {
+  border-top: var(--hairline) solid var(--rule);
+  border-bottom: var(--hairline) solid var(--rule);
+  padding: var(--space-4) 0;
+  margin-bottom: var(--space-6);
+}
+
+.filters[aria-busy='true'] {
+  opacity: 0.55;
+}
+
+.filters__heading {
+  font-size: var(--size-100);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-3);
+  font-weight: 600;
+  margin-bottom: var(--space-4);
+}
+
+.filters__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 40rem) {
+  .filters__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 75rem) {
+  .filters__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Fieldsets carry the group name for assistive technology; the border is removed so the
+   band stays typographic rather than boxed. */
+.filters__group {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.filters__group legend {
+  display: block;
+  padding: 0;
+  font-size: var(--size-100);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  margin-bottom: var(--space-2);
+}
+
+.filters__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.filters__options--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}
+
+.filters__dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+/* 44px minimum target, achieved with padding rather than a fixed height so the label
+   text stays the hit area. */
+.control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-size: var(--size-200);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.control--stacked {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  cursor: default;
+}
+
+.control--stacked label {
+  font-size: var(--size-100);
+  color: var(--ink-3);
+}
+
+.control input[type='checkbox'] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--client-accent);
+  flex: none;
+}
+
+.filters input[type='date'],
+.filters select {
+  background: var(--surface);
+  border: var(--hairline) solid var(--rule-strong);
+  padding: var(--space-2);
+  min-height: 44px;
+  max-width: 100%;
+  color: var(--ink);
+}
+
+.filters select {
+  min-width: 12rem;
+}
+
+.filters__actions {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.filters__clear {
+  font-size: var(--size-200);
+}
+
+.filters :disabled {
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+/* -- Selection figures ------------------------------------------------------ */
+
+.selection {
+  margin-bottom: var(--space-8);
+}
+
+.selection__count {
+  font-size: var(--size-400);
+  color: var(--ink);
+}
+
+/* The full-dataset notice. Marked by a rule and a label, not by colour alone. */
+.notice {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-left: 2px solid var(--client-accent);
+  background: var(--surface);
+  font-size: var(--size-200);
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+
+/* -- Sections -------------------------------------------------------------- */
+
+.report-section {
+  padding-top: var(--space-8);
+  margin-top: var(--space-8);
+  border-top: var(--hairline) solid var(--rule);
+  /* Sticky contents at wide widths would otherwise cover an anchored heading. */
+  scroll-margin-top: var(--space-8);
+}
+
+.report-section:first-of-type {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: 0;
+}
+
+.report-section__heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.report-section__number {
+  font-family: var(--font-num);
+  font-size: var(--size-200);
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+.report-section__lead {
+  font-size: var(--size-400);
+  color: var(--ink-2);
+}
+
+/* -- Figures table (label / value / note rows) ----------------------------- */
+
+.figures {
+  width: 100%;
+}
+
+.figures th {
+  font-weight: 400;
+  color: var(--ink-2);
+  width: 40%;
+}
+
+.figures td {
+  font-family: var(--font-num);
+}
+
+.figures td.figures__note {
+  font-family: var(--font-text);
+  color: var(--ink-3);
+  font-size: var(--size-100);
+}
+
+/* -- Notes and pending markers --------------------------------------------- */
+
+.note {
+  font-size: var(--size-200);
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+
+.note--quiet {
+  color: var(--ink-3);
+  font-size: var(--size-100);
+}
+
+/* A section not yet built states so plainly rather than rendering an empty frame
+   that reads as a loading failure. */
+.pending {
+  padding: var(--space-4);
+  border-left: 2px solid var(--rule-strong);
+  color: var(--ink-3);
+  font-size: var(--size-200);
+  max-width: var(--measure);
+}
+
+/* -- Method section -------------------------------------------------------- */
+
+.method__block + .method__block {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.method__block h3 {
+  margin-bottom: var(--space-3);
+}
+
+.method__list {
+  padding-left: var(--space-6);
+}
+
+.method__list li {
+  color: var(--ink-2);
+}
+
+/* Definition-style rows for withheld fields: term then reason, ruled not boxed. */
+.method__defs {
+  margin: 0;
+}
+
+.method__defs dt {
+  font-family: var(--font-num);
+  font-size: var(--size-200);
+  color: var(--ink);
+  padding-top: var(--space-3);
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.method__defs dt:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.method__defs dd {
+  margin: var(--space-1) 0 var(--space-3);
+  font-size: var(--size-200);
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+
+/* -- Status: loading, error, empty ----------------------------------------- */
+
+.status {
+  padding: var(--space-4);
+  border-left: 2px solid var(--rule-strong);
+  font-size: var(--size-200);
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+
+.status[hidden] {
+  display: none;
+}
+
+.status--error {
+  border-left-color: var(--value-negative);
+  color: var(--ink);
+}
+
+.status__title {
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: var(--space-2);
+}
+
+.status__detail {
+  font-family: var(--font-num);
+  font-size: var(--size-100);
+  color: var(--ink-2);
+  word-break: break-word;
+}
+
+/* Loading placeholder lines. Static by default; the shimmer is opt-in via the
+   reduced-motion guard so nothing animates against a user's stated preference. */
+.skeleton {
+  display: block;
+  height: 0.75rem;
+  background: var(--rule);
+  margin-bottom: var(--space-2);
+}
+
+.skeleton:nth-child(2) {
+  width: 80%;
+}
+
+.skeleton:nth-child(3) {
+  width: 60%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton {
+    animation: skeleton-pulse 1.4s var(--easing) infinite;
+  }
+
+  @keyframes skeleton-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+}
+
+/* -- Colophon -------------------------------------------------------------- */
+
+.colophon {
+  margin-top: var(--space-16);
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--ink);
+  font-size: var(--size-100);
+  color: var(--ink-3);
+}
+
+.colophon p {
+  max-width: var(--measure);
+}

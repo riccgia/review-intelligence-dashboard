@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p tools/lib private build-reports public/data && echo created && ls -d tools tools/lib private build-reports public/data)",
+      "Bash(node tools/build-public-data.mjs)",
+      "Bash(node tools/verify-public-data.mjs)",
+      "Bash(node -e ' *)",
+      "Bash(node /tmp/claude-1000/-home-riccgia-review-intelligence-dashboard/6aabff36-c89d-4eb3-97aa-148069d21595/scratchpad/fix-sentinel.mjs)",
+      "Bash(node tools/test-redaction.mjs)",
+      "Bash(python3 -c ' *)",
+      "Bash(git rm *)",
+      "Bash(awk '{print \"  \"$5\" bytes  \"$9}')",
+      "Bash(git check-ignore *)",
+      "Bash(sed -n '/12\\\\. Publication/,$p')",
+      "Bash(git add *)"
+    ],
+    "additionalDirectories": [
+      "/home/riccgia/review-intelligence-dashboard/tools"
+    ]
+  },
+  "enabledPlugins": {
+    "ui-ux-pro-max@ui-ux-pro-max-skill": true
+  }
+}
