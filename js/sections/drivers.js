@@ -68,7 +68,7 @@ export function renderDrivers(container, context) {
       combined into a score.
     </p>
 
-    <div class="scroll-x">
+    <div class="scroll-x" tabindex="0">
       <table class="drivers">
         <caption>
           Sort any column to change the lens. There is no overall ranking.

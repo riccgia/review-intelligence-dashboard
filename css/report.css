@@ -12,6 +12,10 @@
   left: var(--space-4);
   top: var(--space-4);
   z-index: 10;
+  /* 44px minimum: measured at 43px in the browser, one pixel short. */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: var(--space-2) var(--space-3);
   background: var(--surface);
   border: var(--hairline) solid var(--ink);
@@ -85,7 +89,16 @@
 
 .layout {
   display: grid;
+  /* minmax(0, 1fr), not the default `auto`: a grid track's automatic minimum is its
+     content's min-content width, so a wide table inside .scroll-x would stretch the track
+     and push the whole page wider than the viewport. This is what caused horizontal body
+     overflow at 375px and 768px. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
+}
+
+.layout > * {
+  min-width: 0;
 }
 
 @media (min-width: 64rem) {
@@ -657,6 +670,7 @@ details.evidence-details > summary {
 }
 
 .evidence__quote {
+  overflow-wrap: anywhere;
   margin: 0;
   padding-left: var(--space-4);
   border-left: 2px solid var(--rule);
@@ -934,8 +948,38 @@ tr.is-subrow th[scope='row'] {
 }
 
 /* An evidence register: ruled rows, no zebra fills, no card boundaries. */
+/* Below 48rem the explorer drops to three columns — who, how many stars, when — and the
+   sentiment, themes and status move into the row's disclosure, which already exists. Six
+   narrow columns dragged sideways is not a usable evidence register on a phone. */
 .explorer {
-  min-width: 52rem;
+  width: 100%;
+}
+
+@media (min-width: 48rem) {
+  .explorer {
+    min-width: 52rem;
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .explorer .hide-narrow {
+    display: none;
+  }
+
+  .explorer__source {
+    white-space: normal;
+  }
+
+  /* Tighter cells so the three remaining columns fit the viewport outright rather than
+     leaving a few pixels of pointless sideways scroll. */
+  .explorer th,
+  .explorer td {
+    padding: var(--space-2) var(--space-1);
+  }
+
+  .explorer__date {
+    white-space: normal;
+  }
 }
 
 .explorer thead th {
@@ -1005,6 +1049,7 @@ tr.is-subrow th[scope='row'] {
 }
 
 .explorer__detail dd {
+  overflow-wrap: anywhere;
   margin: 0;
   padding-top: var(--space-3);
   padding-bottom: var(--space-3);

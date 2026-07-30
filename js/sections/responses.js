@@ -47,7 +47,7 @@ export function renderResponses(container, { dashboard, metrics, baseline, recor
       reviews, ${count(b.unansweredCriticalReviews)} have no reply on record.
     </p>
 
-    <div class="scroll-x">
+    <div class="scroll-x" tabindex="0">
       <table class="figures">
         <caption>
           Response coverage${filtered ? ' — full dataset beside the current selection' : ''}

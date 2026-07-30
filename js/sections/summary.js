@@ -44,7 +44,7 @@ export function renderSummary(container, { dashboard, metrics, baseline, filters
       ${count(dashboard.dataset.totalReviews)} reviews. They do not change with the filters.
     </p>
 
-    <div class="scroll-x">
+    <div class="scroll-x" tabindex="0">
       <table class="figures">
         <caption>
           Headline figures${filtered ? ' — full dataset beside the current selection' : ''}

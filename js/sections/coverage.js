@@ -21,7 +21,7 @@ export function renderCoverage(container, dashboard) {
       This report covers ${count(dataset.totalReviews)} reviews published between
       ${escapeHtml(dateRange(dataset.dateStart, dataset.dateEnd))}.
     </p>
-    <div class="scroll-x">
+    <div class="scroll-x" tabindex="0">
       <table class="figures">
         <caption>What this dataset contains</caption>
         <tbody>

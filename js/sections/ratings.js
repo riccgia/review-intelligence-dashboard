@@ -39,7 +39,7 @@ export function renderRatings(container, { dashboard, metrics, filters }) {
   }));
 
   container.innerHTML = `
-    <div class="scroll-x">
+    <div class="scroll-x" tabindex="0">
       <table class="figures figures--ruled">
         <caption>Three different populations. Each row states which reviews it covers.</caption>
         <thead>
@@ -118,7 +118,7 @@ function distributionTable(distribution, total) {
   return `
     <details class="chart__data">
       <summary>Show star distribution as a table</summary>
-      <div class="scroll-x">
+      <div class="scroll-x" tabindex="0">
         <table>
           <caption>Star distribution — the data behind the chart above</caption>
           <thead>

@@ -222,7 +222,7 @@ export function renderExplorer(container, { records, filters, dashboard, windowI
 
     ${pagination(page, pages, total, 'top')}
 
-    <div class="scroll-x">
+    <div class="scroll-x" tabindex="0">
       <table class="explorer">
         <caption>
           One row per review, most recent first. Expand a row for its full text, theme
@@ -233,9 +233,9 @@ export function renderExplorer(container, { records, filters, dashboard, windowI
             <th scope="col">Review</th>
             <th scope="col">Rating</th>
             <th scope="col">Published</th>
-            <th scope="col">Sentiment</th>
-            <th scope="col">Themes</th>
-            <th scope="col">Status</th>
+            <th scope="col" class="hide-narrow">Sentiment</th>
+            <th scope="col" class="hide-narrow">Themes</th>
+            <th scope="col" class="hide-narrow">Status</th>
           </tr>
         </thead>
         <tbody>
@@ -311,7 +311,7 @@ function row(record, { windowIndex, themeLabels }) {
       </th>
       <td class="is-numeric">${record.rating} <span class="explorer__unit">star</span></td>
       <td class="explorer__date">${escapeHtml(date(record.publishedAt))}</td>
-      <td>
+      <td class="hide-narrow">
         ${escapeHtml(SENTIMENT_WORDS[sentiment.label] ?? sentiment.label)}
         ${
           written
@@ -319,14 +319,14 @@ function row(record, { windowIndex, themeLabels }) {
             : '<span class="drivers__denominator">no text to classify</span>'
         }
       </td>
-      <td>
+      <td class="hide-narrow">
         ${
           themes.length
             ? `${shown.map((t) => escapeHtml(t)).join(', ')}${extra > 0 ? ` <span class="drivers__denominator">+${extra} more</span>` : ''}`
             : '<span class="drivers__none">None</span>'
         }
       </td>
-      <td class="explorer__status">
+      <td class="explorer__status hide-narrow">
         ${statuses.length ? statuses.map((s) => `<span class="status-tag">${escapeHtml(s)}</span>`).join('') : '—'}
       </td>
     </tr>
@@ -362,8 +362,13 @@ function detail(record, { windowIndex, themeLabels }) {
   const themes = record.classification.themes ?? [];
   const window = windowIndex.get(record.id);
 
+  const statuses = statusList(record, windowIndex);
+
   return `
     <dl class="explorer__detail">
+      <dt>Status</dt>
+      <dd>${statuses.length ? statuses.map((s) => escapeHtml(s)).join(' · ') : 'No status flags'}</dd>
+
       <dt>Review text</dt>
       <dd>
         ${
@@ -388,18 +393,18 @@ function detail(record, { windowIndex, themeLabels }) {
         }
       </dd>
 
-      ${
-        written
-          ? `<dt>Classification</dt>
-             <dd>
-               Overall sentiment ${escapeHtml(SENTIMENT_WORDS[record.classification.overallSentiment.label] ?? '')},
+      <dt>Classification</dt>
+      <dd>
+        ${
+          written
+            ? `Overall sentiment ${escapeHtml(SENTIMENT_WORDS[record.classification.overallSentiment.label] ?? '')},
                confidence ${escapeHtml(String(record.classification.overallSentiment.confidence))}.
                <span class="drivers__denominator">
                  Produced by the offline classifier, not verified by hand.
-               </span>
-             </dd>`
-          : ''
-      }
+               </span>`
+            : 'Not classified — this review has no text.'
+        }
+      </dd>
 
       ${
         themes.length

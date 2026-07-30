@@ -90,7 +90,8 @@
             report's contents and numbering are unchanged.
           -->
           <form class="filters" id="filters" aria-labelledby="filters-heading">
-            <h2 class="filters__heading" id="filters-heading">Filter this report</h2>
+            <!-- Heading is rendered by js/sections/filters.js, which owns this form's
+                 innerHTML; authoring it here would be destroyed on mount. -->
           </form>
 
           <div class="selection" data-region="selection" aria-live="polite">

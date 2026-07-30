@@ -1,0 +1,16 @@
+# Crawler guidance only.
+#
+# This file is NOT access control and NOT a privacy measure. Anything served here is
+# public to anyone with the URL, whether or not a crawler honours this file. Privacy in
+# this project rests entirely on what the build declines to publish — see
+# docs/DATA_PIPELINE.md.
+#
+# IMPORTANT: on a GitHub Pages *project* site (username.github.io/repository-name/) a
+# robots.txt inside the repository is served at /repository-name/robots.txt, which
+# crawlers do not read. Only /robots.txt at the domain root is honoured, and that belongs
+# to the user or organisation site. The per-page <meta name="robots" content="noindex,
+# nofollow"> in index.html is therefore the control that actually applies here; this file
+# only takes effect if the site is deployed at a domain root.
+
+User-agent: *
+Disallow: /

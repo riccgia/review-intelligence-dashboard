@@ -92,7 +92,7 @@ function dimensionTable(dimension, metrics) {
         ${count(unclassified)} carry no value and are excluded from the rows below.
       </p>
       <p class="note note--quiet">${escapeHtml(dimension.note)}</p>
-      <div class="scroll-x">
+      <div class="scroll-x" tabindex="0">
         <table>
           <caption>
             ${escapeHtml(dimension.label)} — counts and averages over the

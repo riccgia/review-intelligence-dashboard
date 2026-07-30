@@ -36,7 +36,12 @@ export function renderFilters(form, { sources, themes, bounds, onChange }) {
     .map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.label)}</option>`)
     .join('');
 
+  // The heading lives inside the form and is re-emitted here on purpose: this function
+  // replaces the form's innerHTML, so a heading authored in index.html would be destroyed
+  // and the form's aria-labelledby would point at a missing id. Caught by axe against the
+  // rendered DOM, not by static checks against index.html.
   form.innerHTML = `
+    <h2 class="filters__heading" id="filters-heading">Filter this report</h2>
     <div class="filters__grid">
       <fieldset class="filters__group">
         <legend>Published between</legend>

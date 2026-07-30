@@ -115,7 +115,7 @@ function trendTable(series) {
   return `
     <details class="chart__data">
       <summary>Show monthly figures as a table (${count(series.length)} months, most recent first)</summary>
-      <div class="scroll-x">
+      <div class="scroll-x" tabindex="0">
         <table>
           <caption>Monthly volume and rating — the data behind the chart above</caption>
           <thead>

@@ -97,7 +97,7 @@ export function renderPatterns(container, { dashboard, records, filters }) {
         : ''
     }
 
-    <div class="scroll-x">
+    <div class="scroll-x" tabindex="0">
       <table class="patterns">
         <caption>Chronological, most recent window first. No window is ranked above another.</caption>
         <thead>
