@@ -368,8 +368,30 @@ const filtersCode = stripComments(filtersSrc);
 
 check('derive.js never reads review text',
   !/\.text\b|\.evidence\b|\.originalText\b/.test(deriveCode));
-check('filters.js never reads review text',
-  !/\.text\b|\.evidence\b|\.originalText\b/.test(filtersCode));
+
+// filters.js reads review text from Phase 7 onward, because text search requires it. The
+// invariant is not "never touches text" but "only plain containment": the access must be
+// confined to matchesSearch, and the only operation performed on it may be lowercasing and
+// substring containment. Tokenising, stemming, regex analysis or scoring would be
+// classification and must stay out.
+const searchFn = filtersCode.slice(
+  filtersCode.indexOf('export function matchesSearch'),
+  filtersCode.indexOf('export function applyFilters'),
+);
+const textAccessesOutsideSearch = [...filtersCode.matchAll(/\.text\b/g)].filter((m) => {
+  const inSearch =
+    m.index > filtersCode.indexOf('export function matchesSearch') &&
+    m.index < filtersCode.indexOf('export function applyFilters');
+  return !inSearch;
+});
+check('filters.js reads review text only inside matchesSearch',
+  textAccessesOutsideSearch.length === 0,
+  `${[...filtersCode.matchAll(/\.text\b/g)].length} accesses, all in matchesSearch`);
+check('filters.js never reads evidence or untranslated original text',
+  !/\.evidence\b|\.originalText\b/.test(filtersCode));
+check('search is plain lowercase containment, nothing more',
+  /toLowerCase\(\)\.includes\(query\)/.test(searchFn) &&
+    !/split\(|match\(|RegExp|stem|token|score|weight/.test(searchFn));
 check('no keyword or phrase matching against text',
   !/\.includes\(\s*['"][a-z]{3,}/i.test(deriveCode) && !/\.match\(|\.search\(/.test(deriveCode));
 check('no sentiment scoring, only label counting',

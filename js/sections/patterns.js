@@ -37,6 +37,25 @@ export const UNCERTAINTY_STATEMENT =
   'Clustering reflects when complaints were posted, not evidence of a shared event, ' +
   'duplication, or coordination between reviewers.';
 
+/**
+ * Public window numbering, shared so the explorer cannot drift from this section.
+ *
+ * Returns Map(reviewId -> { number, windowStart, windowEnd }). The number is the public
+ * label; internal pattern ids never leave this module.
+ */
+export function buildWindowIndex(dashboard) {
+  const patterns = dashboard.complaintPatterns?.patterns ?? [];
+  const ordered = [...patterns].sort((a, b) => b.windowStart.localeCompare(a.windowStart));
+  const index = new Map();
+  ordered.forEach((pattern, position) => {
+    const number = ordered.length - position;
+    for (const id of pattern.reviewIds ?? []) {
+      index.set(id, { number, windowStart: pattern.windowStart, windowEnd: pattern.windowEnd });
+    }
+  });
+  return index;
+}
+
 export function renderPatterns(container, { dashboard, records, filters }) {
   const block = dashboard.complaintPatterns ?? {};
   const patterns = block.patterns ?? [];

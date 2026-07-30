@@ -9,7 +9,7 @@
  *
  * Rendered so far: masthead, coverage, filter controls, current selection, summary,
  * ratings, trend, experience drivers, segments, response management, complaint patterns,
- * recommended actions and method. Only the review explorer remains a static placeholder.
+ * recommended actions, the review explorer and method. Every section is live.
  */
 
 import { count, percent, date, dateRange, sourceList, escapeHtml } from './format.js';
@@ -26,6 +26,14 @@ import { renderSegments } from './sections/segments.js';
 import { renderResponses } from './sections/responses.js';
 import { renderPatterns } from './sections/patterns.js';
 import { renderActions } from './sections/actions.js';
+import { buildWindowIndex } from './sections/patterns.js';
+import {
+  mountExplorer,
+  renderExplorer,
+  readExplorerControls,
+  syncExplorerControls,
+  setExplorerEnabled,
+} from './sections/explorer.js';
 import { renderMethod } from './sections/method.js';
 
 const DASHBOARD_URL = 'public/data/dashboard.json';
@@ -33,6 +41,17 @@ const RECORDS_URL = 'public/data/reviews.public.json';
 
 const statusEl = document.getElementById('status');
 const region = (name) => document.querySelector(`[data-region="${name}"]`);
+
+/** Known values, so nothing outside the dataset can enter filter state from a URL. */
+function validValues() {
+  const segmentValues = (key) => (dashboard.segments?.[key] ?? []).map((s) => s.segment);
+  return {
+    sources: Object.keys(dashboard.dataset.sources ?? {}),
+    themes: Object.keys(dashboard.themes ?? {}),
+    travelGroups: segmentValues('travelGroup'),
+    experienceTypes: segmentValues('experienceType'),
+  };
+}
 const fields = (name) => document.querySelectorAll(`[data-field="${name}"]`);
 
 let dashboard = null;
@@ -41,6 +60,8 @@ let filters = createFilters();
 /** Unfiltered derivation, computed once so Summary can show it beside any selection. */
 let baseline = null;
 let themeLabels = {};
+/** reviewId -> public complaint-pattern window. Built once from the authored patterns. */
+let windowIndex = new Map();
 /** Set while writing the hash ourselves, so our own change does not re-enter as input. */
 let writingHash = false;
 
@@ -148,15 +169,27 @@ function update() {
   });
   renderPatterns(region('patterns'), { dashboard, records: selected, filters });
   renderActions(region('actions'), { dashboard, metrics, records: selected, filters });
+  renderExplorer(region('explorer'), {
+    records: selected,
+    filters,
+    dashboard,
+    windowIndex,
+    themeLabels,
+  });
 
   return { metrics, elapsedMs };
 }
 
 /** A control change: adopt the new filters, sync the URL, recompute. */
 function onFiltersChanged(next) {
-  filters = next;
+  // Both control surfaces write partial updates into the one filter object: the band owns
+  // the report dimensions, the explorer owns the evidence dimensions. Merging rather than
+  // replacing is what keeps them a single system instead of two competing ones.
+  filters = { ...filters, ...next };
   const form = document.getElementById('filters');
+  const explorerForm = document.getElementById('explorer-filters');
   syncControls(form, filters);
+  syncExplorerControls(explorerForm, filters);
 
   const hash = toHash(filters);
   writingHash = true;
@@ -171,11 +204,9 @@ function onFiltersChanged(next) {
 /** The URL changed from outside (paste, bookmark, manual edit). */
 function onHashChanged() {
   if (writingHash) return;
-  filters = fromHash(window.location.hash, {
-    sources: Object.keys(dashboard.dataset.sources ?? {}),
-    themes: Object.keys(dashboard.themes ?? {}),
-  });
+  filters = fromHash(window.location.hash, validValues());
   syncControls(document.getElementById('filters'), filters);
+  syncExplorerControls(document.getElementById('explorer-filters'), filters);
   update();
 }
 
@@ -203,6 +234,7 @@ async function main() {
   themeLabels = Object.fromEntries(
     Object.entries(dashboard.themes ?? {}).map(([id, theme]) => [id, theme.label]),
   );
+  windowIndex = buildWindowIndex(dashboard);
 
   try {
     renderMasthead();
@@ -223,6 +255,15 @@ async function main() {
     onChange: onFiltersChanged,
   });
   setEnabled(form, false);
+
+  const explorerForm = document.getElementById('explorer-filters');
+  mountExplorer(explorerForm, {
+    travelGroups: validValues().travelGroups,
+    experienceTypes: validValues().experienceTypes,
+    onChange: onFiltersChanged,
+  });
+  setExplorerEnabled(explorerForm, false);
+
   showLoading('Loading review records…');
 
   try {
@@ -230,6 +271,7 @@ async function main() {
   } catch (error) {
     showError('The review records could not be fetched or are not valid JSON.', String(error.message ?? error));
     setEnabled(form, false);
+    setExplorerEnabled(explorerForm, false);
     return;
   }
 
@@ -240,12 +282,11 @@ async function main() {
 
   try {
     baseline = derive(records);
-    filters = fromHash(window.location.hash, {
-      sources: Object.keys(dashboard.dataset.sources ?? {}),
-      themes: Object.keys(dashboard.themes ?? {}),
-    });
+    filters = fromHash(window.location.hash, validValues());
     syncControls(form, filters);
+    syncExplorerControls(explorerForm, filters);
     setEnabled(form, true);
+    setExplorerEnabled(explorerForm, true);
     clearStatus();
     update();
     window.addEventListener('hashchange', onHashChanged);

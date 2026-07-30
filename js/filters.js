@@ -18,9 +18,30 @@ export const DEFAULTS = Object.freeze({
   theme: null, // single theme id, null = all
   sentiments: [], // empty = all
   writtenOnly: false,
+  // Added for the review explorer. They live here rather than in explorer-local state so
+  // there is exactly one filter system: the explorer's controls and the report's filter
+  // band write to the same object, and every section stays consistent with the evidence.
+  search: '', // plain substring over sanitised public text only
+  travelGroups: [], // empty = all
+  experienceTypes: [], // empty = all
+  criticalOnly: false, // rating <= 2, all sources
+  unansweredCriticalOnly: false, // rating <= 2 with no owner reply
+  lowConfidenceOnly: false, // written reviews with sentiment confidence <= 0.75
 });
 
-export const createFilters = () => ({ ...DEFAULTS, sources: [], ratings: [], sentiments: [] });
+export const SEARCH_MAX = 100;
+
+/** Overall-sentiment confidence at or below this marks a written review low-confidence. */
+export const LOW_CONFIDENCE_AT_OR_BELOW = 0.75;
+
+export const createFilters = () => ({
+  ...DEFAULTS,
+  sources: [],
+  ratings: [],
+  sentiments: [],
+  travelGroups: [],
+  experienceTypes: [],
+});
 
 /** Any filter narrowing the dataset? Drives the full-dataset narrative notice. */
 export function isActive(filters) {
@@ -31,7 +52,13 @@ export function isActive(filters) {
       filters.ratings.length ||
       filters.theme ||
       filters.sentiments.length ||
-      filters.writtenOnly,
+      filters.writtenOnly ||
+      filters.search ||
+      filters.travelGroups.length ||
+      filters.experienceTypes.length ||
+      filters.criticalOnly ||
+      filters.unansweredCriticalOnly ||
+      filters.lowConfidenceOnly,
   );
 }
 
@@ -46,7 +73,30 @@ export function describe(filters, themeLabels = {}) {
   if (filters.theme) parts.push(`theme ${themeLabels[filters.theme] ?? filters.theme}`);
   if (filters.sentiments.length) parts.push(`sentiment ${filters.sentiments.join(', ')}`);
   if (filters.writtenOnly) parts.push('written reviews only');
+  if (filters.search) parts.push(`text containing \u201c${filters.search}\u201d`);
+  if (filters.travelGroups.length) parts.push(`travel group ${filters.travelGroups.join(', ')}`);
+  if (filters.experienceTypes.length) {
+    parts.push(`experience ${filters.experienceTypes.map((v) => v.replace(/_/g, ' ')).join(', ')}`);
+  }
+  if (filters.criticalOnly) parts.push('critical reviews only');
+  if (filters.unansweredCriticalOnly) parts.push('unanswered critical only');
+  if (filters.lowConfidenceOnly) parts.push('low-confidence classifications only');
   return parts;
+}
+
+/**
+ * Plain case-insensitive substring match over text the build already sanitised.
+ *
+ * This is string containment and nothing else: no tokenising, no stemming, no synonyms,
+ * no relevance scoring. Only `text` and `ownerResponse.text` are searched — both redacted
+ * at build time — so a query can never reach an unpublished field.
+ */
+export function matchesSearch(record, needle) {
+  if (!needle) return true;
+  const query = needle.toLowerCase();
+  if (record.text && record.text.toLowerCase().includes(query)) return true;
+  const reply = record.ownerResponse?.text;
+  return Boolean(reply && reply.toLowerCase().includes(query));
 }
 
 /**
@@ -77,6 +127,28 @@ export function applyFilters(records, filters) {
 
     // A record matches a theme filter if that theme is among its assignments.
     if (theme && !r.classification.themes.some((t) => t.id === theme)) return false;
+
+    // Explorer dimensions. Flags are recomputed from the record rather than read from the
+    // flags array, so one definition of "critical" holds everywhere.
+    if (filters.criticalOnly && r.rating > 2) return false;
+    if (filters.unansweredCriticalOnly && (r.rating > 2 || r.ownerResponse !== null)) return false;
+    if (filters.lowConfidenceOnly) {
+      // Star-only reviews carry confidence 1.0 because they have no text, so they are
+      // excluded rather than counted as maximally certain.
+      if (!r.classification.hasWrittenText) return false;
+      if (Number(r.classification.overallSentiment.confidence) > LOW_CONFIDENCE_AT_OR_BELOW) return false;
+    }
+
+    if (filters.travelGroups.length) {
+      const group = r.classification.segments?.travelGroup ?? null;
+      if (!group || !filters.travelGroups.includes(group)) return false;
+    }
+    if (filters.experienceTypes.length) {
+      const experience = r.classification.segments?.experienceType ?? null;
+      if (!experience || !filters.experienceTypes.includes(experience)) return false;
+    }
+
+    if (filters.search && !matchesSearch(r, filters.search)) return false;
 
     return true;
   });
@@ -126,10 +198,22 @@ export function fromHash(hash, valid = {}) {
 
   filters.writtenOnly = params.get('written') === '1';
 
+  // Explorer dimensions.
+  const search = params.get('q');
+  if (search) filters.search = search.slice(0, SEARCH_MAX);
+
+  filters.travelGroups = csv('group').filter((v) => (valid.travelGroups ?? []).includes(v));
+  filters.experienceTypes = csv('experience').filter((v) => (valid.experienceTypes ?? []).includes(v));
+  filters.criticalOnly = params.get('critical') === '1';
+  filters.unansweredCriticalOnly = params.get('unanswered') === '1';
+  filters.lowConfidenceOnly = params.get('lowconf') === '1';
+
   // De-duplicate so a repeated value cannot distort the control state.
   filters.sources = [...new Set(filters.sources)];
   filters.ratings = [...new Set(filters.ratings)].sort();
   filters.sentiments = [...new Set(filters.sentiments)];
+  filters.travelGroups = [...new Set(filters.travelGroups)];
+  filters.experienceTypes = [...new Set(filters.experienceTypes)];
 
   return filters;
 }
@@ -144,6 +228,12 @@ export function toHash(filters) {
   if (filters.theme) params.set('theme', filters.theme);
   if (filters.sentiments.length) params.set('sentiment', filters.sentiments.join(','));
   if (filters.writtenOnly) params.set('written', '1');
+  if (filters.search) params.set('q', filters.search.slice(0, SEARCH_MAX));
+  if (filters.travelGroups.length) params.set('group', filters.travelGroups.join(','));
+  if (filters.experienceTypes.length) params.set('experience', filters.experienceTypes.join(','));
+  if (filters.criticalOnly) params.set('critical', '1');
+  if (filters.unansweredCriticalOnly) params.set('unanswered', '1');
+  if (filters.lowConfidenceOnly) params.set('lowconf', '1');
   const query = params.toString();
   return query ? `#${query}` : '';
 }

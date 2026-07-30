@@ -903,6 +903,181 @@ tr.is-subrow th[scope='row'] {
   margin-top: var(--space-2);
 }
 
+/* -- Review explorer -------------------------------------------------------- */
+
+/* The explorer's control band reuses the report band's rules, with a heading level down
+   so it reads as belonging to this section rather than to the page. */
+.filters--explorer {
+  border-top: var(--hairline) solid var(--rule);
+  border-bottom: var(--hairline) solid var(--rule);
+  margin: var(--space-6) 0;
+}
+
+.filters--explorer .filters__heading {
+  font-size: var(--size-100);
+}
+
+.filters--explorer input[type='search'] {
+  background: var(--surface);
+  border: var(--hairline) solid var(--rule-strong);
+  padding: var(--space-2);
+  min-height: 44px;
+  width: 100%;
+  max-width: 22rem;
+  color: var(--ink);
+  border-radius: var(--radius-control);
+}
+
+.explorer__count {
+  font-size: var(--size-400);
+  color: var(--ink);
+}
+
+/* An evidence register: ruled rows, no zebra fills, no card boundaries. */
+.explorer {
+  min-width: 52rem;
+}
+
+.explorer thead th {
+  white-space: nowrap;
+}
+
+.explorer tbody tr:not(.drivers__evidence-row) th,
+.explorer tbody tr:not(.drivers__evidence-row) td {
+  vertical-align: top;
+}
+
+.explorer__source {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.explorer__date {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.explorer__unit {
+  font-family: var(--font-text);
+  font-size: var(--size-100);
+  color: var(--ink-3);
+}
+
+.explorer__status {
+  min-width: 12rem;
+}
+
+/* Status is a word on its own line, not a coloured pill: no background, no radius, no
+   border box — meaning is carried entirely by the text. */
+.status-tag {
+  display: block;
+  font-size: var(--size-100);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.status-tag + .status-tag {
+  margin-top: 2px;
+}
+
+/* Expanded row detail. */
+.explorer__detail {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0;
+  max-width: 60rem;
+}
+
+@media (min-width: 48rem) {
+  .explorer__detail {
+    grid-template-columns: 10rem minmax(0, 1fr);
+    column-gap: var(--space-6);
+  }
+}
+
+.explorer__detail dt {
+  font-size: var(--size-100);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  padding-top: var(--space-3);
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.explorer__detail dd {
+  margin: 0;
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-top: var(--hairline) solid var(--rule);
+  font-size: var(--size-200);
+}
+
+@media (max-width: 47.999rem) {
+  .explorer__detail dd {
+    border-top: 0;
+    padding-top: var(--space-1);
+  }
+}
+
+.explorer__detail dt:first-of-type,
+.explorer__detail dd:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* -- Pagination ------------------------------------------------------------- */
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.pager__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pager__buttons button {
+  font-size: var(--size-200);
+  padding: var(--space-2) var(--space-3);
+}
+
+.pager__buttons button:disabled {
+  color: var(--ink-3);
+  border-color: var(--rule);
+  cursor: not-allowed;
+}
+
+.pager__position {
+  font-size: var(--size-200);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  padding: 0 var(--space-2);
+}
+
+.pager__sizes {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--size-100);
+  color: var(--ink-3);
+}
+
+.pager__sizes select {
+  background: var(--surface);
+  border: var(--hairline) solid var(--rule-strong);
+  padding: var(--space-1) var(--space-2);
+  min-height: 44px;
+  color: var(--ink);
+}
+
 /* -- Low sample and suppression -------------------------------------------- */
 
 /* Marked by a left rule and by explicit text in the row, never by colour alone. */
