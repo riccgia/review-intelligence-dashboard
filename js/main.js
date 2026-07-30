@@ -7,8 +7,9 @@
  * reads them; they are passed in. There is no store, no event bus and no framework:
  * a change runs `applyFilters` then `derive` then re-renders the affected regions.
  *
- * Phase 4 renders the masthead, coverage, filter controls, the current-selection figures
- * and method. Sections 2–10 remain static placeholders until their phase.
+ * Rendered so far: masthead, coverage, filter controls, current selection, summary,
+ * ratings, trend, experience drivers, segments and method. Response management, complaint
+ * patterns, recommended actions and the review explorer remain static placeholders.
  */
 
 import { count, percent, date, dateRange, sourceList, escapeHtml } from './format.js';
@@ -17,6 +18,11 @@ import { applyFilters, createFilters, fromHash, toHash } from './filters.js';
 import { renderFilters, readControls, syncControls, setEnabled } from './sections/filters.js';
 import { renderSelection } from './sections/selection.js';
 import { renderCoverage } from './sections/coverage.js';
+import { renderSummary } from './sections/summary.js';
+import { renderRatings } from './sections/ratings.js';
+import { renderTrend } from './sections/trend.js';
+import { renderDrivers } from './sections/drivers.js';
+import { renderSegments } from './sections/segments.js';
 import { renderMethod } from './sections/method.js';
 
 const DASHBOARD_URL = 'public/data/dashboard.json';
@@ -29,6 +35,8 @@ const fields = (name) => document.querySelectorAll(`[data-field="${name}"]`);
 let dashboard = null;
 let records = [];
 let filters = createFilters();
+/** Unfiltered derivation, computed once so Summary can show it beside any selection. */
+let baseline = null;
 let themeLabels = {};
 /** Set while writing the hash ourselves, so our own change does not re-enter as input. */
 let writingHash = false;
@@ -114,13 +122,20 @@ function update() {
   const metrics = derive(selected);
   const elapsedMs = performance.now() - started;
 
-  renderSelection(region('selection'), {
-    metrics,
-    filters,
+  renderSelection(region('selection'), { metrics, filters, dashboard, themeLabels, elapsedMs });
+
+  // `baseline` is the unfiltered derivation, computed once at boot. Summary shows it
+  // beside the selection so the authored narrative always has its own figures next to it.
+  renderSummary(region('summary'), { dashboard, metrics, baseline, filters });
+  renderRatings(region('ratings'), { dashboard, metrics, filters });
+  renderTrend(region('trend'), { metrics, filters });
+  renderDrivers(region('drivers'), {
     dashboard,
-    themeLabels,
-    elapsedMs,
+    metrics,
+    records: selected,
+    writtenTotal: metrics.totals.writtenReviews,
   });
+  renderSegments(region('segments'), { metrics });
 
   return { metrics, elapsedMs };
 }
@@ -212,6 +227,7 @@ async function main() {
   }
 
   try {
+    baseline = derive(records);
     filters = fromHash(window.location.hash, {
       sources: Object.keys(dashboard.dataset.sources ?? {}),
       themes: Object.keys(dashboard.themes ?? {}),

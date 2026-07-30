@@ -272,8 +272,19 @@ const htmlRegions = new Set([...html.matchAll(/data-region="([^"]+)"/g)].map((m)
 const jsRegions = new Set([...mainJs.matchAll(/region\('([^']+)'\)/g)].map((m) => m[1]));
 check('every region the JS renders exists in the HTML',
   [...jsRegions].every((r) => htmlRegions.has(r)), [...jsRegions].join(', '));
-check('placeholders state their status rather than sitting empty',
-  (html.match(/class="pending"/g) ?? []).length >= 8);
+// Phase-independent: every section must either be wired to a render region or carry a
+// placeholder that says so. Counting placeholders would go stale as each phase lands.
+const sectionBodies = [...html.matchAll(/<section class="report-section" id="([^"]+)"[\s\S]*?<\/section>/g)];
+const emptySections = sectionBodies
+  .filter(([body]) => !/data-region="/.test(body) && !/class="pending"/.test(body))
+  .map((m) => m[1]);
+check('every section is either wired to a region or explicitly pending',
+  sectionBodies.length === sections.length && emptySections.length === 0,
+  emptySections.length
+    ? `empty: ${emptySections.join(', ')}`
+    : `${sectionBodies.filter(([b]) => /data-region="/.test(b)).length} live, ${
+        sectionBodies.filter(([b]) => /class="pending"/.test(b)).length
+      } pending`);
 
 check('script is a module and deferred by nature', /<script type="module"/.test(html));
 check('no inline event handlers', !/\son[a-z]+="/.test(html));

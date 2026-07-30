@@ -381,6 +381,321 @@
   font-size: var(--size-100);
 }
 
+/* -- Summary ---------------------------------------------------------------- */
+
+/* Scope caption: states which population the authored prose describes. A label, not a
+   coloured callout. */
+.scope-caption {
+  font-size: var(--size-100);
+  color: var(--ink-3);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--hairline) solid var(--rule);
+  max-width: var(--measure);
+}
+
+.summary__split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 48rem) {
+  .summary__split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-12);
+  }
+}
+
+.summary__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: none;
+}
+
+.summary__list li {
+  padding: var(--space-3) 0;
+  border-top: var(--hairline) solid var(--rule);
+  margin: 0;
+}
+
+.summary__theme {
+  display: block;
+  color: var(--ink);
+}
+
+.summary__figures {
+  display: block;
+  font-family: var(--font-num);
+  font-size: var(--size-100);
+  color: var(--ink-3);
+  margin-top: var(--space-1);
+}
+
+/* The current-selection column is tinted by weight, not by a background fill. */
+.figures__selected {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.figures__headline {
+  font-size: var(--size-500);
+  font-family: var(--font-num);
+  color: var(--ink);
+}
+
+.figures--ruled tbody tr {
+  border-top: var(--hairline) solid var(--rule);
+}
+
+/* -- Charts ----------------------------------------------------------------- */
+
+.chart {
+  margin: var(--space-8) 0 0;
+}
+
+.chart__caption {
+  font-size: var(--size-100);
+  color: var(--ink-3);
+  padding-bottom: var(--space-3);
+  max-width: var(--measure);
+}
+
+/* Height is reserved before the canvas paints, so nothing shifts on load. */
+.chart__canvas {
+  position: relative;
+  height: 15rem;
+  border-top: var(--hairline) solid var(--rule);
+  border-bottom: var(--hairline) solid var(--rule);
+  padding: var(--space-4) 0;
+}
+
+.chart__canvas--wide {
+  height: 20rem;
+}
+
+@media (min-width: 64rem) {
+  .chart__canvas--wide {
+    height: 24rem;
+  }
+}
+
+/* The data table behind every chart. Closed by default, always present. */
+.chart__data {
+  margin-top: var(--space-3);
+}
+
+.chart__data > summary,
+details.evidence-details > summary {
+  font-size: var(--size-200);
+  color: var(--client-accent);
+  cursor: pointer;
+  padding: var(--space-2) 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.chart__data > summary:hover {
+  text-decoration: underline;
+}
+
+.chart__data[open] > summary {
+  border-bottom: var(--hairline) solid var(--rule);
+  margin-bottom: var(--space-3);
+}
+
+/* -- Caveats ---------------------------------------------------------------- */
+
+.caveats {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-4) 0 0;
+  max-width: var(--measure);
+}
+
+.caveats li {
+  padding: var(--space-2) 0 var(--space-2) var(--space-4);
+  border-left: 2px solid var(--rule-strong);
+  font-size: var(--size-200);
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.caveats li + li {
+  margin-top: var(--space-2);
+}
+
+/* -- Drivers table ---------------------------------------------------------- */
+
+.drivers {
+  min-width: 46rem;
+}
+
+.drivers__groups td,
+.drivers__groups th {
+  border-bottom: 0;
+  padding-bottom: 0;
+  font-size: var(--size-100);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+.drivers__groups th {
+  border-bottom: var(--hairline) solid var(--rule);
+}
+
+.drivers th.is-numeric,
+.drivers td.is-numeric {
+  text-align: right;
+}
+
+/* Sort control: a real button, so it is reachable and operable by keyboard. */
+.drivers__sort {
+  background: none;
+  border: 0;
+  padding: var(--space-2) 0;
+  min-height: 44px;
+  font: inherit;
+  font-size: var(--size-100);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  text-align: inherit;
+}
+
+.drivers th.is-numeric .drivers__sort {
+  flex-direction: row-reverse;
+}
+
+.drivers__sort:hover {
+  color: var(--ink);
+}
+
+.drivers th[aria-sort='ascending'] .drivers__sort,
+.drivers th[aria-sort='descending'] .drivers__sort {
+  color: var(--ink);
+}
+
+.drivers__arrow {
+  font-family: var(--font-num);
+}
+
+.drivers__theme {
+  font-weight: 400;
+}
+
+/* Expand control for evidence. */
+.drivers__toggle {
+  background: none;
+  border: 0;
+  padding: var(--space-1) 0;
+  min-height: 44px;
+  font: inherit;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  text-align: left;
+}
+
+.drivers__toggle:hover {
+  color: var(--client-accent);
+}
+
+.drivers__marker {
+  font-family: var(--font-num);
+  color: var(--ink-3);
+  width: 0.75rem;
+  flex: none;
+}
+
+/* The denominator travels with every share, so no percentage stands alone. */
+.drivers__denominator {
+  display: block;
+  font-family: var(--font-text);
+  font-size: var(--size-100);
+  color: var(--ink-3);
+  font-variant-numeric: normal;
+}
+
+.drivers__none {
+  color: var(--ink-3);
+}
+
+.drivers__evidence-row > td {
+  background: var(--surface);
+  padding: var(--space-4);
+}
+
+/* -- Evidence quotes -------------------------------------------------------- */
+
+.evidence {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: none;
+}
+
+.evidence__item {
+  padding: var(--space-3) 0;
+  border-top: var(--hairline) solid var(--rule);
+  margin: 0;
+}
+
+.evidence__meta {
+  font-size: var(--size-100);
+  color: var(--ink-3);
+  font-family: var(--font-num);
+  margin-bottom: var(--space-1);
+}
+
+.evidence__quote {
+  margin: 0;
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--rule);
+  color: var(--ink-2);
+  font-size: var(--size-200);
+  max-width: var(--measure);
+}
+
+/* -- Segments --------------------------------------------------------------- */
+
+.segment {
+  margin-top: var(--space-8);
+}
+
+.segment h3 {
+  padding-bottom: var(--space-2);
+  border-bottom: var(--hairline) solid var(--rule-strong);
+}
+
+.segment__coverage {
+  margin-top: var(--space-3);
+  font-size: var(--size-200);
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+
+/* -- Low sample and suppression -------------------------------------------- */
+
+/* Marked by a left rule and by explicit text in the row, never by colour alone. */
+tr.is-low-sample th[scope='row'] {
+  border-left: 2px solid var(--rule-strong);
+  padding-left: var(--space-2);
+}
+
+.is-suppressed {
+  color: var(--ink-3);
+  font-style: italic;
+}
+
 /* -- Notes and pending markers --------------------------------------------- */
 
 .note {

@@ -14,7 +14,7 @@
  * role="status": nested live regions cause the same change to be announced twice.
  */
 
-import { count, percent, dateRange, sourceList, escapeHtml } from '../format.js';
+import { count, dateRange, sourceList, escapeHtml } from '../format.js';
 import { describe, isActive } from '../filters.js';
 
 const value = (v, fallback = '—') => (v === null || v === undefined ? fallback : v);
@@ -36,8 +36,8 @@ export function renderSelection(container, { metrics, filters, dashboard, themeL
     return;
   }
 
-  const dist = ratings.distribution;
-
+  // A compact readout only. The figures themselves live in Summary, where the full dataset
+  // sits beside the selection — printing the same table twice on one page would be noise.
   container.innerHTML = `
     <p class="selection__count">
       <strong>${count(totals.reviews)}</strong> of
@@ -52,56 +52,15 @@ export function renderSelection(container, { metrics, filters, dashboard, themeL
         : ''
     }
 
-    <div class="scroll-x">
-      <table class="figures">
-        <caption>
-          Recomputed from the ${count(totals.reviews)} selected records
-          ${elapsedMs !== undefined ? `· ${elapsedMs.toFixed(1)} ms` : ''}
-        </caption>
-        <tbody>
-          <tr>
-            <th scope="row">Average rating</th>
-            <td>${value(ratings.average)}</td>
-            <td class="figures__note">All ${count(totals.reviews)} selected reviews, star-only included</td>
-          </tr>
-          <tr>
-            <th scope="row">Star distribution</th>
-            <td>${[5, 4, 3, 2, 1].map((n) => `${n}★ ${count(dist[n])}`).join('  ·  ')}</td>
-            <td class="figures__note">Counts, not shares</td>
-          </tr>
-          <tr>
-            <th scope="row">Written / star-only</th>
-            <td>${count(totals.writtenReviews)} / ${count(totals.starOnlyReviews)}</td>
-            <td class="figures__note">
-              Theme figures use the ${count(totals.writtenReviews)} written reviews as their denominator
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">Critical reviews</th>
-            <td>${count(response.criticalReviews)}</td>
-            <td class="figures__note">${escapeHtml(response.criticalDefinition)}</td>
-          </tr>
-          <tr>
-            <th scope="row">Unanswered critical</th>
-            <td>${count(response.unansweredCriticalReviews)}</td>
-            <td class="figures__note">
-              ${count(response.criticalReviewResponses)} of ${count(response.criticalReviews)} answered
-              (${percent(response.criticalReviewResponseRate)})
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">Owner response rate</th>
-            <td>${percent(response.ownerResponseRate)}</td>
-            <td class="figures__note">${count(response.ownerResponses)} replies</td>
-          </tr>
-          <tr>
-            <th scope="row">Period in selection</th>
-            <td>${escapeHtml(dateRange(period.from, period.to))}</td>
-            <td class="figures__note">${escapeHtml(sourceList(ratings.sources))}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <p class="note note--quiet">
+      ${escapeHtml(dateRange(period.from, period.to))}
+      · ${escapeHtml(sourceList(ratings.sources))}
+      · average ${value(ratings.average)}
+      · ${count(totals.writtenReviews)} with written text
+      · ${count(response.criticalReviews)} critical${
+        elapsedMs !== undefined ? ` · recomputed in ${elapsedMs.toFixed(1)} ms` : ''
+      }
+    </p>
 
     ${noticeMarkup(dashboard, active)}
   `;

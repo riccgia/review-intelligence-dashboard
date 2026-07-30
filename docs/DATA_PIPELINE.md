@@ -67,8 +67,10 @@ traces back to the exact file that produced it.
 node tools/build-public-data.mjs     # emit public/data/*
 node tools/verify-public-data.mjs    # 72 privacy and integrity checks; non-zero exit on failure
 node tools/test-redaction.mjs        # 31 unit tests for the redaction rules
-node tools/check-a11y.mjs            # 74 accessibility, responsive and token checks
+node tools/check-a11y.mjs            # 90 accessibility, responsive, token and control checks
 node tools/check-render.mjs          # 30 render smoke tests for the section templates
+node tools/check-derive.mjs          # 75 derivation, filter, URL-state and performance checks
+node tools/check-sections.mjs        # 112 section, chart, lifecycle and privacy-in-DOM checks
 node tools/serve.mjs 8080            # local preview — serves ONLY git-tracked files
 ```
 
