@@ -197,10 +197,12 @@ function protectBlock(dashboard) {
         <span class="agenda__band-count">${count(strengths.length)}</span>
       </div>
       <p class="agenda__band-note">
-        Protect these strengths while implementing the improvement agenda.
-        <strong>No corrective action is recommended for these themes.</strong> They are the
-        authored strengths — the themes carrying the highest positive share of their own
-        mentions — and they are not a third priority band.
+        <strong>Strengths to retain, not problems to fix.</strong> Protect these while
+        implementing the two bands above. No corrective action is recommended for any of
+        them, they carry no priority value, and they are not a third tier below Next. They
+        are the authored strengths — the themes carrying the highest positive share of
+        their own mentions — and the risk they describe is the risk of losing them while
+        changing something else.
       </p>
       <ul class="protect">
         ${strengths
@@ -246,36 +248,9 @@ function actionBlock(action, { metrics, evidence, filtered, quote = null }) {
       </div>
 
       <dl class="action__body">
-        <dt>Recommended action</dt>
-        <dd class="action__prose">${escapeHtml(action.recommendedAction)}</dd>
-
-        <dt>Suggested owner</dt>
-        <dd>${escapeHtml(action.suggestedOwner)}</dd>
-
-        <dt>Frequency</dt>
+        <dt>Why it matters</dt>
         <dd>
-          ${count(action.frequency?.mentions)} mentions
-          ${
-            action.frequency?.shareOfWrittenReviews !== null &&
-            action.frequency?.shareOfWrittenReviews !== undefined
-              ? `<span class="drivers__denominator">${percent(
-                  action.frequency.shareOfWrittenReviews,
-                )} of written reviews</span>`
-              : ''
-          }
-          ${
-            filtered && live
-              ? `<span class="action__filtered">
-                  In selection: ${count(live.frequency.mentions)} mentions
-                  (${percent(live.frequency.shareOfWrittenReviews)} of written)
-                </span>`
-              : ''
-          }
-        </dd>
-
-        <dt>Negative signal</dt>
-        <dd>
-          ${percent(action.negativeSignal?.negativeShare)} negative
+          ${percent(action.negativeSignal?.negativeShare)} of the mentions are negative
           <span class="drivers__denominator">
             ${count(action.negativeSignal?.negativeMentions)} of ${count(action.frequency?.mentions)} mentions
             · average rating ${value(action.negativeSignal?.averageRatingWhenMentioned)} when mentioned
@@ -299,11 +274,38 @@ function actionBlock(action, { metrics, evidence, filtered, quote = null }) {
           }
         </dd>
 
-        <dt>Success measure</dt>
+        <dt>Evidence</dt>
         <dd>
-          ${escapeHtml(measure.metric ?? '—')}
-          ${measure.target ? `<span class="drivers__denominator">Target: ${escapeHtml(measure.target)}</span>` : ''}
+          ${count(action.frequency?.mentions)} mentions
+          ${
+            action.frequency?.shareOfWrittenReviews !== null &&
+            action.frequency?.shareOfWrittenReviews !== undefined
+              ? `<span class="drivers__denominator">${percent(
+                  action.frequency.shareOfWrittenReviews,
+                )} of written reviews</span>`
+              : ''
+          }
+          ${
+            filtered && live
+              ? `<span class="action__filtered">
+                  In selection: ${count(live.frequency.mentions)} mentions
+                  (${percent(live.frequency.shareOfWrittenReviews)} of written)
+                </span>`
+              : ''
+          }
         </dd>
+
+        <dt>Recommended action</dt>
+        <dd class="action__prose">${escapeHtml(action.recommendedAction)}</dd>
+
+        <dt>Suggested owner</dt>
+        <dd>${escapeHtml(action.suggestedOwner)}</dd>
+
+        <dt>Success measure</dt>
+        <dd>${escapeHtml(measure.metric ?? '—')}</dd>
+
+        <dt>Target</dt>
+        <dd>${measure.target ? escapeHtml(measure.target) : '—'}</dd>
       </dl>
 
       ${quote ? pullQuote(quote, 'negative') : ''}

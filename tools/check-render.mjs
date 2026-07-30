@@ -109,9 +109,21 @@ check('day and overnight figures match the published segments', (() => {
   return exec.includes(String(day.averageRating)) && exec.includes(String(night.averageRating));
 })());
 
-check('four executive figures, no more', (exec.match(/class="exec__figure"/g) ?? []).length === 4);
+// One dominant figure and three secondary ones — not four equal boxes. The count is the
+// constraint: a fifth figure, or a second figure at lead scale, is a KPI grid re-forming.
+check('four executive figures, no more', (exec.match(/class="exec__figure[ "]/g) ?? []).length === 4);
+check('exactly one figure is dominant',
+  (exec.match(/exec__figure--lead/g) ?? []).length === 1);
+check('the three secondary figures sit outside the dominant block',
+  (exec.match(/class="exec__figures exec__figures--secondary"/g) ?? []).length === 1);
+
+// Two decimals at the top of the report. The dataset carries three and the detailed tables
+// still publish three; a third decimal in the opening implies a precision the reader
+// should not act on. The qualification travels with the number, not in a footnote.
 check('the average rating is labelled as this dataset, not Google',
-  /not the Google score/.test(exec) && exec.includes('4.183'));
+  /not the Google score/.test(exec) && exec.includes('4.18'));
+check('the dominant figure is not shown to three decimals',
+  !/4\.183/.test(exec), 'shown as 4.18');
 check('theme figures carry the written-review denominator',
   exec.includes('654') && /59\.5%/.test(exec));
 check('unanswered critical is shown against its own denominator',

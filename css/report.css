@@ -183,13 +183,37 @@
 /* -- Executive opening ------------------------------------------------------ */
 
 /* The one place in the report where colour leads. Everything below it stays neutral.
-   Tinted surfaces are used exactly twice here — the figure band and the first action —
-   and both drop to white in print. */
+   Exactly ONE tinted surface here — the first management action — and it drops to white in
+   print. The figures sit on plain paper: a tinted band around four equal numbers is the
+   KPI grid this report exists to avoid, and it competed with the diagnosis for the eye. */
 
 .exec {
   margin-bottom: var(--space-8);
   padding-bottom: var(--space-8);
   border-bottom: var(--hairline) solid var(--rule-strong);
+}
+
+/* Prose left, numerals right. The split is asymmetric on purpose: the diagnosis needs a
+   readable measure and the figures do not, so the rail is the narrower track. Below 64rem
+   the two stack and the rail follows the diagnosis, which puts the dominant figure early
+   on a phone without pushing the sentence off the screen. */
+.exec__spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+/* The split waits for 75rem, not 64rem. At 64rem the contents rail has already taken
+   14rem, so the prose track would be about 417px — narrower than the diagnosis's own 24ch
+   measure, which pushed the sentence to six lines at 1024px, worse than at any other
+   width. Below 75rem the opening stays one column and the diagnosis gets the full measure;
+   above it, the prose track clears 24ch and the two columns are a real spread. */
+@media (min-width: 75rem) {
+  .exec__spread {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: var(--space-12);
+    align-items: start;
+  }
 }
 
 .exec__eyebrow {
@@ -202,15 +226,23 @@
 }
 
 /* Narrower than the body measure: a diagnosis read in four lines lands harder than the
-   same sentence read in two. */
+   same sentence read in two. --size-diagnosis is fluid and exists for this rule alone. */
 .exec__diagnosis {
   margin: 0;
-  font-size: var(--size-600);
-  line-height: var(--leading-tight);
-  letter-spacing: -0.015em;
+  font-size: var(--size-diagnosis);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   color: var(--ink);
-  max-width: 30ch;
+  max-width: 24ch;
   text-wrap: balance;
+}
+
+/* On a phone the measure is the viewport, not a ch cap: 24ch at this size would force more
+   line breaks than the screen already imposes. */
+@media (max-width: 47.999rem) {
+  .exec__diagnosis {
+    max-width: none;
+  }
 }
 
 .exec__support {
@@ -233,25 +265,23 @@
   color: var(--ink-2);
 }
 
-.exec__figures {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: var(--space-6);
-  margin: var(--space-8) 0 0;
-  padding: var(--space-6);
-  background: var(--accent-soft);
-}
+/* No tint, no card, no grid of equal boxes. The dominant figure carries the scale; the
+   three secondary figures are a ruled list beneath it, deliberately an order of magnitude
+   quieter so the eye lands on one number and then reads. */
 
 /* Label before value in the DOM, value above label on screen: the pair reads correctly
    either way, and the figure gets the position it needs. */
 /* column-reverse runs bottom-to-top, so flex-end packs the stack against the top of the
-   cell. Without it the figures float on the height of their own notes and the four
-   numbers no longer share a baseline. */
+   cell. Without it a figure floats on the height of its own note. */
 .exec__figure {
   display: flex;
   flex-direction: column-reverse;
   justify-content: flex-end;
   min-width: 0;
+}
+
+.exec__figures {
+  margin: 0;
 }
 
 .exec__figures dd {
@@ -278,6 +308,50 @@
   letter-spacing: 0;
   font-size: var(--size-100);
   color: var(--ink-2);
+}
+
+/* The dominant figure. An accent rule under it does the work the tint used to: it closes
+   the block without filling it. */
+.exec__figures--lead {
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--client-accent);
+}
+
+/* Secondary figures read as label-then-value on one ruled row, so all three occupy less
+   height than the four-up tinted band did — which is what lifts the first management
+   action up the page. Modifiers follow the base rules so the cascade resolves in their
+   favour without needing extra specificity. */
+.exec__figures--secondary {
+  margin-top: var(--space-4);
+}
+
+.exec__figures--secondary .exec__figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.exec__figures--secondary .exec__figure:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.exec__figures--secondary dt {
+  grid-column: 1;
+  grid-row: 1;
+  margin-top: 0;
+}
+
+.exec__figures--secondary dd {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: var(--size-400);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 .exec__heading {
@@ -318,6 +392,31 @@
   border-left-color: var(--value-caution);
 }
 
+/* From 48rem the label becomes a stub head in its own column, so the three findings align
+   into a short editorial register the eye can run down. Below that it stays stacked. The
+   saved line per finding is part of what lifts the first action up the page. */
+@media (min-width: 48rem) {
+  .exec__finding {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    column-gap: var(--space-4);
+    max-width: 52rem;
+  }
+
+  .exec__finding-label {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 0;
+    padding-top: 0.25em;
+  }
+
+  .exec__finding-text,
+  .exec__finding-note,
+  .exec__finding-link {
+    grid-column: 2;
+  }
+}
+
 .exec__finding-label {
   display: block;
   font-size: var(--size-100);
@@ -330,10 +429,21 @@
 .exec__finding-text {
   display: block;
   color: var(--ink-2);
+  max-width: var(--measure);
 }
 
 .exec__finding-text strong {
   color: var(--ink);
+}
+
+/* The caveat that makes the claim honest. Quieter than the claim, never dropped: a
+   one-line finding without its qualifier would overstate what the figure supports. */
+.exec__finding-note {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--size-200);
+  color: var(--ink-3);
+  max-width: var(--measure);
 }
 
 /* A standalone link on its own line, so WCAG 2.5.8's inline exception does not cover it
@@ -995,6 +1105,14 @@ details.evidence-details > summary {
   color: var(--ink-3);
 }
 
+/* The fold under the drivers table. A ruled row, not a control panel: the same disclosure
+   language the evidence rows already use. */
+.drivers__more {
+  margin: 0;
+  padding-top: var(--space-2);
+  border-top: var(--hairline) solid var(--rule);
+}
+
 .drivers__evidence-row > td {
   background: var(--surface);
   padding: var(--space-4);
@@ -1051,6 +1169,39 @@ details.evidence-details > summary {
 }
 
 /* -- Response management ---------------------------------------------------- */
+
+/* One dominant statistic, so this section leads with a number rather than with the same
+   table shape as its neighbours. No tint and no box: an accent rule beneath it, the same
+   device the executive figure uses, keeps the report's furniture consistent. */
+.backlog {
+  margin: var(--space-6) 0 var(--space-8);
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--client-accent);
+  max-width: var(--measure);
+}
+
+.backlog__value {
+  margin: 0;
+  font-family: var(--font-num);
+  font-size: var(--size-800);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--client-accent);
+}
+
+.backlog__label {
+  margin: var(--space-2) 0 0;
+  font-size: var(--size-100);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+}
+
+.backlog__note {
+  margin: var(--space-2) 0 0;
+  font-size: var(--size-200);
+  color: var(--ink-2);
+}
 
 /* Sub-rows sit under the measure they break down, marked by an indent glyph rather than
    by a nested table. */
@@ -1119,8 +1270,30 @@ tr.is-subrow th[scope='row'] {
   max-width: var(--measure);
 }
 
+/* A chronology, not another wide data table. The window column becomes a dated spine down
+   the left edge — an accent rule and a monospace date — so this section reads as a
+   sequence of moments rather than repeating the shape of the three tables above it. The
+   minimum width is cut so it no longer scrolls sideways on a tablet. */
 .patterns {
-  min-width: 38rem;
+  min-width: 30rem;
+}
+
+.patterns tbody th[scope='row'] {
+  border-left: 2px solid var(--client-accent);
+  padding-left: var(--space-3);
+  font-family: var(--font-num);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.patterns tbody tr + tr th[scope='row'] {
+  border-left-color: var(--rule-strong);
+}
+
+.patterns td,
+.patterns th {
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
 }
 
 .patterns__dates {

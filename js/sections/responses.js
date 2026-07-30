@@ -18,6 +18,7 @@
 
 import { count, percent, escapeHtml, monthYear } from '../format.js';
 import { isActive } from '../filters.js';
+import { pullQuote } from './pullquote.js';
 
 const MAX_EXAMPLES = 3;
 
@@ -39,6 +40,7 @@ export function renderResponses(container, { dashboard, metrics, baseline, recor
   const b = baseline.response;
   const m = metrics.response;
   const examples = pickExamples(records);
+  const quote = pickUnansweredCritical(records);
 
   container.innerHTML = `
     <p class="report-section__lead">
@@ -46,6 +48,10 @@ export function renderResponses(container, { dashboard, metrics, baseline, recor
       reply (${percent(b.ownerResponseRate)}). Of the ${count(b.criticalReviews)} critical
       reviews, ${count(b.unansweredCriticalReviews)} have no reply on record.
     </p>
+
+    ${backlog(b)}
+
+    ${quote ? pullQuote(quote, 'negative') : ''}
 
     <div class="scroll-x" tabindex="0">
       <table class="figures">
@@ -107,6 +113,41 @@ export function renderResponses(container, { dashboard, metrics, baseline, recor
 
     ${examplesMarkup(examples, filtered)}
   `;
+}
+
+/**
+ * The one figure this section exists to put in front of a manager: a written complaint
+ * with no reply on record. It is set at scale because it is the actionable number — the
+ * unanswered total includes star-only ratings with nothing specific to answer, and those
+ * cannot be worked through. Both figures are published in the table below against the
+ * same definitions; nothing here is computed that the table does not already state.
+ */
+function backlog(b) {
+  return `
+    <div class="backlog">
+      <p class="backlog__value">${count(b.unansweredCriticalWithText)}</p>
+      <p class="backlog__label">Written complaints with no reply on record</p>
+      <p class="backlog__note">
+        Of ${count(b.unansweredCriticalReviews)} unanswered critical reviews,
+        ${count(b.unansweredCriticalWithText)} contain written text a reply could address.
+        The remaining ${count(b.unansweredCriticalReviews - b.unansweredCriticalWithText)}
+        are a star rating alone. Full dataset, not the current selection.
+      </p>
+    </div>`;
+}
+
+/**
+ * One excerpt beside the backlog figure: a critical review, carrying written text, with no
+ * published reply. Selected the same way the exchanges below are — filter, then take the
+ * lowest-rated — so nothing is picked on merit and no new ranking is introduced. The text
+ * was redacted by the build and is escaped again by the shared pull-quote template.
+ */
+function pickUnansweredCritical(records) {
+  const r = records
+    .filter((x) => x.classification?.hasWrittenText && !x.ownerResponse?.text && x.rating <= 2)
+    .sort((a, b) => a.rating - b.rating)[0];
+  if (!r) return null;
+  return { evidence: truncate(r.text, 240), rating: r.rating, publishedAt: r.publishedAt, source: r.source };
 }
 
 /**

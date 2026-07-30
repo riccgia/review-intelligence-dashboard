@@ -510,8 +510,12 @@ const perSection = [
 const overCeiling = perSection.filter(([, n]) => n > 2);
 check('no section carries more than two pull quotes', overCeiling.length === 0,
   perSection.map(([name, n]) => `${name} ${n}`).join(', '));
-check('summary carries exactly two, one either side of the diagnosis',
-  perSection.find(([name]) => name === 'summary')[1] === 2);
+// Summary keeps the leading strength. The matching risk excerpt moved to Response
+// management, which had no quote and carries the report's largest actionable number; the
+// leading risk is still quoted where it is argued, in Experience drivers. The whole-report
+// ceiling of four is asserted in check-composition.mjs, which renders every section.
+check('summary carries exactly one excerpt, from the leading strength',
+  perSection.find(([name]) => name === 'summary')[1] === 1);
 check('every pull quote is labelled redacted and classified',
   (everything.match(/lightly redacted for privacy/g) ?? []).length >= quoteCount &&
     (everything.match(/classified (positive|negative)/g) ?? []).length >= quoteCount);

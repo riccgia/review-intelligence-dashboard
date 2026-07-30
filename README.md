@@ -216,6 +216,7 @@ node tools/check-derive.mjs          #  77  derivation, filters, URL state, perf
 node tools/check-sections.mjs        # 137  sections 1-5, experience map, charts, chart lifecycle
 node tools/check-phase6.mjs          # 118  responses, complaint patterns, 90-day agenda
 node tools/check-phase7.mjs          # 123  review explorer, pagination, search, escaping
+node tools/check-composition.mjs     #  33  whole-report composition invariants
 ```
 
 ### Browser testing actually performed
@@ -232,11 +233,26 @@ document's own `scrollWidth`/`clientWidth` rather than a screenshot crop.
 
 Re-measured against the current build:
 
-- **Responsive layout at 375, 414, 768, 1024, 1280 and 1440 px** —
-  `documentElement.scrollWidth` equals `clientWidth` at every width, so there is no
-  horizontal body scroll. Additionally, **zero elements** have a right edge past the
-  viewport outside an intentional `.scroll-x` container. Wide tables scroll inside their
-  own containers, as intended.
+- **Responsive layout at 375, 768, 1024 and 1440 px** — `documentElement.scrollWidth`
+  equals `clientWidth` at every width, so there is no horizontal body scroll.
+  Additionally, **zero elements** have a right edge past the viewport outside an
+  intentional `.scroll-x` container. Wide tables scroll inside their own containers, as
+  intended.
+- **The executive opening at all four widths.** The diagnosis renders at 28 px / 4 lines
+  at 375, 38 px / 4 lines at 768, and 40 px / 4 lines at both 1024 and 1440. The dominant
+  figure, the three secondary figures, all three findings and the first management action
+  are present and unclipped at every width. The two-column spread starts at 75 rem rather
+  than 64 rem: at 64 rem the contents rail has already taken 14 rem, leaving a prose track
+  narrower than the diagnosis's own 24 ch measure, which pushed the sentence to six lines
+  at 1024 px.
+- **Position of the first management action at 1440 × 900: it begins 1,222 px down the
+  document, so it is below the fold.** The opening was compressed — the four-up tinted
+  figure band became one dominant figure over three ruled rows, and each finding's label
+  became a stub head — which moved it up from roughly 1,300 px, but not above 900 px. The
+  remaining height is the three findings (477 px), and it is spent on things that were not
+  worth trading: each finding keeps the qualifier that makes its claim honest, and each
+  keeps a 44 px link target. The masthead was deliberately left alone rather than
+  compressed to chase the fold.
 - **Runtime errors** — zero uncaught errors, zero unhandled rejections and zero
   `console.error` calls captured while loading, rendering and mounting the filters.
 - **Reduced motion** — under `--force-prefers-reduced-motion`, **zero elements** report a
@@ -294,7 +310,7 @@ node tools/verify-public-data.mjs
 
 # 2. Run every check suite (all must report 0 failed)
 for t in test-redaction test-name-boundary check-a11y check-render check-derive \
-         check-sections check-phase6 check-phase7; do node tools/$t.mjs | tail -1; done
+         check-sections check-phase6 check-phase7 check-composition; do node tools/$t.mjs | tail -1; done
 
 # 3. Confirm no private file is tracked
 git ls-files | grep -E 'reviews\.enriched|taxonomy\.json|analysis\.json|source-data/|private/|build-reports/' \

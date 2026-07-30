@@ -543,12 +543,14 @@ check('no dark theme is introduced', !/prefers-color-scheme/.test(stripComments(
 
 // Every interactive target clears 44px. The executive findings' links are standalone,
 // on their own line, so WCAG 2.5.8's inline exception does not cover them.
-const execLink = stripComments(report).match(/\.exec__finding-link\s*\{([^}]*)\}/);
+// The class appears in more than one ruleset (a layout rule inside a media query, and the
+// rule that sizes it), so every ruleset naming it is collected rather than the first match.
+const execLinkRules = [...stripComments(report).matchAll(/([^{}]*\.exec__finding-link[^{}]*)\{([^{}]*)\}/g)];
 check('.exec__finding-link declares a 44px minimum target',
-  !!execLink && /min-height:\s*44px/.test(execLink[1]),
-  execLink ? 'min-height present' : 'rule not found');
+  execLinkRules.some(([, , body]) => /min-height:\s*44px/.test(body)),
+  `${execLinkRules.length} ruleset(s) name it`);
 check('.exec__finding-link is not restyled as a button or chip',
-  !!execLink && !/background:|border-radius:|border:\s*(?!0)/.test(execLink[1]),
+  execLinkRules.every(([, , body]) => !/background:|border-radius:|border:\s*(?!0)/.test(body)),
   'no fill, radius or box border');
 
 // ---------------------------------------------------------------------------

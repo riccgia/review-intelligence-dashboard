@@ -38,9 +38,9 @@ const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
  * Aggressive normalisation for both haystack and needle: NFKD, strip combining marks,
  * fold the dotted/dotless Turkish i, case-fold, and collapse whitespace.
  *
- * Underscores become spaces so that a published "ravi_kumar" is two tokens and is
- * caught. A separator is not a stopword: this widens what the sweep detects, it never
- * excuses a match.
+ * Underscores become spaces so that a published "firstname_surname" handle is two tokens
+ * and is caught. A separator is not a stopword: this widens what the sweep detects, it
+ * never excuses a match.
  */
 export function flattenForMatch(s) {
   return s
@@ -62,7 +62,7 @@ function bounded(source) {
  *
  * Interior whitespace matches any run of whitespace, so a name broken across a line in
  * published JSON still matches. A trailing possessive is caught for free: the apostrophe
- * in "Ravi's" is not a word character, so the boundary after "Ravi" holds.
+ * in a possessive is not a word character, so the boundary after the name still holds.
  */
 export function nameMatcher(name) {
   const parts = flattenForMatch(name).split(' ').filter(Boolean).map(escapeRe);

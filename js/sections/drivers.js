@@ -58,6 +58,20 @@ const PRIORITY_BANDS = [
  */
 let sortKey = 'mentions';
 let sortDirection = 'desc';
+
+/**
+ * Rows shown before the fold.
+ *
+ * The table stays complete: every theme is rendered into the DOM on every pass, and the
+ * remainder sit in a second <tbody> behind a disclosure rather than being dropped. The
+ * fold follows the current sort, so it is a view of the reader's own ordering and not a
+ * ranking this module invents — sort by any column and the same eight-then-rest split
+ * applies to that column's order.
+ */
+const VISIBLE_THEMES = 8;
+
+/** Set at render time so the disclosure label can be rewritten without a re-render. */
+let restCount = 0;
 const expanded = new Set();
 
 const COLUMNS = [
@@ -87,6 +101,7 @@ export function renderDrivers(container, context) {
 
   const evidence = collectEvidence(records);
   sortRows(rows);
+  restCount = Math.max(0, rows.length - VISIBLE_THEMES);
 
   container.innerHTML = `
     ${experienceMap(rows, writtenTotal)}
@@ -120,10 +135,33 @@ export function renderDrivers(container, context) {
           <tr>${COLUMNS.map(headerCell).join('')}</tr>
         </thead>
         <tbody>
-          ${rows.map((row) => bodyRows(row, evidence[row.id] ?? [], writtenTotal)).join('')}
+          ${rows.slice(0, VISIBLE_THEMES)
+            .map((row) => bodyRows(row, evidence[row.id] ?? [], writtenTotal)).join('')}
         </tbody>
+        ${
+          rows.length > VISIBLE_THEMES
+            ? `<tbody id="drivers-rest" hidden>
+                ${rows.slice(VISIBLE_THEMES)
+                  .map((row) => bodyRows(row, evidence[row.id] ?? [], writtenTotal)).join('')}
+              </tbody>`
+            : ''
+        }
       </table>
     </div>
+
+    ${
+      rows.length > VISIBLE_THEMES
+        ? `<p class="drivers__more">
+            <button type="button" class="drivers__toggle" data-drivers-rest
+              aria-expanded="false" aria-controls="drivers-rest">
+              <span class="drivers__marker" aria-hidden="true">+</span>
+              <span class="drivers__more-label">Show the remaining ${count(
+                rows.length - VISIBLE_THEMES,
+              )} themes</span>
+            </button>
+          </p>`
+        : ''
+    }
 
     <p class="note note--quiet">
       Average rating when mentioned covers every review carrying the theme, whatever its
@@ -452,6 +490,22 @@ function onClick(event, container, context) {
     else expanded.add(id);
     renderDrivers(container, context);
     container.querySelector(`[data-evidence="${id}"]`)?.focus();
+    return;
+  }
+
+  // The remaining themes. Toggled in place rather than by re-rendering, so the table is
+  // not rebuilt and the sort, the focus and any open evidence row all survive.
+  const rest = event.target.closest('[data-drivers-rest]');
+  if (rest) {
+    const body = container.querySelector('#drivers-rest');
+    if (!body) return;
+    const open = rest.getAttribute('aria-expanded') === 'true';
+    body.hidden = open;
+    rest.setAttribute('aria-expanded', String(!open));
+    rest.querySelector('.drivers__marker').textContent = open ? '+' : '−';
+    rest.querySelector('.drivers__more-label').textContent = open
+      ? `Show the remaining ${restCount} themes`
+      : `Hide the remaining ${restCount} themes`;
   }
 }
 

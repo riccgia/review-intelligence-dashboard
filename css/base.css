@@ -174,7 +174,9 @@ select {
 button {
   cursor: pointer;
   background: var(--surface);
-  border: var(--hairline) solid var(--rule-strong);
+  /* --control-border, not --rule-strong: this outline is what identifies the control,
+     so it carries the 3:1 obligation a divider does not. */
+  border: var(--hairline) solid var(--control-border);
   padding: var(--space-2) var(--space-3);
   /* 44x44 minimum touch target. */
   min-height: 44px;

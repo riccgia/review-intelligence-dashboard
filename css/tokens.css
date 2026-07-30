@@ -77,7 +77,15 @@
   --size-500: 1.375rem; /* 22px  section heading */
   --size-600: 1.75rem;  /* 28px  report title, executive diagnosis */
   --size-700: 2.25rem;  /* 36px  masthead */
-  --size-800: 2.75rem;  /* 44px  executive figures — four of them, once, at the top */
+  --size-800: 2.75rem;  /* 44px  the one dominant executive figure */
+
+  /* The executive diagnosis, and nothing else. It is the only sentence in the report that
+     has to carry the whole position on its own, so it gets the one size the modular scale
+     does not provide. Fluid rather than fixed: 28px on a phone, where the sentence already
+     wraps to several lines and a larger size would only add more, rising to 40px on a wide
+     screen where it can hold three or four lines and out-scale everything around it.
+     This is not a general display step. Adding a second use is a design error. */
+  --size-diagnosis: clamp(1.75rem, 1.1rem + 2.6vw, 2.5rem);
 
   /* Spacing — 4px base, modular. */
   --space-1: 0.25rem;
@@ -115,6 +123,10 @@
   /* Chrome only: links, active states, section markers, the executive opening. Never
      applied to data. */
   --client-accent: var(--teal-700);
+  /* Currently unapplied: the executive figures used to sit on this tint and no longer do,
+     because a four-up tinted band is a KPI grid and it competed with the diagnosis. The
+     token stays because it is half the client-swap pair a future client overrides, and the
+     print reset in base.css already covers it if a later surface uses it. */
   --accent-soft: var(--teal-50);
 
   /* Chrome only, and graphical only: the first management action and the 90-day agenda.

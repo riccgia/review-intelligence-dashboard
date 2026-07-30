@@ -96,33 +96,37 @@ export function renderSummary(container, { dashboard, metrics, baseline, filters
       </div>
     </div>
 
-    ${voices(dashboard, strengths[0], risks[0])}
+    ${voices(dashboard, strengths[0])}
   `;
 }
 
 /**
- * Two excerpts, one either side of the diagnosis.
+ * One excerpt, from the leading strength.
  *
- * They come from the authored theme examples — full-dataset and published verbatim by the
- * build, exactly like the strengths and risks above them — so they stay put when a filter
- * is active, which is what the scope caption at the top of this section promises. The
+ * It comes from the authored theme examples — full-dataset and published verbatim by the
+ * build, exactly like the strengths and risks above it — so it stays put when a filter is
+ * active, which is what the scope caption at the top of this section promises. The
  * classifier chose both the theme and the sentence; nothing is picked on merit here.
+ *
+ * The matching risk excerpt used to sit beside it. The report allows four pull quotes in
+ * total and the leading risk is already quoted where it is argued, in Experience drivers,
+ * so this section keeps the strength and the fourth quote moved to Response management,
+ * which had none and carries the report's largest actionable number. The risk excerpt is
+ * not lost: the same theme's negative examples remain in the drivers evidence disclosure.
  */
-function voices(dashboard, strength, risk) {
+function voices(dashboard, strength) {
   const positive = dashboard.themes?.[strength?.themeId]?.examples?.positive?.[0];
-  const negative = dashboard.themes?.[risk?.themeId]?.examples?.negative?.[0];
-  if (!positive && !negative) return '';
+  if (!positive) return '';
 
   return `
     <div class="summary__voices">
       <h3>In guests' words</h3>
       <p class="note note--quiet">
-        One excerpt from the leading strength and one from the leading risk, as the
-        classifier labelled them. Two reviews out of ${count(dashboard.dataset.writtenReviews)}
-        are an illustration, not evidence of a rate.
+        One excerpt from the leading strength, as the classifier labelled it. A single
+        review out of ${count(dashboard.dataset.writtenReviews)} is an illustration, not
+        evidence of a rate.
       </p>
-      ${positive ? pullQuote(positive, 'positive') : ''}
-      ${negative ? pullQuote(negative, 'negative') : ''}
+      ${pullQuote(positive, 'positive')}
     </div>`;
 }
 

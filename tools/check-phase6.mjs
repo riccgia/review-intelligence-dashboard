@@ -224,9 +224,22 @@ check('each shows theme, action, owner and success measure',
     actions.innerHTML.includes(esc(a.suggestedOwner)) &&
     actions.innerHTML.includes(esc(a.successMeasure.metric))));
 check('each shows the target', list.every((a) => actions.innerHTML.includes(esc(a.successMeasure.target))));
-check('frequency, negative signal and priority are separately labelled',
-  /<dt>Frequency<\/dt>/.test(actions.innerHTML) && /<dt>Negative signal<\/dt>/.test(actions.innerHTML) &&
-    /Management priority:/.test(actions.innerHTML));
+// The agenda is read in a management meeting, so each action states the same seven things
+// in the same order: the issue (the theme heading), why it matters, the evidence, the
+// recommended action, the owner, the success measure and the target. Every value is
+// published; the labels group them, they do not add a claim.
+const AGENDA_FIELDS = ['Why it matters', 'Evidence', 'Recommended action', 'Suggested owner',
+  'Success measure', 'Target'];
+check('each action states the same seven fields',
+  AGENDA_FIELDS.every((f) => new RegExp(`<dt>${f}</dt>`).test(actions.innerHTML)) &&
+    /Management priority:/.test(actions.innerHTML),
+  `${AGENDA_FIELDS.length} labelled fields plus the theme heading`);
+check('the seven fields appear in the same order in every action',
+  [...actions.innerHTML.matchAll(/<dt>([^<]+)<\/dt>/g)]
+    .map((m) => m[1].trim())
+    .every((label, i, all) => label === AGENDA_FIELDS[i % AGENDA_FIELDS.length] || !AGENDA_FIELDS.includes(all[0])));
+check('target is its own field, not nested inside the success measure',
+  /<dt>Target<\/dt>/.test(actions.innerHTML) && !/Target: /.test(actions.innerHTML));
 check('no priorityScore in the data', list.every((a) => a.priorityScore === undefined));
 check('no priorityScore or composite rank in the DOM',
   !/priorityScore/.test(actions.innerHTML) &&
@@ -300,12 +313,15 @@ const strengths = dashboard.narrative.strengths.slice(0, 3);
 check('Protect is rendered from the authored strengths',
   strengths.every((s) => actions.innerHTML.includes(esc(s.theme))) &&
     />Protect<\/h3>/.test(actions.innerHTML));
-check('Protect carries the approved wording',
-  /Protect these strengths while implementing the improvement agenda/.test(prose(actions.innerHTML)));
+// Protect is the band most likely to be misread as "low priority", so it states what it
+// is three separate ways. The wording is pinned because the misreading is the risk.
+check('Protect leads by saying these are strengths to retain, not problems to fix',
+  /Strengths to retain, not problems to fix/i.test(prose(actions.innerHTML)));
 check('Protect states that no corrective action is recommended',
-  /No corrective action is recommended for these themes/i.test(prose(actions.innerHTML)));
-check('Protect denies being a priority band',
-  /not a third priority band/i.test(prose(actions.innerHTML)));
+  /No corrective action is recommended for any of them/i.test(prose(actions.innerHTML)));
+check('Protect denies being a priority tier',
+  /they carry no priority value/i.test(prose(actions.innerHTML)) &&
+    /not a third tier below Next/i.test(prose(actions.innerHTML)));
 check('Protect items are not action blocks',
   !/<ul class="protect">[\s\S]*?<li class="action">/.test(actions.innerHTML));
 // Deliberately not a bare search for "score": the section's own disclaimer says "no score

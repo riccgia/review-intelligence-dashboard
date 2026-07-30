@@ -37,10 +37,10 @@ typography:
     letterSpacing: "-0.02em"
   diagnosis:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif"
-    fontSize: "1.75rem"
+    fontSize: "clamp(1.75rem, 1.1rem + 2.6vw, 2.5rem)"
     fontWeight: 400
-    lineHeight: 1.2
-    letterSpacing: "-0.015em"
+    lineHeight: 1.15
+    letterSpacing: "-0.02em"
   title:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif"
     fontSize: "1.375rem"
@@ -205,8 +205,10 @@ occupied by:
   executive eyebrow and figure values, contents hover, disclosure summaries, focus rings,
   checkbox accent, and the left rule on any figure recomputed for the current selection.
   Chrome only — it is never applied to data.
-- **Pale Teal Tint** (`#e8f3f1`): the executive figure band, and nothing else. Drops to
-  white in print.
+- **Pale Teal Tint** (`#e8f3f1`): currently unapplied. It carried the executive figure
+  band until that band was removed. The token stays because it is half the client-swap pair
+  a future client overrides; if a later surface uses it, the print reset already drops it to
+  white.
 
 Any future occupant of the slot must clear 4.5:1 as text on `--paper`, must keep its soft
 tint at 4.5:1 or better beneath `--ink`, and must not read as any of the four data hues.
@@ -302,9 +304,13 @@ Type scale: a 1.25 ratio from a 16px base, rounded to whole pixels — 12 / 14 /
 - **Display** (monospace, 400, 2.75rem, 1.05, -0.03em): the four executive figures. Set in
   the client accent. This size exists for exactly this purpose.
 - **Headline** (600, 2.25rem, 1.2, -0.02em): the masthead `h1`, once per page.
-- **Diagnosis** (400, 1.75rem, 1.2, -0.015em): the executive opening's one-sentence
-  position, capped at **30ch** rather than the body measure — a diagnosis read in four short
-  lines lands harder than the same sentence read in two long ones.
+- **Diagnosis** (400, fluid 1.75–2.5rem, 1.15, -0.02em): the executive opening's
+  one-sentence position, and the only use of `--size-diagnosis`. Capped at **24ch** rather
+  than the body measure — a diagnosis read in four short lines lands harder than the same
+  sentence read in two long ones. Fluid rather than fixed: 28px on a phone, where the
+  sentence already wraps and a larger size would only add lines, rising to 40px on a wide
+  screen where it out-scales everything around it. A second use of this size is a design
+  error.
 - **Title** (600, 1.375rem, 1.2, -0.011em): section headings, band headings, the experience
   map heading.
 - **Lead** (400, 1.125rem, 1.55): section leads, the executive support text, the uncertainty
@@ -394,12 +400,17 @@ Depth is conveyed by three devices instead, in this order of preference:
 **The Flat Rule.** No `box-shadow`, anywhere, for any state. A surface that needs to read as
 lifted is wrong; give it a rule or give it space.
 
-**The Four Tints Rule.** Tinted regions exist in exactly four places on the page: the
-executive figure band (`--accent-soft`), the executive first action and the agenda lead
-(`--warm-soft`), and the experience map's plot ground (`--value-neutral-soft`). All four
-drop to white in print — a tint that survives to paper prints as a grey slab on most office
-printers, and the rules and markers beside it already carry the same distinction. A fifth
-tinted region is a design error, not an addition.
+**The Three Tints Rule.** Tinted regions exist in exactly three places on the page: the
+executive first action and the agenda lead (`--warm-soft`), and the experience map's plot
+ground (`--value-neutral-soft`). All three drop to white in print — a tint that survives to
+paper prints as a grey slab on most office printers, and the rules and markers beside it
+already carry the same distinction. Four is the ceiling and three is the current count; a
+fourth needs a reason, a fifth is a design error.
+
+**The One Tint In The Opening Rule.** Exactly one of those three sits above the filter
+band, and it is the first management action. The executive figures were once a four-up
+tinted band; that was a KPI grid competing with the diagnosis for the eye, and removing its
+fill is what let the diagnosis become the dominant statement.
 
 ## Shapes
 
@@ -497,15 +508,30 @@ The skip link is absolutely positioned at `1rem`/`1rem`, translated `-200%` on Y
 returns to `0` on focus — a real inline-flex element with a 44px minimum, because it
 measured 43px when sized by padding alone.
 
-### Signature: The Executive Figure Band
+### Signature: The Executive Spread
 
-Four figures in a `repeat(auto-fit, minmax(11rem, 1fr))` grid over the pale teal tint. The
-`<dl>` puts the label before the value in the DOM and `flex-direction: column-reverse` puts
-the value above the label on screen, so the pair reads correctly either way.
-`justify-content: flex-end` is required — column-reverse runs bottom-to-top, so without it
-the figures float on the height of their own notes and the four numbers stop sharing a
-baseline. Values are Display type in the client accent; labels are uppercase Mid Grey Ink;
-each may carry an untracked, sentence-case note beneath.
+Prose left, numerals right, asymmetric on purpose: `minmax(0, 1.45fr) / minmax(0, 1fr)`
+from 75rem, stacked below it. The diagnosis needs a readable measure and the figures do
+not, so the rail is the narrower track. The split waits for 75rem because at 64rem the
+contents rail has already taken 14rem and the prose track would be narrower than the
+diagnosis's own 24ch measure.
+
+The rail carries **one dominant figure** at Display scale in the client accent, closed by a
+2px accent rule — the device that replaced the tint — then **three secondary figures** as
+ruled label-and-value rows at Lead size. That ratio, one number at 44px over three at 18px,
+is the scale contrast the opening runs on. The `<dl>` puts the label before the value in
+the DOM and `flex-direction: column-reverse` puts the value above the label on screen, so
+the pair reads correctly either way; `justify-content: flex-end` is required, because
+column-reverse runs bottom-to-top and without it a figure floats on the height of its own
+note.
+
+Beneath the spread, three ruled findings whose labels become stub heads in their own
+column from 48rem, and then the one tinted block in the opening: the first management
+action.
+
+**Never restore the four-up tinted figure band.** Four equal numbers in equal boxes on a
+fill is the KPI grid this report exists to avoid, and it competed with the diagnosis for
+the eye.
 
 ### Signature: The Ruled Finding
 
