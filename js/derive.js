@@ -136,6 +136,11 @@ export function derive(records) {
   const responded = records.filter((r) => r.ownerResponse !== null);
   const critical = records.filter((r) => r.rating <= 2);
   const criticalResponded = critical.filter((r) => r.ownerResponse !== null);
+  // Critical reviews split by whether they carry written evidence. The two are reported
+  // separately because a star-only complaint gives an owner nothing to reply to, and
+  // folding them together would overstate what could have been actioned.
+  const criticalWithText = critical.filter((r) => r.classification.hasWrittenText);
+  const criticalWithTextResponded = criticalWithText.filter((r) => r.ownerResponse !== null);
 
   // -- Themes: written records only ------------------------------------------
   const themes = {};
@@ -232,6 +237,11 @@ export function derive(records) {
       criticalReviewResponses: criticalResponded.length,
       criticalReviewResponseRate: share(criticalResponded.length, critical.length),
       unansweredCriticalReviews: critical.length - criticalResponded.length,
+      criticalWithText: criticalWithText.length,
+      criticalStarOnly: critical.length - criticalWithText.length,
+      criticalWithTextResponses: criticalWithTextResponded.length,
+      criticalWithTextResponseRate: share(criticalWithTextResponded.length, criticalWithText.length),
+      unansweredCriticalWithText: criticalWithText.length - criticalWithTextResponded.length,
       criticalDefinition: 'Rating of 2 or below, all sources, written and star-only included.',
     },
     themes: themeMetrics,

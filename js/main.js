@@ -8,8 +8,8 @@
  * a change runs `applyFilters` then `derive` then re-renders the affected regions.
  *
  * Rendered so far: masthead, coverage, filter controls, current selection, summary,
- * ratings, trend, experience drivers, segments and method. Response management, complaint
- * patterns, recommended actions and the review explorer remain static placeholders.
+ * ratings, trend, experience drivers, segments, response management, complaint patterns,
+ * recommended actions and method. Only the review explorer remains a static placeholder.
  */
 
 import { count, percent, date, dateRange, sourceList, escapeHtml } from './format.js';
@@ -23,6 +23,9 @@ import { renderRatings } from './sections/ratings.js';
 import { renderTrend } from './sections/trend.js';
 import { renderDrivers } from './sections/drivers.js';
 import { renderSegments } from './sections/segments.js';
+import { renderResponses } from './sections/responses.js';
+import { renderPatterns } from './sections/patterns.js';
+import { renderActions } from './sections/actions.js';
 import { renderMethod } from './sections/method.js';
 
 const DASHBOARD_URL = 'public/data/dashboard.json';
@@ -136,6 +139,15 @@ function update() {
     writtenTotal: metrics.totals.writtenReviews,
   });
   renderSegments(region('segments'), { metrics });
+  renderResponses(region('responses'), {
+    dashboard,
+    metrics,
+    baseline,
+    records: selected,
+    filters,
+  });
+  renderPatterns(region('patterns'), { dashboard, records: selected, filters });
+  renderActions(region('actions'), { dashboard, metrics, records: selected, filters });
 
   return { metrics, elapsedMs };
 }

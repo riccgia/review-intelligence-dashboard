@@ -683,6 +683,226 @@ details.evidence-details > summary {
   max-width: var(--measure);
 }
 
+/* -- Response management ---------------------------------------------------- */
+
+/* Sub-rows sit under the measure they break down, marked by an indent glyph rather than
+   by a nested table. */
+tr.is-subrow th[scope='row'] {
+  color: var(--ink-2);
+  font-weight: 400;
+  padding-left: var(--space-4);
+}
+
+.subrow__marker {
+  color: var(--ink-3);
+  font-family: var(--font-num);
+}
+
+.caveats__item {
+  padding: var(--space-2) 0 var(--space-2) var(--space-4);
+  border-left: 2px solid var(--rule-strong);
+  font-size: var(--size-200);
+  color: var(--ink-2);
+  margin: 0;
+  max-width: var(--measure);
+}
+
+.caveats__item + .caveats__item {
+  margin-top: var(--space-3);
+}
+
+/* A review and its reply, shown as a pair. */
+.exchanges {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  counter-reset: exchange;
+}
+
+.exchange {
+  padding: var(--space-4) 0;
+  border-top: var(--hairline) solid var(--rule);
+  margin: 0;
+}
+
+.exchange__reply-label {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--size-100);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+
+.exchange__reply {
+  border-left-color: var(--rule-strong);
+}
+
+/* -- Complaint patterns ----------------------------------------------------- */
+
+/* The mandatory uncertainty statement. Ruled and set at reading size — prominent through
+   position and weight, not through a coloured panel. */
+.statement {
+  margin: 0 0 var(--space-6);
+  padding: var(--space-4) 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: var(--hairline) solid var(--rule);
+  font-size: var(--size-400);
+  color: var(--ink);
+  max-width: var(--measure);
+}
+
+.patterns {
+  min-width: 38rem;
+}
+
+.patterns__dates {
+  white-space: nowrap;
+}
+
+.patterns__themes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  font-size: var(--size-100);
+  color: var(--ink-2);
+}
+
+.patterns__themes li {
+  margin: 0;
+  display: inline;
+}
+
+/* Comma separators via generated content, so the values stay a real list for
+   assistive technology without rendering as bullets. */
+.patterns__themes li:not(:last-child)::after {
+  content: ', ';
+}
+
+/* -- Recommended actions ---------------------------------------------------- */
+
+.actions {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-8) 0 0;
+  max-width: none;
+  counter-reset: action;
+}
+
+.action {
+  padding: var(--space-6) 0;
+  border-top: var(--hairline) solid var(--rule-strong);
+  margin: 0;
+  counter-increment: action;
+}
+
+.action__header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+/* Priority is set as small caps text, not a coloured badge or pill. */
+.action__priority {
+  font-size: var(--size-100);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 2px;
+}
+
+.action__theme {
+  margin: 0;
+  font-size: var(--size-400);
+}
+
+.action__theme::before {
+  content: counter(action) '. ';
+  font-family: var(--font-num);
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+.action__body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0;
+}
+
+@media (min-width: 48rem) {
+  .action__body {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    column-gap: var(--space-6);
+  }
+}
+
+.action__body dt {
+  font-size: var(--size-100);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  padding-top: var(--space-3);
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.action__body dd {
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: var(--hairline) solid var(--rule);
+  font-size: var(--size-200);
+  color: var(--ink);
+}
+
+@media (max-width: 47.999rem) {
+  .action__body dt {
+    border-top: var(--hairline) solid var(--rule);
+    padding-bottom: var(--space-1);
+  }
+
+  .action__body dd {
+    border-top: 0;
+    padding-top: 0;
+    padding-bottom: var(--space-3);
+  }
+}
+
+.action__prose {
+  max-width: var(--measure);
+  color: var(--ink);
+}
+
+/* A figure recomputed for the current selection, kept visually distinct from the
+   authored figure it sits beneath. */
+.action__filtered {
+  display: block;
+  margin-top: var(--space-1);
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--client-accent);
+  font-size: var(--size-100);
+  color: var(--ink-2);
+}
+
+.action__annotation {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: var(--size-100);
+  color: var(--ink-3);
+  max-width: var(--measure);
+}
+
+.action__disclose {
+  margin: var(--space-3) 0 0;
+}
+
+.action__evidence {
+  margin-top: var(--space-2);
+}
+
 /* -- Low sample and suppression -------------------------------------------- */
 
 /* Marked by a left rule and by explicit text in the row, never by colour alone. */
