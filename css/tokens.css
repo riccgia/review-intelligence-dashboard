@@ -7,32 +7,50 @@
      2. semantic   role in the document
      3. component  per-block values, defined alongside components in report.css
 
-   Two rules that must hold:
+   Three rules that must hold:
      - No raw hex outside this file.
-     - Brand/chrome colour and data-encoding colour never share a token. A button and
-       a negative figure must not be the same hue, or the colour stops carrying meaning.
+     - Brand/chrome colour and data-encoding colour never share a token OR a
+       primitive. A section marker and a negative figure must not be the same hue, or
+       the colour stops carrying meaning.
+     - A semantic colour is never set as text on its own soft tint. Those pairs land
+       between 4.2:1 and 4.9:1, and several fall under 4.5:1. Text on any tint is --ink
+       or --ink-2; the semantic hue is carried by a rule, a stroke or a marker beside it.
+       Ratios are computed from these values by tools/check-a11y.mjs.
    ============================================================================ */
 
 :root {
   /* -- 1. Primitives ------------------------------------------------------- */
 
   /* Neutral ramp. The foundation has no hue identity of its own. */
-  --grey-50: #fafafa;
+  --grey-50: #fafaf8;
   --grey-0: #ffffff;
-  --grey-200: #e4e4e7;
-  --grey-300: #c7c7cc;
-  --grey-500: #64748b;
-  --grey-700: #3f3f46;
-  --grey-900: #18181b;
+  --grey-200: #e5e7eb;
+  --grey-300: #c7cdd4;
+  --grey-500: #6b7280;
+  --grey-700: #4b5563;
+  --grey-900: #1f2937;
 
-  /* Data-encoding hues. Darkened from their conventional values so each one is
+  /* Client chrome. Deep green-teal. Swap these two values per client. */
+  --teal-700: #1f5e5b;
+  --teal-50: #e8f3f1;
+
+  /* Warm highlight, chrome only. --ochre-600 is 3.42:1 on paper: enough for a rule,
+     a marker or a stroke, NOT enough for text. It is never set as a text colour, which
+     is why no darker text companion is authored — text on --warm-soft is --ink or
+     --ink-2 (12.70:1 and 6.54:1). */
+  --ochre-600: #b57c22;
+  --ochre-50: #f6eedb;
+
+  /* Data-encoding hues. Muted rather than saturated, and dark enough that each one is
      legible as text on --paper, not only usable as a fill. */
-  --red-700: #b42318;
-  --green-800: #15703b;
-  --slate-500: #6b7280;
-
-  /* Single client colour. Swap this one value per client. */
-  --blue-700: #0369a1;
+  --green-700: #2e7d5a;
+  --green-50: #e7f4ee;
+  --red-700: #a5483b;
+  --red-50: #f8e8e5;
+  --slate-500: #687385;
+  --slate-50: #eef1f4;
+  --gold-700: #8a6a1f;
+  --gold-50: #f6efd9;
 
   /* Type scale — 1.25 ratio from a 16px base, rounded to whole pixels. */
   --size-100: 0.75rem;  /* 12px  captions, table labels */
@@ -40,8 +58,9 @@
   --size-300: 1rem;     /* 16px  body */
   --size-400: 1.125rem; /* 18px  lead paragraph */
   --size-500: 1.375rem; /* 22px  section heading */
-  --size-600: 1.75rem;  /* 28px  report title */
+  --size-600: 1.75rem;  /* 28px  report title, executive diagnosis */
   --size-700: 2.25rem;  /* 36px  masthead */
+  --size-800: 2.75rem;  /* 44px  executive figures — four of them, once, at the top */
 
   /* Spacing — 4px base, modular. */
   --space-1: 0.25rem;
@@ -66,14 +85,26 @@
   --rule: var(--grey-200);
   --rule-strong: var(--grey-300);
 
-  /* Chrome only: links, active states, section markers. Never applied to data. */
-  --client-accent: var(--blue-700);
+  /* Chrome only: links, active states, section markers, the executive opening. Never
+     applied to data. */
+  --client-accent: var(--teal-700);
+  --accent-soft: var(--teal-50);
+
+  /* Chrome only, and graphical only: the first management action and the 90-day agenda.
+     Never a text colour, never a data encoding. */
+  --warm: var(--ochre-600);
+  --warm-soft: var(--ochre-50);
 
   /* Data encoding only: never applied to chrome. Every use is paired with a word,
      a sign, or a column position, so colour is never the sole carrier of meaning. */
   --value-negative: var(--red-700);
-  --value-positive: var(--green-800);
+  --value-negative-soft: var(--red-50);
+  --value-positive: var(--green-700);
+  --value-positive-soft: var(--green-50);
   --value-neutral: var(--slate-500);
+  --value-neutral-soft: var(--slate-50);
+  --value-caution: var(--gold-700);
+  --value-caution-soft: var(--gold-50);
 
   /* Typography. System stack — no webfont request, nothing blocking first paint,
      and no third-party font host receiving a request from the published page. */

@@ -30,7 +30,7 @@ Requires Node 18+. Nothing to install.
 ## Folder structure
 
 ```
-index.html               the report shell: 11 sections, contents rail, filter band
+index.html               the report shell: executive opening, 11 sections, contents rail, filter band
 robots.txt               crawler guidance only (see Privacy boundary)
 css/
   tokens.css             design tokens: primitive -> semantic -> component
@@ -204,15 +204,25 @@ should be treated as a first-pass estimate until it has.
 ```bash
 node tools/test-redaction.mjs        #  31  redaction rules
 node tools/verify-public-data.mjs    #  72  privacy and build integrity
-node tools/check-a11y.mjs            #  90  static accessibility, responsive, tokens
-node tools/check-render.mjs          #  30  section render smoke tests
+node tools/check-a11y.mjs            # 118  accessibility, responsive, tokens, contrast, art direction
+node tools/check-render.mjs          #  47  section render smoke tests, executive opening
 node tools/check-derive.mjs          #  77  derivation, filters, URL state, performance
-node tools/check-sections.mjs        # 112  sections 1-5, charts, chart lifecycle
-node tools/check-phase6.mjs          # 104  responses, complaint patterns, actions
+node tools/check-sections.mjs        # 137  sections 1-5, experience map, charts, chart lifecycle
+node tools/check-phase6.mjs          # 118  responses, complaint patterns, 90-day agenda
 node tools/check-phase7.mjs          # 123  review explorer, pagination, search, escaping
 ```
 
 ### Browser testing actually performed
+
+**Scope note.** The axe-core, layout and screenshot results below were produced against the
+build *before* the visual art-direction pass (executive opening, experience map, 90-day
+agenda, pull quotes). They have **not** been re-run since. What was re-verified after that
+pass, in real Chrome: the rendered markup of the executive opening, the experience map, the
+agenda and the pull quotes, screenshotted at 1200 and 1440 px and reviewed by eye. Contrast
+for every new token pair is computed from the tokens by `tools/check-a11y.mjs`, including
+text on each tinted region; the lowest text pair is 4.63:1 and the lowest graphical pair
+3.42:1. **A fresh axe-core run and a repeat of the four-width layout measurement are
+outstanding.**
 
 Real Chrome (Windows Chrome via WSL interop), headless, against the local preview server:
 

@@ -14,6 +14,7 @@
 
 import { count, percent, escapeHtml } from '../format.js';
 import { isActive } from '../filters.js';
+import { pullQuote } from './pullquote.js';
 
 const dash = (v) => (v === null || v === undefined ? '—' : v);
 
@@ -80,7 +81,7 @@ export function renderSummary(container, { dashboard, metrics, baseline, filters
         <p class="note note--quiet">
           Themes with the highest positive share, across all written reviews.
         </p>
-        <ul class="summary__list">
+        <ul class="summary__list summary__list--positive">
           ${strengths.map(themeLine).join('')}
         </ul>
       </div>
@@ -89,12 +90,40 @@ export function renderSummary(container, { dashboard, metrics, baseline, filters
         <p class="note note--quiet">
           Themes with the highest negative share, across all written reviews.
         </p>
-        <ul class="summary__list">
+        <ul class="summary__list summary__list--risk">
           ${risks.map(themeLine).join('')}
         </ul>
       </div>
     </div>
+
+    ${voices(dashboard, strengths[0], risks[0])}
   `;
+}
+
+/**
+ * Two excerpts, one either side of the diagnosis.
+ *
+ * They come from the authored theme examples — full-dataset and published verbatim by the
+ * build, exactly like the strengths and risks above them — so they stay put when a filter
+ * is active, which is what the scope caption at the top of this section promises. The
+ * classifier chose both the theme and the sentence; nothing is picked on merit here.
+ */
+function voices(dashboard, strength, risk) {
+  const positive = dashboard.themes?.[strength?.themeId]?.examples?.positive?.[0];
+  const negative = dashboard.themes?.[risk?.themeId]?.examples?.negative?.[0];
+  if (!positive && !negative) return '';
+
+  return `
+    <div class="summary__voices">
+      <h3>In guests' words</h3>
+      <p class="note note--quiet">
+        One excerpt from the leading strength and one from the leading risk, as the
+        classifier labelled them. Two reviews out of ${count(dashboard.dataset.writtenReviews)}
+        are an illustration, not evidence of a rate.
+      </p>
+      ${positive ? pullQuote(positive, 'positive') : ''}
+      ${negative ? pullQuote(negative, 'negative') : ''}
+    </div>`;
 }
 
 /**

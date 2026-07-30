@@ -1,6 +1,21 @@
 /**
  * Section 5 — Experience drivers.
  *
+ * Opens with the experience map, then the full table.
+ *
+ * THE MAP. Two published measures on two axes — mentions across, negative share up — and
+ * one authored label on the marker outline and shape. Deliberately:
+ *
+ *   - Bubble size is UNIFORM. Encoding mentions on both the x-position and the area adds
+ *     drama, not information, and exaggerates the frequent themes.
+ *   - There are no quadrant labels, no reference lines and no thresholds. A median split
+ *     would be a cut this analysis has never authored. The axes and the caption do the
+ *     work instead.
+ *   - The vertical axis is negative share, and is named as such. It is not severity: no
+ *     policy-authored severity exists in this dataset.
+ *   - Management priority is a third channel (shape, outline, and its own table column),
+ *     never folded into either axis and never combined with them.
+ *
  * Fifteen themes in one sortable table. Four things are shown and none is combined:
  *
  *   Frequency        mentions, and share of WRITTEN reviews
@@ -17,8 +32,25 @@
  */
 
 import { count, percent, escapeHtml, monthYear } from '../format.js';
+import { paint, palette, token } from '../charts.js';
+import { pullQuote } from './pullquote.js';
 
 const EVIDENCE_PER_THEME = 3;
+const MAP_CANVAS_ID = 'chart-experience-map';
+
+/** Uniform marker radius. Size carries no measure here — see the note at the top. */
+const MARKER_RADIUS = 8;
+
+/**
+ * The three authored priority values, as three chart series. Each differs in shape as
+ * well as in colour, so the encoding survives without hue — the same device the trend
+ * chart uses for a low-sample month.
+ */
+const PRIORITY_BANDS = [
+  { key: 'High', label: 'High priority', shape: 'rectRot', width: 3 },
+  { key: 'Medium', label: 'Medium priority', shape: 'rect', width: 2 },
+  { key: null, label: 'No priority authored', shape: 'rect', width: 1 },
+];
 
 /**
  * View state for this section only: which column is sorted and which rows are open.
@@ -57,6 +89,10 @@ export function renderDrivers(container, context) {
   sortRows(rows);
 
   container.innerHTML = `
+    ${experienceMap(rows, writtenTotal)}
+
+    ${mapQuote(rows, evidence)}
+
     <p class="report-section__lead">
       ${count(rows.length)} themes across ${count(writtenTotal)} reviews with written text.
     </p>
@@ -97,10 +133,299 @@ export function renderDrivers(container, context) {
     </p>
   `;
 
+  drawExperienceMap(rows);
+
   // Assignment rather than addEventListener: this section re-renders on every filter
   // change and on every sort, and an assigned handler replaces the previous one instead
   // of stacking. `context` is captured explicitly so a re-render has what it needs.
   container.onclick = (event) => onClick(event, container, context);
+}
+
+// ---------------------------------------------------------------------------
+// Experience map
+// ---------------------------------------------------------------------------
+
+function experienceMap(rows, writtenTotal) {
+  const plotted = rows.filter((r) => Number.isFinite(r.negativeShare));
+
+  return `
+    <div class="expmap">
+      <h3 class="expmap__heading">What shapes the guest experience</h3>
+      <p class="expmap__lead">
+        Every theme placed by two measures that are never combined: how often guests raise
+        it, and how much of that talk is negative. Management priority is authored
+        separately and is shown by the marker, not by either axis.
+      </p>
+
+      <figure class="chart">
+        <div class="expmap__plot">
+          <canvas id="${MAP_CANVAS_ID}" role="img"
+            aria-label="${escapeHtml(mapSummary(plotted))}"></canvas>
+        </div>
+        <ul class="expmap__legend">
+          ${PRIORITY_BANDS.map(
+            (band) => `
+            <li>
+              <span class="expmap__swatch expmap__swatch--${band.key ? band.key.toLowerCase() : 'none'}"
+                aria-hidden="true"></span>
+              ${escapeHtml(band.label)}
+            </li>`,
+          ).join('')}
+        </ul>
+        <p class="expmap__reading">
+          Read it in four parts: themes far right and low down are frequent strengths;
+          far right and higher up are frequent mixed areas; far left and high up are
+          damaging but less often raised; and any marker carrying a High priority outline
+          is one management has judged consequential whatever its position.
+          Labels are omitted where markers crowd — the table below carries all
+          ${count(rows.length)}.
+        </p>
+        ${mapTable(rows, writtenTotal)}
+      </figure>
+    </div>`;
+}
+
+/**
+ * One excerpt beneath the map, from the theme carrying the highest negative share.
+ *
+ * That is a maximum over one published column, not a combined measure: the same theme the
+ * map already puts at the top of the vertical axis. The excerpt itself is chosen by the
+ * classifier, not by this module.
+ */
+function mapQuote(rows, evidence) {
+  const plotted = rows.filter((row) => Number.isFinite(row.negativeShare));
+  if (plotted.length === 0) return '';
+
+  const worst = plotted.reduce((a, b) => (b.negativeShare > a.negativeShare ? b : a));
+  const quote = (evidence[worst.id] ?? []).find((item) => item.sentiment === 'negative');
+  if (!quote) return '';
+
+  return `
+    <p class="note note--quiet">
+      From ${escapeHtml(worst.theme)}, the theme highest on the vertical axis
+      (${percent(worst.negativeShare)} of its ${count(worst.mentions)} mentions):
+    </p>
+    ${pullQuote(quote, 'negative')}`;
+}
+
+/** Spoken summary for the canvas, which has no readable content of its own. */
+function mapSummary(rows) {
+  return `Scatter plot of ${rows.length} themes. Horizontal axis: mentions. Vertical axis: share of that theme's mentions labelled negative. Marker shape and outline show the authored management priority. The same figures are in the table below.`;
+}
+
+/** The accessible representation, built from the same array the chart is drawn from. */
+function mapTable(rows, writtenTotal) {
+  const ordered = [...rows].sort((a, b) => b.mentions - a.mentions);
+
+  return `
+    <details class="chart__data">
+      <summary>Show the experience map as a table</summary>
+      <div class="scroll-x" tabindex="0">
+        <table>
+          <caption>
+            The data behind the map above — the same ${count(rows.length)} themes, the same
+            figures, in one order rather than two dimensions.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Theme</th>
+              <th scope="col">Mentions</th>
+              <th scope="col">Share of written</th>
+              <th scope="col">Negative signal</th>
+              <th scope="col">Negative mentions</th>
+              <th scope="col">Management priority</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${ordered
+              .map(
+                (row) => `
+              <tr>
+                <th scope="row">${escapeHtml(row.theme)}</th>
+                <td>${count(row.mentions)}</td>
+                <td>
+                  ${percent(row.share)}
+                  <span class="drivers__denominator">of ${count(writtenTotal)} written</span>
+                </td>
+                <td>${percent(row.negativeShare)}</td>
+                <td>${count(row.negativeMentions)}</td>
+                <td>${
+                  row.priority
+                    ? escapeHtml(row.priority)
+                    : '<span class="drivers__none">Not prioritised</span>'
+                }</td>
+              </tr>`,
+              )
+              .join('')}
+          </tbody>
+        </table>
+      </div>
+    </details>`;
+}
+
+/**
+ * Theme labels, drawn by a local plugin rather than a library.
+ *
+ * Chart.js has no built-in data labels and no plugin is vendored, so this draws them in
+ * about forty lines. Every marker is reserved first, then each label is tried to the right
+ * of its own marker and, failing that, to the left; a label that fits neither is dropped
+ * rather than allowed to sit on top of another. Greedy and deterministic — the same
+ * selection every render. Dropped labels are disclosed in the prose above, and the table
+ * below carries every theme either way.
+ */
+const labelPlugin = {
+  id: 'theme-labels',
+  afterDatasetsDraw(chart) {
+    const { ctx } = chart;
+    const colors = palette();
+    const gap = MARKER_RADIUS + 5;
+    const half = 8;
+
+    const overlaps = (box, boxes) =>
+      boxes.some(
+        (other) =>
+          box.left < other.right &&
+          box.right > other.left &&
+          box.top < other.bottom &&
+          box.bottom > other.top,
+      );
+
+    ctx.save();
+    ctx.font = `11px ${token('--font-text') || 'sans-serif'}`;
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = colors.ink2;
+
+    // Pass one: every marker is an obstacle, including markers whose own label is not
+    // drawn. A label must never cover a mark it does not belong to.
+    const occupied = [];
+    const candidates = [];
+    chart.data.datasets.forEach((dataset, datasetIndex) => {
+      const meta = chart.getDatasetMeta(datasetIndex);
+      if (meta.hidden) return;
+      meta.data.forEach((element, index) => {
+        occupied.push({
+          left: element.x - MARKER_RADIUS,
+          right: element.x + MARKER_RADIUS,
+          top: element.y - MARKER_RADIUS,
+          bottom: element.y + MARKER_RADIUS,
+        });
+        const text = dataset.data[index]?.label;
+        if (text) candidates.push({ text, x: element.x, y: element.y });
+      });
+    });
+
+    // Pass two: right of the marker, then left, then above, then below, then not at all.
+    for (const { text, x, y } of candidates) {
+      const width = ctx.measureText(text).width;
+      const placements = [
+        { align: 'left', at: x + gap, left: x + gap, right: x + gap + width, dy: 0 },
+        { align: 'right', at: x - gap, left: x - gap - width, right: x - gap, dy: 0 },
+        { align: 'center', at: x, left: x - width / 2, right: x + width / 2, dy: -gap - half },
+        { align: 'center', at: x, left: x - width / 2, right: x + width / 2, dy: gap + half },
+      ];
+
+      for (const placement of placements) {
+        const box = {
+          ...placement,
+          top: y + placement.dy - half,
+          bottom: y + placement.dy + half,
+        };
+        if (box.right > chart.chartArea.right || box.left < chart.chartArea.left) continue;
+        if (box.top < chart.chartArea.top || box.bottom > chart.chartArea.bottom) continue;
+        if (overlaps(box, occupied)) continue;
+
+        occupied.push(box);
+        ctx.textAlign = placement.align;
+        ctx.fillText(text, placement.at, y + placement.dy);
+        break;
+      }
+    }
+
+    ctx.restore();
+  },
+};
+
+function drawExperienceMap(rows) {
+  const canvas = document.getElementById(MAP_CANVAS_ID);
+  const colors = palette();
+
+  const fills = {
+    High: colors.cautionSoft,
+    Medium: colors.neutralSoft,
+    none: colors.surface,
+  };
+  const strokes = {
+    High: colors.caution,
+    Medium: colors.neutral,
+    none: colors.ruleStrong,
+  };
+
+  const datasets = PRIORITY_BANDS.map((band) => {
+    const key = band.key ?? 'none';
+    return {
+      label: band.label,
+      data: rows
+        .filter((row) => (row.priority ?? null) === band.key && Number.isFinite(row.negativeShare))
+        .map((row) => ({
+          x: row.mentions,
+          y: row.negativeShare,
+          r: MARKER_RADIUS,
+          label: row.theme,
+          negativeMentions: row.negativeMentions,
+        })),
+      backgroundColor: fills[key],
+      borderColor: strokes[key],
+      borderWidth: band.width,
+      pointStyle: band.shape,
+    };
+  });
+
+  paint(canvas, {
+    type: 'bubble',
+    data: { datasets },
+    plugins: [labelPlugin],
+    options: {
+      layout: { padding: { top: 8, right: 8 } },
+      scales: {
+        x: {
+          beginAtZero: true,
+          title: {
+            display: true,
+            text: 'Mentions — how often the theme appears',
+            color: colors.ink2,
+          },
+          border: { color: colors.ruleStrong },
+          grid: { color: colors.rule, drawTicks: false },
+          // ink-2, not ink-3: these sit on the tinted plot, where ink-3 is 4.26:1.
+          ticks: { color: colors.ink2, precision: 0 },
+        },
+        y: {
+          beginAtZero: true,
+          title: {
+            display: true,
+            text: "Negative signal — share of the theme's mentions labelled negative",
+            color: colors.ink2,
+          },
+          border: { color: colors.ruleStrong },
+          grid: { color: colors.rule, drawTicks: false },
+          ticks: {
+            color: colors.ink2,
+            callback: (value) => `${Math.round(value * 100)}%`,
+          },
+        },
+      },
+      plugins: {
+        tooltip: {
+          callbacks: {
+            title: (items) => items[0]?.raw?.label ?? '',
+            label: (item) =>
+              `${item.raw.x} mentions · ${Math.round(item.raw.y * 1000) / 10}% negative (${item.raw.negativeMentions})`,
+            afterLabel: (item) => item.dataset.label,
+          },
+        },
+      },
+    },
+  });
 }
 
 function onClick(event, container, context) {

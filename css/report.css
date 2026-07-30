@@ -38,7 +38,7 @@
 /* -- Masthead -------------------------------------------------------------- */
 
 .masthead {
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--client-accent);
   padding-bottom: var(--space-6);
   margin-bottom: var(--space-8);
 }
@@ -48,7 +48,7 @@
   font-size: var(--size-100);
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--ink-3);
+  color: var(--client-accent);
 }
 
 .masthead__client {
@@ -167,13 +167,254 @@
 }
 
 .contents__list a:hover {
-  color: var(--ink);
-  border-bottom-color: var(--rule-strong);
+  color: var(--client-accent);
+  border-bottom-color: var(--client-accent);
+}
+
+.contents__list a:hover::before {
+  color: var(--client-accent);
 }
 
 .contents__list a[aria-disabled='true'] {
   color: var(--ink-3);
   cursor: default;
+}
+
+/* -- Executive opening ------------------------------------------------------ */
+
+/* The one place in the report where colour leads. Everything below it stays neutral.
+   Tinted surfaces are used exactly twice here — the figure band and the first action —
+   and both drop to white in print. */
+
+.exec {
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-8);
+  border-bottom: var(--hairline) solid var(--rule-strong);
+}
+
+.exec__eyebrow {
+  margin: 0 0 var(--space-3);
+  font-size: var(--size-100);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--client-accent);
+  font-weight: 600;
+}
+
+/* Narrower than the body measure: a diagnosis read in four lines lands harder than the
+   same sentence read in two. */
+.exec__diagnosis {
+  margin: 0;
+  font-size: var(--size-600);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  max-width: 30ch;
+  text-wrap: balance;
+}
+
+.exec__support {
+  margin-top: var(--space-6);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--rule-strong);
+  max-width: var(--measure);
+}
+
+.exec__support-text {
+  margin: 0;
+  font-size: var(--size-400);
+  color: var(--ink-2);
+}
+
+/* The coverage basis sits with the comparison, at reading size, not in a footnote. */
+.exec__support-basis {
+  margin: var(--space-2) 0 0;
+  font-size: var(--size-200);
+  color: var(--ink-2);
+}
+
+.exec__figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-6);
+  margin: var(--space-8) 0 0;
+  padding: var(--space-6);
+  background: var(--accent-soft);
+}
+
+/* Label before value in the DOM, value above label on screen: the pair reads correctly
+   either way, and the figure gets the position it needs. */
+/* column-reverse runs bottom-to-top, so flex-end packs the stack against the top of the
+   cell. Without it the figures float on the height of their own notes and the four
+   numbers no longer share a baseline. */
+.exec__figure {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.exec__figures dd {
+  margin: 0;
+  font-family: var(--font-num);
+  font-size: var(--size-800);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--client-accent);
+}
+
+.exec__figures dt {
+  margin-top: var(--space-2);
+  font-size: var(--size-100);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+}
+
+.exec__figure-note {
+  display: block;
+  margin-top: var(--space-1);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--size-100);
+  color: var(--ink-2);
+}
+
+.exec__heading {
+  margin: var(--space-8) 0 var(--space-4);
+  font-size: var(--size-100);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+.exec__findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+
+/* Semantic colour on a rule, never on the text: the label beside it carries the meaning
+   in words, so the colour is reinforcement rather than the signal. */
+.exec__finding {
+  margin: 0;
+  padding: var(--space-3) 0 var(--space-3) var(--space-4);
+  border-left: 2px solid var(--rule-strong);
+  border-top: var(--hairline) solid var(--rule);
+  max-width: var(--measure);
+}
+
+.exec__finding--positive {
+  border-left-color: var(--value-positive);
+}
+
+.exec__finding--negative {
+  border-left-color: var(--value-negative);
+}
+
+.exec__finding--caution {
+  border-left-color: var(--value-caution);
+}
+
+.exec__finding-label {
+  display: block;
+  font-size: var(--size-100);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  margin-bottom: var(--space-1);
+}
+
+.exec__finding-text {
+  display: block;
+  color: var(--ink-2);
+}
+
+.exec__finding-text strong {
+  color: var(--ink);
+}
+
+.exec__finding-link {
+  display: inline-block;
+  margin-top: var(--space-1);
+  font-size: var(--size-200);
+}
+
+/* The one warm moment above the fold. */
+.exec__action {
+  margin-top: var(--space-8);
+  padding: var(--space-4) var(--space-6);
+  border-left: 2px solid var(--warm);
+  background: var(--warm-soft);
+  max-width: var(--measure);
+}
+
+.exec__action-label {
+  margin: 0 0 var(--space-2);
+  font-size: var(--size-100);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.exec__action-text {
+  margin: 0;
+  font-size: var(--size-400);
+  color: var(--ink);
+}
+
+.exec__action-meta {
+  margin: var(--space-3) 0 0;
+  font-size: var(--size-200);
+  color: var(--ink-2);
+}
+
+.exec__scope {
+  margin: var(--space-6) 0 0;
+  font-size: var(--size-100);
+  color: var(--ink-3);
+  max-width: var(--measure);
+}
+
+/* -- Pull quotes ------------------------------------------------------------ */
+
+/* One or two per major section, from the same published evidence the tables use. A rule
+   and a size change; no fill, no quotation glyph, no attribution beyond rating, month and
+   source — the excerpts carry no reviewer identity and none is implied. */
+.pullquote {
+  margin: var(--space-8) 0 0;
+  padding-left: var(--space-6);
+  border-left: 2px solid var(--rule-strong);
+  max-width: var(--measure);
+}
+
+.pullquote--positive {
+  border-left-color: var(--value-positive);
+}
+
+.pullquote--negative {
+  border-left-color: var(--value-negative);
+}
+
+.pullquote__text {
+  margin: 0;
+  font-size: var(--size-400);
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.pullquote__meta {
+  margin-top: var(--space-2);
+  font-size: var(--size-100);
+  color: var(--ink-3);
+}
+
+.pullquote__source {
+  font-family: var(--font-num);
 }
 
 /* -- Filters ---------------------------------------------------------------- */
@@ -363,7 +604,7 @@
 .report-section__number {
   font-family: var(--font-num);
   font-size: var(--size-200);
-  color: var(--ink-3);
+  color: var(--client-accent);
   font-weight: 400;
 }
 
@@ -433,6 +674,22 @@
   margin: 0;
 }
 
+/* The column already says "Strengths" or "Risks" in a heading directly above, so the rule
+   repeats a distinction the words have already made rather than replacing it. */
+.summary__list--positive li,
+.summary__list--risk li {
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--rule-strong);
+}
+
+.summary__list--positive li {
+  border-left-color: var(--value-positive);
+}
+
+.summary__list--risk li {
+  border-left-color: var(--value-negative);
+}
+
 .summary__theme {
   display: block;
   color: var(--ink);
@@ -444,6 +701,12 @@
   font-size: var(--size-100);
   color: var(--ink-3);
   margin-top: var(--space-1);
+}
+
+.summary__voices {
+  margin-top: var(--space-12);
+  padding-top: var(--space-6);
+  border-top: var(--hairline) solid var(--rule);
 }
 
 /* The current-selection column is tinted by weight, not by a background fill. */
@@ -538,6 +801,90 @@ details.evidence-details > summary {
 
 .caveats li + li {
   margin-top: var(--space-2);
+}
+
+/* -- Experience map --------------------------------------------------------- */
+
+/* Two published measures on two axes and one authored label on the marker outline.
+   Bubble size is uniform: encoding mentions on both the x-position and the area would
+   add drama without adding information, and would exaggerate the frequent themes. */
+
+.expmap {
+  margin-bottom: var(--space-12);
+}
+
+.expmap__heading {
+  font-size: var(--size-500);
+  margin-bottom: var(--space-3);
+}
+
+.expmap__lead {
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+
+.expmap__plot {
+  position: relative;
+  height: 20rem;
+  margin-top: var(--space-6);
+  padding: var(--space-4);
+  background: var(--value-neutral-soft);
+  border-top: var(--hairline) solid var(--rule-strong);
+  border-bottom: var(--hairline) solid var(--rule-strong);
+}
+
+@media (min-width: 48rem) {
+  .expmap__plot {
+    height: 26rem;
+  }
+}
+
+.expmap__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: none;
+  font-size: var(--size-100);
+  color: var(--ink-2);
+}
+
+.expmap__legend li {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Shape, outline weight and fill all differ per band, so the encoding survives without
+   colour — the same device the trend chart uses to mark a low-sample month. */
+.expmap__swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  flex: none;
+  border: 2px solid var(--rule-strong);
+  background: var(--surface);
+}
+
+.expmap__swatch--high {
+  border-color: var(--value-caution);
+  background: var(--value-caution-soft);
+  border-width: 3px;
+  transform: rotate(45deg);
+}
+
+.expmap__swatch--medium {
+  border-color: var(--value-neutral);
+  background: var(--value-neutral-soft);
+}
+
+.expmap__reading {
+  margin-top: var(--space-4);
+  font-size: var(--size-200);
+  color: var(--ink-2);
+  max-width: var(--measure);
 }
 
 /* -- Drivers table ---------------------------------------------------------- */
@@ -794,7 +1141,93 @@ tr.is-subrow th[scope='row'] {
   content: ', ';
 }
 
-/* -- Recommended actions ---------------------------------------------------- */
+/* -- 90-day improvement agenda ---------------------------------------------- */
+
+/* The report's culmination, so it gets the warm rule and the only other tinted block on
+   the page. Bands come from the authored High/Medium priority field; Protect comes from
+   the authored strengths and is deliberately styled apart from the two action bands so it
+   cannot read as a third priority tier. */
+
+.report-section--agenda {
+  border-top: 2px solid var(--warm);
+}
+
+.agenda__lead {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-4) var(--space-6);
+  border-left: 2px solid var(--warm);
+  background: var(--warm-soft);
+  font-size: var(--size-400);
+  color: var(--ink);
+  max-width: var(--measure);
+}
+
+.agenda__band {
+  margin-top: var(--space-12);
+}
+
+.agenda__band-heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--rule-strong);
+}
+
+.agenda__band--immediate .agenda__band-heading {
+  border-bottom-color: var(--warm);
+}
+
+.agenda__band--protect .agenda__band-heading {
+  border-bottom-color: var(--value-positive);
+}
+
+.agenda__band-name {
+  font-size: var(--size-500);
+}
+
+.agenda__band-count {
+  font-family: var(--font-num);
+  font-size: var(--size-100);
+  color: var(--ink-3);
+}
+
+.agenda__band-note {
+  margin: var(--space-3) 0 0;
+  font-size: var(--size-200);
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+
+/* Protect: authored strengths, no recommendation attached. Ruled rows, not action blocks,
+   so the difference is visible before the wording is read. */
+.protect {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-6) 0 0;
+  max-width: none;
+}
+
+.protect__item {
+  margin: 0;
+  padding: var(--space-3) 0 var(--space-3) var(--space-4);
+  border-top: var(--hairline) solid var(--rule);
+  border-left: 2px solid var(--value-positive);
+}
+
+.protect__theme {
+  display: block;
+  color: var(--ink);
+}
+
+.protect__figures {
+  display: block;
+  font-family: var(--font-num);
+  font-size: var(--size-100);
+  color: var(--ink-3);
+  margin-top: var(--space-1);
+}
 
 .actions {
   list-style: none;
@@ -819,14 +1252,23 @@ tr.is-subrow th[scope='row'] {
   margin-bottom: var(--space-4);
 }
 
-/* Priority is set as small caps text, not a coloured badge or pill. */
+/* Priority is set as small caps text, not a coloured badge or pill. The underline takes
+   the band's colour so the authored judgement is visible at a glance without a chip. */
 .action__priority {
   font-size: var(--size-100);
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--ink-3);
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--rule-strong);
   padding-bottom: 2px;
+}
+
+.agenda__band--immediate .action__priority {
+  border-bottom-color: var(--warm);
+}
+
+.agenda__band--immediate .action {
+  border-top-color: var(--warm);
 }
 
 .action__theme {

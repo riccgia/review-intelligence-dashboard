@@ -31,8 +31,13 @@ export function palette() {
     ruleStrong: token('--rule-strong'),
     accent: token('--client-accent'),
     negative: token('--value-negative'),
+    negativeSoft: token('--value-negative-soft'),
     positive: token('--value-positive'),
+    positiveSoft: token('--value-positive-soft'),
     neutral: token('--value-neutral'),
+    neutralSoft: token('--value-neutral-soft'),
+    caution: token('--value-caution'),
+    cautionSoft: token('--value-caution-soft'),
     surface: token('--surface'),
   };
 }

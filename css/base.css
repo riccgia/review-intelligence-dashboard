@@ -218,6 +218,12 @@ button {
   :root {
     /* Paper is off-white on screen to reduce halation; on paper, use the real thing. */
     --paper: var(--grey-0);
+    /* The four tinted regions become white. A tint that survives to paper prints as a
+       grey slab on most office printers; the rules and markers beside it already carry
+       the same distinction, so nothing is lost by dropping the fill. */
+    --accent-soft: var(--grey-0);
+    --warm-soft: var(--grey-0);
+    --value-neutral-soft: var(--grey-0);
   }
 
   .skip-link,
@@ -227,5 +233,9 @@ button {
 
   .report-section {
     break-inside: avoid;
+  }
+
+  .exec {
+    break-after: page;
   }
 }

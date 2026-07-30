@@ -258,6 +258,61 @@ check('system font stack, no webfont request',
 check('tabular numerals declared', /font-variant-numeric:\s*tabular-nums/.test(css));
 
 // ---------------------------------------------------------------------------
+section('10b. Prohibited visual patterns');
+// ---------------------------------------------------------------------------
+
+// The art direction is a stated constraint, so it is asserted rather than trusted to
+// review. Each of these is a named exclusion, not a stylistic preference.
+const cssNoComments = stripComments(css);
+
+check('no gradient of any kind', !/gradient\(/i.test(cssNoComments));
+check('no glassmorphism (backdrop-filter or blur)',
+  !/backdrop-filter/i.test(cssNoComments) && !/filter:\s*blur/i.test(cssNoComments));
+check('no shadow of any kind',
+  !/box-shadow/i.test(cssNoComments) && !/text-shadow/i.test(cssNoComments) &&
+    !/drop-shadow/i.test(cssNoComments));
+check('no large rounded containers',
+  [...cssNoComments.matchAll(/border-radius:\s*([^;]+);/g)]
+    .every((m) => /var\(--radius|^0$|2px/.test(m[1].trim())));
+
+// Motion: the only animation in the report is the loading skeleton, and it is already
+// inside the reduced-motion guard. An animated counter would need a second one.
+const keyframes = [...cssNoComments.matchAll(/@keyframes\s+([\w-]+)/g)].map((m) => m[1]);
+check('exactly one keyframe animation, the loading skeleton',
+  keyframes.length === 1 && keyframes[0] === 'skeleton-pulse', keyframes.join(', '));
+
+const allJs = [mainJs, sectionJs, readFileSync(p('js/charts.js'), 'utf8')].join('\n');
+// The one timer in the report is the explorer's search debounce, which delays work rather
+// than animating anything. A counter that ticks a figure up would need a repeating timer
+// or a frame callback, and neither may appear.
+check('no animated counters: no frame callbacks and no repeating timers',
+  !/requestAnimationFrame|setInterval/.test(stripComments(allJs)));
+const timeouts = [...stripComments(allJs).matchAll(/setTimeout/g)];
+check('the only setTimeout is the search debounce', timeouts.length === 1 &&
+  /searchTimer = setTimeout/.test(stripComments(allJs)), `${timeouts.length} found`);
+check('chart animation is disabled at the library level',
+  /animation:\s*false/.test(readFileSync(p('js/charts.js'), 'utf8')));
+
+// Colour discipline: tinted regions are rationed, and the count is the constraint. A
+// legend swatch is a 12px marker, not a region, so selectors carrying one are excluded by
+// name rather than by size.
+const tintedRules = [
+  ...cssNoComments.matchAll(/([^{}]+)\{[^{}]*background:\s*var\(--(accent-soft|warm-soft|value-[a-z]+-soft)\)/g),
+].filter((m) => !/swatch/.test(m[1]));
+check('at most four tinted regions in the whole report', tintedRules.length <= 4,
+  `${tintedRules.length}: ${tintedRules.map((m) => m[2]).join(', ')}`);
+
+check('no emoji or icon glyphs in the rendered sections',
+  !/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(sectionJs));
+
+// No new runtime dependency: two script tags, one vendored library, no import map, no CDN.
+const scriptTags = [...html.matchAll(/<script\b[^>]*>/g)].map((m) => m[0]);
+check('exactly two script tags, both local', scriptTags.length === 2 &&
+  scriptTags.every((tag) => !/https?:\/\//.test(tag)), scriptTags.length + ' tags');
+check('no import from a remote origin',
+  !/from\s+['"]https?:/.test(allJs) && !/import\(\s*['"]https?:/.test(allJs));
+
+// ---------------------------------------------------------------------------
 section('11. HTML/JS integration');
 // ---------------------------------------------------------------------------
 
@@ -274,7 +329,9 @@ check('every region the JS renders exists in the HTML',
   [...jsRegions].every((r) => htmlRegions.has(r)), [...jsRegions].join(', '));
 // Phase-independent: every section must either be wired to a render region or carry a
 // placeholder that says so. Counting placeholders would go stale as each phase lands.
-const sectionBodies = [...html.matchAll(/<section class="report-section" id="([^"]+)"[\s\S]*?<\/section>/g)];
+// The class list may carry a modifier (report-section--agenda), so match the prefix rather
+// than the exact attribute value.
+const sectionBodies = [...html.matchAll(/<section class="report-section[^"]*" id="([^"]+)"[\s\S]*?<\/section>/g)];
 const emptySections = sectionBodies
   .filter(([body]) => !/data-region="/.test(body) && !/class="pending"/.test(body))
   .map((m) => m[1]);
@@ -393,15 +450,39 @@ const paper = hex('grey-50');
 const surface = hex('grey-0');
 
 const pairs = [
+  // Text on the two page surfaces.
   ['ink on paper', hex('grey-900'), paper, 4.5],
   ['ink-2 on paper', hex('grey-700'), paper, 4.5],
   ['ink-3 on paper', hex('grey-500'), paper, 4.5],
   ['ink-3 on surface', hex('grey-500'), surface, 4.5],
-  ['client accent on paper', hex('blue-700'), paper, 4.5],
+  ['client accent on paper', hex('teal-700'), paper, 4.5],
+  ['client accent on surface', hex('teal-700'), surface, 4.5],
+
+  // Data-encoding colours, each of which is set as text somewhere in the report.
   ['negative value on paper', hex('red-700'), paper, 4.5],
-  ['positive value on paper', hex('green-800'), paper, 4.5],
+  ['positive value on paper', hex('green-700'), paper, 4.5],
   ['neutral value on paper', hex('slate-500'), paper, 4.5],
-  ['rule-strong on paper (non-text, 3:1)', hex('grey-300'), paper, 1.4],
+  ['caution value on paper', hex('gold-700'), paper, 4.5],
+
+  // Text on the four tinted regions. Only --ink and --ink-2 are ever set on a tint; a
+  // semantic hue on its own soft tint lands between 4.2:1 and 4.9:1, which is why the
+  // rule exists and why these are the only pairings checked.
+  ['ink on accent tint', hex('grey-900'), hex('teal-50'), 4.5],
+  ['ink-2 on accent tint', hex('grey-700'), hex('teal-50'), 4.5],
+  ['accent on accent tint', hex('teal-700'), hex('teal-50'), 4.5],
+  ['ink on warm tint', hex('grey-900'), hex('ochre-50'), 4.5],
+  ['ink-2 on warm tint', hex('grey-700'), hex('ochre-50'), 4.5],
+  ['ink on neutral tint', hex('grey-900'), hex('slate-50'), 4.5],
+  ['ink-2 on neutral tint', hex('grey-700'), hex('slate-50'), 4.5],
+  ['ink-2 on neutral tint (chart ticks and axis titles)', hex('grey-700'), hex('slate-50'), 4.5],
+
+  // Graphical objects: rules, strokes and markers that carry meaning. 3:1 is the floor.
+  ['warm rule on paper (non-text, 3:1)', hex('ochre-600'), paper, 3],
+  ['caution stroke on neutral tint (non-text, 3:1)', hex('gold-700'), hex('slate-50'), 3],
+  ['neutral stroke on neutral tint (non-text, 3:1)', hex('slate-500'), hex('slate-50'), 3],
+  ['positive rule on paper (non-text, 3:1)', hex('green-700'), paper, 3],
+  ['negative rule on paper (non-text, 3:1)', hex('red-700'), paper, 3],
+  ['rule-strong on paper (non-text, 1.4:1)', hex('grey-300'), paper, 1.4],
 ];
 
 for (const [label, fg, bg, min] of pairs) {
@@ -409,6 +490,14 @@ for (const [label, fg, bg, min] of pairs) {
   check(`${label} >= ${min}:1`, r >= min, `${r.toFixed(2)}:1`);
   if (r >= min && r < 4.5 && min >= 4.5) warn(`${label} is only ${r.toFixed(2)}:1`);
 }
+
+// --warm is 3.42:1 on paper: a rule, a stroke or a marker, never a text colour. The
+// separation is a token-level rule, so it is asserted at token level rather than trusted.
+// The lookbehind matters: `border-color` and `border-left-color` both end in "color" and
+// are exactly the permitted uses.
+const warmAsText = [...stripComments(`${base}\n${report}`).matchAll(/(?<![-a-z])color:\s*var\(--warm\)/g)];
+check('--warm is never used as a text colour', warmAsText.length === 0,
+  `${warmAsText.length} uses — border-color and background are the permitted properties`);
 
 // ---------------------------------------------------------------------------
 

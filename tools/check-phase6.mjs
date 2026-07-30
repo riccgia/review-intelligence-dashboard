@@ -247,10 +247,72 @@ check('Safety retains High priority in the rendered output',
   new RegExp(`High[\\s\\S]{0,200}${safety.theme}`).test(actions.innerHTML));
 check('the low-frequency/high-priority case is annotated',
   /priority is still High. That is an authored judgement about consequence/i.test(prose(actions.innerHTML)));
-check('actions keep authored order, not a frequency or priority sort',
-  list.map((a) => a.theme).every((theme, i) =>
-    actions.innerHTML.indexOf(esc(theme)) <
-    (i + 1 < list.length ? actions.innerHTML.indexOf(esc(list[i + 1].theme)) : Infinity)));
+// ---------------------------------------------------------------------------
+// The agenda bands. Actions are grouped by the AUTHORED management priority and by
+// nothing else. Three properties have to hold, and together they are what keeps a band
+// from becoming a ranking:
+//   1. every action lands in the band its authored priority names,
+//   2. authored order survives inside each band,
+//   3. no composite score or combined ordering appears anywhere.
+// ---------------------------------------------------------------------------
+
+const BAND_OF = { High: 'Immediate', Medium: 'Next' };
+
+const bandHtml = {};
+for (const [priority, name] of Object.entries(BAND_OF)) {
+  const start = actions.innerHTML.indexOf(`>${name}</h3>`);
+  // Each band runs to the start of the next band heading, whichever comes first.
+  const nextStarts = ['Immediate', 'Next', 'Protect']
+    .map((other) => actions.innerHTML.indexOf(`>${other}</h3>`))
+    .filter((index) => index > start);
+  const end = nextStarts.length ? Math.min(...nextStarts) : actions.innerHTML.length;
+  bandHtml[priority] = start === -1 ? '' : actions.innerHTML.slice(start, end);
+}
+
+check('both authored bands are rendered with their approved names',
+  bandHtml.High.length > 0 && bandHtml.Medium.length > 0, 'Immediate, Next');
+
+const misbanded = list.filter((a) => !bandHtml[a.managementPriority]?.includes(esc(a.theme)));
+check('every action appears in the band its authored priority names', misbanded.length === 0,
+  misbanded.length ? misbanded.map((a) => `${a.theme} (${a.managementPriority})`).join(', ')
+    : `${list.filter((a) => a.managementPriority === 'High').length} Immediate, ${
+        list.filter((a) => a.managementPriority === 'Medium').length} Next`);
+
+check('no action appears in a band it does not belong to',
+  list.every((a) =>
+    Object.entries(bandHtml).every(([priority, band]) =>
+      priority === a.managementPriority || !band.includes(esc(a.theme)))));
+
+for (const [priority, name] of Object.entries(BAND_OF)) {
+  const inBand = list.filter((a) => a.managementPriority === priority).map((a) => a.theme);
+  check(`authored order is preserved within ${name}`,
+    inBand.every((theme, i) =>
+      bandHtml[priority].indexOf(esc(theme)) <
+      (i + 1 < inBand.length ? bandHtml[priority].indexOf(esc(inBand[i + 1])) : Infinity)),
+    inBand.join(' → '));
+}
+
+check('each band states that its items are not ranked',
+  (actions.innerHTML.match(/are not ranked within the band/g) ?? []).length === 2);
+
+// Protect is authored strengths, and must not read as a third action band.
+const strengths = dashboard.narrative.strengths.slice(0, 3);
+check('Protect is rendered from the authored strengths',
+  strengths.every((s) => actions.innerHTML.includes(esc(s.theme))) &&
+    />Protect<\/h3>/.test(actions.innerHTML));
+check('Protect carries the approved wording',
+  /Protect these strengths while implementing the improvement agenda/.test(prose(actions.innerHTML)));
+check('Protect states that no corrective action is recommended',
+  /No corrective action is recommended for these themes/i.test(prose(actions.innerHTML)));
+check('Protect denies being a priority band',
+  /not a third priority band/i.test(prose(actions.innerHTML)));
+check('Protect items are not action blocks',
+  !/<ul class="protect">[\s\S]*?<li class="action">/.test(actions.innerHTML));
+// Deliberately not a bare search for "score": the section's own disclaimer says "no score
+// combines these measures", and a check that fails on the denial as well as the claim
+// would push the disclaimer out of the report.
+check('no band is derived from a figure rather than the authored field',
+  !/priorityScore|weighted|composite|score of|band \d|scored [\d.]/i.test(prose(actions.innerHTML)));
 
 // ---------------------------------------------------------------------------
 section('8. Filtered evidence is distinguished from authored recommendations');
@@ -369,6 +431,18 @@ for (const token of ['sourceUrl', 'displayName', 'matchedTerms', 'keywords', 'pr
   check(`"${token}" absent from rendered output`, !everything.includes(token));
 }
 check('review ids are not printed as visible text', !/Ci9DQUlR/.test(everything));
+
+// One excerpt in the agenda, under the first Immediate item, and it comes from the
+// authored theme examples — so it does not move when a filter is applied.
+const agendaQuotes = (actions.innerHTML.match(/class="pullquote /g) ?? []).length;
+check('the agenda carries exactly one pull quote', agendaQuotes === 1, `${agendaQuotes} found`);
+check('the agenda pull quote is authored, not selection-dependent',
+  (actionsFiltered.innerHTML.match(/class="pullquote /g) ?? []).length === agendaQuotes &&
+    [...actions.innerHTML.matchAll(/<blockquote class="pullquote__text">([\s\S]*?)</g)].every(
+      ([, text]) => actionsFiltered.innerHTML.includes(text),
+    ));
+check('the agenda pull quote is labelled redacted',
+  /lightly redacted for privacy/.test(actions.innerHTML));
 check('excerpts are labelled as redacted',
   (everything.match(/lightly redacted/gi) ?? []).length >= 3);
 

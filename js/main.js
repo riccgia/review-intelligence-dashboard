@@ -17,6 +17,7 @@ import { derive } from './derive.js';
 import { applyFilters, createFilters, fromHash, toHash } from './filters.js';
 import { renderFilters, readControls, syncControls, setEnabled } from './sections/filters.js';
 import { renderSelection } from './sections/selection.js';
+import { renderExec } from './sections/exec.js';
 import { renderCoverage } from './sections/coverage.js';
 import { renderSummary } from './sections/summary.js';
 import { renderRatings } from './sections/ratings.js';
@@ -238,6 +239,10 @@ async function main() {
 
   try {
     renderMasthead();
+    // The executive opening, coverage and method are full-dataset and authored. They are
+    // rendered here, once, and are deliberately absent from update(): a block that never
+    // re-renders cannot fall out of step with the scope it claims.
+    renderExec(region('exec'), dashboard);
     renderCoverage(region('coverage'), dashboard);
     renderMethod(region('method'), dashboard);
   } catch (error) {

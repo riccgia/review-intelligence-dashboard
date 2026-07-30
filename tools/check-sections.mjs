@@ -283,6 +283,90 @@ const sortedByPriority = drivers.innerHTML.indexOf('Management priority');
 check('priority column exists without implying it ranks the table', sortedByPriority > 0);
 
 // ---------------------------------------------------------------------------
+section('5b. Experience map');
+// ---------------------------------------------------------------------------
+
+const mapChart = lastChart('chart-experience-map');
+const mapPoints = (mapChart?.config.data.datasets ?? []).flatMap((d) => d.data);
+const themeCount = Object.keys(dashboard.themes).length;
+
+check('the map is rendered under its approved title',
+  /What shapes the guest experience/.test(drivers.innerHTML));
+check('the map chart was created', Boolean(mapChart));
+check('every theme with a negative share is plotted', mapPoints.length === themeCount,
+  `${mapPoints.length} of ${themeCount}`);
+
+// Two axes, two measures. Size is not a third.
+check('x is mentions and y is negative share',
+  mapPoints.every((pt) => {
+    const derived = baseline.themes[Object.keys(dashboard.themes).find(
+      (id) => dashboard.themes[id].label === pt.label,
+    )];
+    return derived && pt.x === derived.frequency.mentions &&
+      pt.y === derived.negativeSignal.negativeShare;
+  }));
+check('bubble size is uniform — mentions are not encoded twice',
+  new Set(mapPoints.map((pt) => pt.r)).size === 1, `radius ${mapPoints[0]?.r}`);
+
+// Management priority is a third channel, and it differs by shape as well as colour.
+const bandStyles = (mapChart?.config.data.datasets ?? []).map((d) => d.pointStyle);
+check('management priority is a separate visual channel, one series per authored value',
+  mapChart?.config.data.datasets.length === 3, bandStyles.join(', '));
+check('priority bands differ by shape, not by colour alone',
+  new Set(bandStyles).size >= 2 &&
+    new Set((mapChart?.config.data.datasets ?? []).map((d) => d.borderWidth)).size === 3,
+  bandStyles.join(', '));
+check('every plotted theme carries its authored priority, unrecomputed',
+  (mapChart?.config.data.datasets ?? []).every((dataset) =>
+    dataset.data.every((pt) => {
+      const id = Object.keys(dashboard.themes).find((k) => dashboard.themes[k].label === pt.label);
+      const authored = dashboard.themes[id].managementPriority ?? null;
+      return dataset.label.startsWith(authored ?? 'No priority');
+    })));
+
+// Axis wording. "Severity" would claim a policy judgement this dataset does not carry.
+const axisTitles = [
+  mapChart?.config.options.scales.x.title.text,
+  mapChart?.config.options.scales.y.title.text,
+];
+check('both axes are titled', axisTitles.every((t) => typeof t === 'string' && t.length > 10));
+check('the vertical axis is named negative signal, never severity',
+  /negative signal/i.test(axisTitles[1]) && !/severity/i.test(axisTitles.join(' ')) &&
+    !/severity/i.test(drivers.innerHTML));
+check('no quadrant labels, reference lines or invented thresholds',
+  !/quadrant/i.test(drivers.innerHTML) &&
+    !/annotation|threshold|median line/i.test(JSON.stringify(mapChart?.config ?? {})));
+check('no composite measure is plotted',
+  !mapPoints.some((pt) => 'score' in pt || 'index' in pt || 'weight' in pt));
+
+// The accessible alternative, from the same array.
+check('an accessible table alternative accompanies the map',
+  /Show the experience map as a table/.test(drivers.innerHTML));
+const mapTableRows = drivers.innerHTML
+  .slice(drivers.innerHTML.indexOf('Show the experience map as a table'))
+  .split('</table>')[0];
+const mapRowCount = (mapTableRows.match(/<th scope="row">/g) ?? []).length;
+check('the table lists every theme the map plots', mapRowCount === mapPoints.length,
+  `${mapRowCount} rows, ${mapPoints.length} points`);
+check('the table carries the same figures as the chart',
+  mapPoints.every((pt) => mapTableRows.includes(esc(pt.label))) &&
+    /Negative signal/.test(mapTableRows) && /Management priority/.test(mapTableRows));
+check('the table is reachable without the chart library',
+  !/canvas/.test(mapTableRows));
+check('hidden labels are disclosed rather than silent',
+  /Labels are omitted where markers crowd/.test(prose(drivers.innerHTML)));
+
+// One excerpt beneath the map, and it is the published, redacted evidence.
+const mapQuotes = (drivers.innerHTML.match(/class="pullquote /g) ?? []).length;
+check('at most one pull quote in this section', mapQuotes <= 1, `${mapQuotes} found`);
+check('the pull quote is labelled redacted and classified',
+  mapQuotes === 0 || /lightly redacted for privacy/.test(drivers.innerHTML));
+check('the pull quote carries no reviewer identity',
+  !/reviewer|displayName|profile/i.test(
+    drivers.innerHTML.slice(drivers.innerHTML.indexOf('class="pullquote ')).split('</figure>')[0] ?? '',
+  ));
+
+// ---------------------------------------------------------------------------
 section('6. Segments');
 // ---------------------------------------------------------------------------
 
@@ -318,20 +402,27 @@ check('segment tokens are humanised', /Overnight stay/.test(segments.innerHTML))
 section('7. Chart lifecycle');
 // ---------------------------------------------------------------------------
 
+// Three canvases now: the distribution bar, the trend line and the experience map.
+const CANVAS_COUNT = 3;
 const createdBefore = charts.created.length;
 const destroyedBefore = charts.destroyed.length;
 render(renderRatings, { dashboard, metrics: baseline, filters: noFilters });
 render(renderTrend, { metrics: baseline, filters: noFilters });
+render(renderDrivers, { dashboard, metrics: baseline, records, writtenTotal: baseline.totals.writtenReviews });
 check('re-rendering destroys the previous instance before creating a new one',
-  charts.destroyed.length === destroyedBefore + 2 && charts.created.length === createdBefore + 2,
+  charts.destroyed.length === destroyedBefore + CANVAS_COUNT &&
+    charts.created.length === createdBefore + CANVAS_COUNT,
   `${charts.destroyed.length - destroyedBefore} destroyed, ${charts.created.length - createdBefore} created`);
-check('exactly one live instance per canvas', charts.live.size === activeCount() && charts.live.size === 2,
+check('exactly one live instance per canvas',
+  charts.live.size === activeCount() && charts.live.size === CANVAS_COUNT,
   `${charts.live.size} live`);
 
 for (let i = 0; i < 5; i += 1) {
   render(renderRatings, { dashboard, metrics: baseline, filters: noFilters });
+  render(renderDrivers, { dashboard, metrics: baseline, records, writtenTotal: baseline.totals.writtenReviews });
 }
-check('repeated re-renders do not leak instances', charts.live.size === 2, `${charts.live.size} live after 5 more renders`);
+check('repeated re-renders do not leak instances', charts.live.size === CANVAS_COUNT,
+  `${charts.live.size} live after 5 more renders`);
 
 destroyAll();
 check('destroyAll() clears the registry', activeCount() === 0 && charts.live.size === 0);
@@ -401,8 +492,34 @@ for (const token of ['sourceUrl', 'displayName', 'matchedTerms', 'keywords', 'pr
   check(`"${token}" absent from rendered output`, !everything.includes(token));
 }
 check('review-derived text is escaped',
-  ['summary', 'ratings', 'trend', 'drivers', 'segments'].every((name) =>
+  ['summary', 'ratings', 'trend', 'drivers', 'segments', 'pullquote'].every((name) =>
     /escapeHtml/.test(readFileSync(p(`js/sections/${name}.js`), 'utf8'))));
+
+// Pull quotes are excerpts of review text, so they carry the same privacy burden as the
+// evidence tables — and the same ceiling, because a wall of quotes is a carousel.
+const quoteCount = (everything.match(/class="pullquote /g) ?? []).length;
+// Counted per section, not across the joined string: summary is rendered twice here
+// (filtered and unfiltered) and its quotes would otherwise be double-counted.
+const perSection = [
+  ['summary', summary],
+  ['ratings', ratings],
+  ['trend', trend],
+  ['drivers', drivers],
+  ['segments', segments],
+].map(([name, c]) => [name, (c.innerHTML.match(/class="pullquote /g) ?? []).length]);
+const overCeiling = perSection.filter(([, n]) => n > 2);
+check('no section carries more than two pull quotes', overCeiling.length === 0,
+  perSection.map(([name, n]) => `${name} ${n}`).join(', '));
+check('summary carries exactly two, one either side of the diagnosis',
+  perSection.find(([name]) => name === 'summary')[1] === 2);
+check('every pull quote is labelled redacted and classified',
+  (everything.match(/lightly redacted for privacy/g) ?? []).length >= quoteCount &&
+    (everything.match(/classified (positive|negative)/g) ?? []).length >= quoteCount);
+check('pull quotes are attributed by rating, month and source only',
+  [...everything.matchAll(/<figcaption class="pullquote__meta">([\s\S]*?)<\/figcaption>/g)]
+    .every(([, caption]) => !/reviewer|guest name|profile|http/i.test(caption)));
+check('excerpts do not claim to be independently verifiable',
+  !/verified|verifiable|confirmed source/i.test(prose(everything)));
 check('no raw < or > survives inside a quote',
   !/<blockquote[^>]*>[^<]*<(?!\/blockquote)/.test(everything));
 

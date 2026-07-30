@@ -67,13 +67,26 @@
             <li><a href="#segments">Segments</a></li>
             <li><a href="#responses">Response management</a></li>
             <li><a href="#patterns">Complaint patterns</a></li>
-            <li><a href="#actions">Recommended actions</a></li>
+            <li><a href="#actions">90-day improvement agenda</a></li>
             <li><a href="#explorer">Review explorer</a></li>
             <li><a href="#method">Method and limitations</a></li>
           </ol>
         </nav>
 
         <main class="report" id="report">
+          <!--
+            Executive opening. Deliberately NOT a numbered report section: the contents
+            rail, the section numbering and every in-page URL are unchanged by it. It sits
+            inside the main landmark so all page content stays within one, and above the
+            filter band so the diagnosis is read before the controls.
+
+            It renders once, from dashboard.json alone, and never reacts to a filter — so
+            it cannot drift out of step with the scope caption it carries.
+          -->
+          <div class="exec" data-region="exec">
+            <p class="note note--quiet">Awaiting data.</p>
+          </div>
+
           <!--
             Single live region for load state. Present in the document rather than
             injected, so assistive technology observes the region before it changes.
@@ -178,10 +191,11 @@
             </div>
           </section>
 
-          <section class="report-section" id="actions" aria-labelledby="actions-heading">
+          <section class="report-section report-section--agenda" id="actions"
+            aria-labelledby="actions-heading">
             <div class="report-section__heading">
               <span class="report-section__number" aria-hidden="true">9</span>
-              <h2 id="actions-heading">Recommended actions</h2>
+              <h2 id="actions-heading">90-day improvement agenda</h2>
             </div>
             <div data-region="actions">
               <p class="note note--quiet">Awaiting review records.</p>

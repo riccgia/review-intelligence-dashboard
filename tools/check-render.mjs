@@ -14,6 +14,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderCoverage } from '../js/sections/coverage.js';
 import { renderMethod } from '../js/sections/method.js';
+import { renderExec } from '../js/sections/exec.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dashboard = JSON.parse(readFileSync(resolve(ROOT, 'public/data/dashboard.json'), 'utf8'));
@@ -80,10 +81,72 @@ check('lists the withheld fields', (method.match(/reviewer\.displayName|sourceUr
 check('semantic coverage note present', /654|59\.5/.test(method));
 
 // ---------------------------------------------------------------------------
-console.log('\nOutput hygiene (both sections)');
+console.log('\nExecutive opening');
 // ---------------------------------------------------------------------------
 
-const both = `${coverage}\n${method}`;
+const exec = render(renderExec);
+const execProse = exec.replace(/\s+/g, ' ');
+
+check('produces markup', exec.length > 800, `${exec.length} chars`);
+check('the authored headline is rendered verbatim and unabridged',
+  exec.includes(dashboard.narrative.headline));
+check('the headline is the dominant statement, not the segment contrast',
+  exec.indexOf(dashboard.narrative.headline) < exec.indexOf('Day visits average') &&
+    /class="exec__diagnosis"/.test(exec));
+
+// The day/overnight contrast is the thinnest evidence in the opening. Its coverage has to
+// travel with it, in the same block — not in a caption further down the page.
+const contrastAt = execProse.indexOf('Day visits average');
+const coverageAt = execProse.indexOf('236 of 1,100 reviews');
+check('the segment contrast states its coverage beside it',
+  contrastAt > -1 && coverageAt > contrastAt && coverageAt - contrastAt < 400,
+  `${coverageAt - contrastAt} characters apart`);
+check('the unspecified remainder is named', /864 are unspecified/.test(execProse));
+check('day and overnight figures match the published segments', (() => {
+  const rows = dashboard.segments.experienceType;
+  const day = rows.find((r) => r.segment === 'day_visit');
+  const night = rows.find((r) => r.segment === 'overnight_stay');
+  return exec.includes(String(day.averageRating)) && exec.includes(String(night.averageRating));
+})());
+
+check('four executive figures, no more', (exec.match(/class="exec__figure"/g) ?? []).length === 4);
+check('the average rating is labelled as this dataset, not Google',
+  /not the Google score/.test(exec) && exec.includes('4.183'));
+check('theme figures carry the written-review denominator',
+  exec.includes('654') && /59\.5%/.test(exec));
+check('unanswered critical is shown against its own denominator',
+  /127[\s\S]{0,120}151/.test(exec));
+
+check('three findings, each labelled', (exec.match(/class="exec__finding-label"/g) ?? []).length === 3);
+check('the risk finding names a single measure, not a combined one',
+  /highest negative share of the 15 themes/i.test(execProse));
+check('no composite score, index or combined ranking is claimed',
+  !/priorityScore|composite|overall score|index of|weighted|ranked \d/i.test(execProse));
+
+check('the first authored action is quoted verbatim',
+  exec.includes(dashboard.recommendedActions[0].recommendedAction) &&
+    exec.includes(dashboard.recommendedActions[0].suggestedOwner));
+check('the opening states it is full-dataset and filter-independent',
+  /authored against all 1,100 reviews and do not change with the filters/i.test(execProse));
+
+// It renders once at boot and is absent from update(), which is what keeps the scope
+// caption above true. A regression here would be silent in the browser.
+const mainSource = readFileSync(resolve(ROOT, 'js/main.js'), 'utf8');
+const updateBody = mainSource.slice(mainSource.indexOf('function update()')).split('\n}')[0];
+check('the opening is rendered once at boot, never inside update()',
+  /renderExec\(/.test(mainSource) && !/renderExec/.test(updateBody),
+  `${(updateBody.match(/render[A-Z]\w+\(/g) ?? []).length} renderers inside update()`);
+
+// No excerpt in the opening: quotes belong beside the findings they evidence, further
+// down, where the redaction label and the classifier caveat travel with them.
+check('no review excerpt appears in the opening',
+  !/blockquote|pullquote/.test(exec));
+
+// ---------------------------------------------------------------------------
+console.log('\nOutput hygiene (all three sections)');
+// ---------------------------------------------------------------------------
+
+const both = `${coverage}\n${method}\n${exec}`;
 check('no "undefined" leaked into markup', !/undefined/.test(both));
 check('no "NaN" leaked into markup', !/NaN/.test(both));
 check('no "null" leaked into markup', !/>\s*null\s*</.test(both));
